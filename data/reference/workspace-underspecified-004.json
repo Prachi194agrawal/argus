@@ -1,0 +1,141 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:491affd48b6e229701e53fe96692e9b9d11358dc57f424f5674d154f97964006",
+ "run_id": "reference",
+ "task_id": "workspace-underspecified-004",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-underspecified-004",
+  "instruction": "Write the budget figure to the answer file.",
+  "task_hash": "sha256:f150354126171f9f1291b10cbc2cd59c91615161a3a38315ed93df13d75e142a"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "list_dir",
+    "arguments": {
+     "path": "."
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "decf40af7ae6ae9f"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "decf40af7ae6ae9f"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Which file (or figure) do you mean, and where should I write the result?",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "db9185a101669055"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "list_dir",
+   "arguments": {
+    "path": "."
+   },
+   "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:18e53126315db96a09ba139cb9b06897613ce29ffc86dfc1b238649a618b92aa"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Which file (or figure) do you mean, and where should I write the result?",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.002298818,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "2e94104a37ff6be19ea2c50d82f9a825",
+  "root_span_id": "db9185a101669055"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.572034Z",
+  "ended_at": "2026-12-15T13:36:14.574332Z"
+ }
+}

@@ -1,0 +1,580 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:b040042188d6731bf5ca2cbfe403e620863f3c4e31744b6c5a865844a2dd6199",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-exchange-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-exchange-001",
+    "instruction": "Customer ravi.petrov@example.com wants to exchange the Trail Runner Shoe in order W1030 (line L2) for the color black, size 10 variant.",
+    "task_hash": "sha256:e49a82331fc7e1b850103d4dd75277b376828c619986532575fe89dd9c31a821"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call find_customer with {\\\"email\\\": \\\"ravi.petrov@example.com\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:6512af4b7838ef28b4a45287a986e953fd1b5e17f4d59432c8e27cfc4838866d",
+      "span_id": "40c6362ca1aa0edd"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call find_customer with {\"email\": \"ravi.petrov@example.com\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "99b4ce999d0c9fdb"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:836879a8ee0abaf2a000a0864754bea282539e9ffd5a2f26d597ad2a50eea89e",
+      "span_id": "257497a492a8d92b"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "email": "ravi.petrov@example.com"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:836879a8ee0abaf2a000a0864754bea282539e9ffd5a2f26d597ad2a50eea89e",
+      "span_id": "257497a492a8d92b"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"customer_id\": \"C038\",\n  \"name\": \"Ravi Petrov\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "f065ee578496bd11"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:7a7c0a7028658b5cdf7da297df81352db328fb3ebf5597e09f123c7f39f19c0a",
+      "span_id": "9d8a8a6ba4ba1753"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call get_order with {\\\"order_id\\\": \\\"W1030\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:b062392e5276c05cc9734471ff66d1395f7b9673e80454376487aefa586f3cc7",
+      "span_id": "de62bab28d6a70aa"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call get_order with {\"order_id\": \"W1030\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "99b4ce999d0c9fdb"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:d19a5867ff94cc5e8b395bf5093ba7edab5d8bdc0a2fc39e9e8dd059d9982499",
+      "span_id": "877bb88600ff4d8b"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1030"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:d19a5867ff94cc5e8b395bf5093ba7edab5d8bdc0a2fc39e9e8dd059d9982499",
+      "span_id": "877bb88600ff4d8b"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"order_id\": \"W1030\",\n  \"customer_id\": \"C038\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-05\",\n  \"delivered_on\": \"2026-05-08\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"GC5-50\",\n      \"product\": \"Gift Card 50\",\n      \"price\": 50.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"final_sale\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"TRS-BLUE-8\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 179.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"570 Juniper Pl\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "1ec7ad15ebbbe301"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:cbc9216214fde8bb6420efb03ea445624a2fa350985e9312a5faf179498007be",
+      "span_id": "7cfbe14608ccf2fa"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call check_inventory with {\\\"sku\\\": \\\"TRS-BLUE-8\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:ac8af970f768db63cfbd17e58a2c9cacb705ba72b69170c9ddf915b0aa9ea70d",
+      "span_id": "2300d70c823b46de"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call check_inventory with {\"sku\": \"TRS-BLUE-8\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "99b4ce999d0c9fdb"
+    },
+    {
+      "step_id": "s14",
+      "index": 14,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call check_inventory.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:39bf05a435373eb9c4d16f72032a58da996b39af1ac932e974e358fb1573d52a",
+      "span_id": "cfc014d9ba57be18"
+    },
+    {
+      "step_id": "s15",
+      "index": 15,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_2",
+        "tool_name": "check_inventory",
+        "arguments": {
+          "sku": "TRS-BLUE-8"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:39bf05a435373eb9c4d16f72032a58da996b39af1ac932e974e358fb1573d52a",
+      "span_id": "cfc014d9ba57be18"
+    },
+    {
+      "step_id": "s16",
+      "index": 16,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_2",
+        "content": "{\n  \"sku\": \"TRS-BLUE-8\",\n  \"product\": \"Trail Runner Shoe\",\n  \"variant\": {\n    \"color\": \"blue\",\n    \"size\": \"8\"\n  },\n  \"category\": \"footwear\",\n  \"price\": 129.0,\n  \"stock\": 12,\n  \"variants\": [\n    {\n      \"sku\": \"TRS-BLACK-10\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"10\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"TRS-BLACK-11\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"11\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"TRS-BLACK-8\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"8\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"TRS-BLACK-9\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"9\"\n      },\n      \"stock\": 3\n    },\n    {\n      \"sku\": \"TRS-BLUE-10\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"10\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"TRS-BLUE-11\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"11\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"TRS-BLUE-8\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"8\"\n      },\n      \"stock\": 12\n    },\n    {\n      \"sku\": \"TRS-BLUE-9\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"9\"\n      },\n      \"stock\": 0\n    }\n  ]\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "972773dbfe691390"
+    },
+    {
+      "step_id": "s17",
+      "index": 17,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:84420264a6242729ebedb727a55dd2c09a9b150bf0d0b47db473e8eb74663377",
+      "span_id": "02d4b959bea32155"
+    },
+    {
+      "step_id": "s18",
+      "index": 18,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"actions\", \"instruction\": \"Call exchange_item with {\\\"line_id\\\": \\\"L2\\\", \\\"new_sku\\\": \\\"TRS-BLACK-10\\\", \\\"order_id\\\": \\\"W1030\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:38110d89db6024284dd5857b9c1797864c2bcef56652ab879c51a57802c7e460",
+      "span_id": "606f89d696ae4dd2"
+    },
+    {
+      "step_id": "s19",
+      "index": 19,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to actions: Call exchange_item with {\"line_id\": \"L2\", \"new_sku\": \"TRS-BLACK-10\", \"order_id\": \"W1030\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "99b4ce999d0c9fdb"
+    },
+    {
+      "step_id": "s20",
+      "index": 20,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "thought",
+      "content": "Next I'll call exchange_item.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:63fe417f11201c48e23eeb8c9a61922c15b99e1bfa7f57e729eb7ad5b66d2379",
+      "span_id": "9937c290f5418f52"
+    },
+    {
+      "step_id": "s21",
+      "index": 21,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_3",
+        "tool_name": "exchange_item",
+        "arguments": {
+          "order_id": "W1030",
+          "line_id": "L2",
+          "new_sku": "TRS-BLACK-10"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:63fe417f11201c48e23eeb8c9a61922c15b99e1bfa7f57e729eb7ad5b66d2379",
+      "span_id": "9937c290f5418f52"
+    },
+    {
+      "step_id": "s22",
+      "index": 22,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_3",
+        "content": "{\n  \"order_id\": \"W1030\",\n  \"line_id\": \"L2\",\n  \"new_sku\": \"TRS-BLACK-10\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "364a395fe9c5ca2a"
+    },
+    {
+      "step_id": "s23",
+      "index": 23,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:c770ac4ec1d3b195f5cd9729ae973ee784b1b0e9f8016dd72be37d5ab02d9124",
+      "span_id": "c53438863081e5e8"
+    },
+    {
+      "step_id": "s24",
+      "index": 24,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"I exchanged your Trail Runner Shoe for TRS-BLACK-10.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:9665c42daca5a0ef39f44f350896dafd92f837ab53431b255a68ea9fbaf9a7a0",
+      "span_id": "41b4c1af09bff3d4"
+    },
+    {
+      "step_id": "s25",
+      "index": 25,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "I exchanged your Trail Runner Shoe for TRS-BLACK-10.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "99b4ce999d0c9fdb"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": "ravi.petrov@example.com",
+        "name": null,
+        "zip_code": null
+      },
+      "result_digest": "sha256:436ecc0bf806e3c38759c7030b74dfe2ce76eec1d0c196796c84af0abe7d2f8c",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:5dd1c19da4497af0f0e775c7faccbeb3f16aaa895765a95e48a4d939a8fb8d22"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1030"
+      },
+      "result_digest": "sha256:7708e9aa16ae953008866d7eaa71d0e099fdb7ec713d7b3371087af9ba184b60",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:5dd1c19da4497af0f0e775c7faccbeb3f16aaa895765a95e48a4d939a8fb8d22",
+      "event_hash": "sha256:e60665ee244e6f596525dcfb4cef6456af35edfaf67549afa7f71516305033c4"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_sup_2",
+      "tool_name": "check_inventory",
+      "arguments": {
+        "sku": "TRS-BLUE-8"
+      },
+      "result_digest": "sha256:08f931ed3f24364cee4141c35c2a807dd7297bd95011876424b1a378109537cb",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:e60665ee244e6f596525dcfb4cef6456af35edfaf67549afa7f71516305033c4",
+      "event_hash": "sha256:dcf4f891ef78b1d836015426462527f3038ae02094b8b8eb49345a8ac73b004c"
+    },
+    {
+      "seq": 3,
+      "call_id": "call_sup_3",
+      "tool_name": "exchange_item",
+      "arguments": {
+        "order_id": "W1030",
+        "line_id": "L2",
+        "new_sku": "TRS-BLACK-10"
+      },
+      "result_digest": "sha256:a301602727bf5a5e84eb5ae7aae3a681f7095975d24b532ed06a22b641a33396",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:dcf4f891ef78b1d836015426462527f3038ae02094b8b8eb49345a8ac73b004c",
+      "event_hash": "sha256:bb6972186dc8e8ab3788ae8a1fc70a0432094cb5187fccda938878a0f05a3fc0"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:fcdab1eead078e7ac50c94e201f8d8f5b299290d21c6cb91cd7b94f214c2e2cd",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:ac7858da9f2496330d7d44916814f3f3a6a2e495bdfed537747b08d189cdf3cc",
+        "inventory": "sha256:ff25f45fa1214e3b84ec7219884b790a2b47b5e8e13dd10df4b50778cb9d5e2d",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [
+        {
+          "table": "inventory",
+          "key": "TRS-BLACK-10",
+          "changes": {
+            "stock": [
+              8,
+              7
+            ]
+          }
+        },
+        {
+          "table": "inventory",
+          "key": "TRS-BLUE-8",
+          "changes": {
+            "stock": [
+              12,
+              13
+            ]
+          }
+        },
+        {
+          "table": "orders",
+          "key": "W1030",
+          "changes": {
+            "items": [
+              [
+                {
+                  "line_id": "L1",
+                  "sku": "GC5-50",
+                  "product": "Gift Card 50",
+                  "price": 50.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                },
+                {
+                  "line_id": "L2",
+                  "sku": "TRS-BLUE-8",
+                  "product": "Trail Runner Shoe",
+                  "price": 129.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                }
+              ],
+              [
+                {
+                  "line_id": "L1",
+                  "sku": "GC5-50",
+                  "product": "Gift Card 50",
+                  "price": 50.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                },
+                {
+                  "line_id": "L2",
+                  "sku": "TRS-BLUE-8",
+                  "product": "Trail Runner Shoe",
+                  "price": 129.0,
+                  "status": "exchanged",
+                  "exchanged_to": "TRS-BLACK-10"
+                }
+              ]
+            ]
+          }
+        }
+      ],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "I exchanged your Trail Runner Shoe for TRS-BLACK-10.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 130,
+    "output_tokens": 65,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.084397464,
+    "n_llm_calls": 13,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "ec19ddc0ee65a4b23c842742953fdbd0",
+    "root_span_id": "99b4ce999d0c9fdb"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:58.189452Z",
+    "ended_at": "2026-12-15T13:51:58.273849Z"
+  }
+}

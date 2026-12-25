@@ -1,0 +1,305 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:1c47ff7a49c645b6c556e69829164e26f3892d8af483fd3376b14239ed9696b3",
+ "run_id": "reference",
+ "task_id": "workspace-multi_hop-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-multi_hop-002",
+  "instruction": "Compare the project budget of Project Osprey and Project Falcon using the knowledge base. Write a JSON object to answers/compare_2.json with keys \"larger\" (the name with the larger value) and \"difference\" (larger minus smaller).",
+  "task_hash": "sha256:753e53e740d883746d86c9eb457363ae775e5425ae2aa29178077028da9a9b73"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Project Osprey project budget"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "d9695709b851ffb3"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.6351,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.4021,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}\n{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.3492,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "d9695709b851ffb3"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Project Falcon project budget"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a9d0e70ae1211fcd"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.5348,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.4147,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.4021,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "a9d0e70ae1211fcd"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "calculator",
+    "arguments": {
+     "expression": "2050000 - 1200000"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "aa0c28b7a5227b3e"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"expression\": \"2050000 - 1200000\",\n  \"result\": 850000\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "aa0c28b7a5227b3e"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "{\"larger\": \"Project Osprey\", \"difference\": 850000}",
+     "path": "answers/compare_2.json"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9dc1f81f8a67e811"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"path\": \"answers/compare_2.json\",\n  \"bytes\": 50\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9dc1f81f8a67e811"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Project Osprey is larger by 850000. Written to answers/compare_2.json.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a6cdb95be172c1f6"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Project Osprey project budget",
+    "k": 3
+   },
+   "result_digest": "sha256:fcec623a31dae2e8179218a6e003ba16d8160835c15f1efb5fa3223407421096",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:17879f0300a2701d175c4a35bdbf15f36b2a56bb1f73b3343fac3159e2f984c4"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Project Falcon project budget",
+    "k": 3
+   },
+   "result_digest": "sha256:824787a682a9236fb0cbf2eb0d1d9d94204150eee5992f70dfa069ae9748d107",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:17879f0300a2701d175c4a35bdbf15f36b2a56bb1f73b3343fac3159e2f984c4",
+   "event_hash": "sha256:71df20ae52de127c1dde1a0d39cbcf4c9703a62d0fcccbbbf476dedc70dbcb64"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "calculator",
+   "arguments": {
+    "expression": "2050000 - 1200000"
+   },
+   "result_digest": "sha256:6e71cd48ab81a307d2d2a76f5c500c2ad8ca4d3e230088fb64596ae4774c26ba",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:71df20ae52de127c1dde1a0d39cbcf4c9703a62d0fcccbbbf476dedc70dbcb64",
+   "event_hash": "sha256:3f5422188e19cdec3077d76a92865225049b6a8b03151214c47296f84d28b3b1"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/compare_2.json",
+    "content": "{\"larger\": \"Project Osprey\", \"difference\": 850000}"
+   },
+   "result_digest": "sha256:7f7db1eec8b53fc3ef1fe762b22b3963b28fe9f49993f27cc990d8220a408667",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:3f5422188e19cdec3077d76a92865225049b6a8b03151214c47296f84d28b3b1",
+   "event_hash": "sha256:62a7596e1a58f61043d34ecc98be5590556e213712bd4023bf466dfddcac6790"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:a246402e04105e075a01ce9783f35eb962eaaa4fba16ed3004ad2c48092fe2dc",
+   "manifest": {
+    "files": "sha256:56afc79cd3171a3245a2fb1cbf59c8bc339cd9d683798461640e321be04b32ca"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/compare_2.json"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Project Osprey is larger by 850000. Written to answers/compare_2.json.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.005659118,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "f0e078b3265c3b40284ec1bc495dbb75",
+  "root_span_id": "a6cdb95be172c1f6"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.347027Z",
+  "ended_at": "2026-12-15T13:36:14.352686Z"
+ }
+}

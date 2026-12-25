@@ -1,0 +1,10 @@
+# $0 tool-fault check with the local model: same tasks with and without faults, 2 seeds (ReAct only).
+name: local-faults
+description: Tool faults (rate 0.3) with qwen2.5:3b via Ollama (ReAct). $0, no keys.
+preregistration: {primary_metric: pass_hat_k, comparison: faulted vs clean (exploratory), test: paired_cluster_bootstrap, alpha: 0.05}
+agents:
+  - {architecture: react, backbone: {provider: ollama, model: "qwen2.5:3b", role: agent_backbone}}
+task_ids: [retail-order_status-001, workspace-fact_lookup-001, workspace-csv_aggregate-001]
+seeds: [0, 1]
+faults: {rate: 0.3, seed: 7, max_per_episode: 3}
+max_steps: 12

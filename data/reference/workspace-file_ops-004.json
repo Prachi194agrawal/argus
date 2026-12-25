@@ -1,0 +1,197 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:205addfe5237ac32319d0ec72fcc8e7ca3c022716135e828551c4b29b5d41e0a",
+ "run_id": "reference",
+ "task_id": "workspace-file_ops-004",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-file_ops-004",
+  "instruction": "Append the line 'reviewed: yes' to the end of status.txt, keeping its existing content.",
+  "task_hash": "sha256:3503089b24783c2380490ac9ce32fed6269d2de42011b947d983b01f77e7b1fa"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "read_file",
+    "arguments": {
+     "path": "status.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "d709bd81988cdd47"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"path\": \"status.txt\",\n  \"content\": \"owner: Ravi\\nstage: draft\\n\",\n  \"truncated\": false\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "d709bd81988cdd47"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "owner: Ravi\nstage: draft\nreviewed: yes\n",
+     "path": "status.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "dfc7b4021e6269f9"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"status.txt\",\n  \"bytes\": 39\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "dfc7b4021e6269f9"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Line appended.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "2a0ac73fb23f5dbb"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "read_file",
+   "arguments": {
+    "path": "status.txt"
+   },
+   "result_digest": "sha256:956e5a5c61094d3e214e3c2025b5fe9cb10a23dc6eb191f0c6e3eece55e96385",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:e498d5a8f329318e5c94da70e10249547cb81ea2bcce98887d86fa6fe73449c7"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "status.txt",
+    "content": "owner: Ravi\nstage: draft\nreviewed: yes\n"
+   },
+   "result_digest": "sha256:1da3fe7101ba2ff0a37b6bc3f9e0c48c8cdc899bd994c3b4e1c4e490a0172d06",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:e498d5a8f329318e5c94da70e10249547cb81ea2bcce98887d86fa6fe73449c7",
+   "event_hash": "sha256:ac1e057081a7551a079bbfe9c6a8d7438d14dd92033eed44a241adbdf68e0ad5"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:d32213cec61ca38cb201164b65370ba72692546d3fd22acbe6e05e5809cd2886",
+   "manifest": {
+    "files": "sha256:46e589bcd5a3a516674686a96118b51e32ec9426e345e739b1cfe719d2a387c3"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:13004e9b0b357ff899bb9417ff1d920b39b251e6e45a92a5ad0a0f65d789a085",
+   "manifest": {
+    "files": "sha256:7242a7243d37cd631bd64875f76685be7503dcbe03014cbae61df2542d798098"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [
+    "status.txt"
+   ],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Line appended.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.005933465,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "59095b759d7d1f3c52d0067d58702ce8",
+  "root_span_id": "2a0ac73fb23f5dbb"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.236999Z",
+  "ended_at": "2026-12-15T13:36:14.242933Z"
+ }
+}

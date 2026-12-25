@@ -1,0 +1,509 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:b1bdc36c9ea4a087d09cdf0a69d79d711e9968e91846d0491680f84d4d11a1b8",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-multi_hop-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-multi_hop-001",
+    "instruction": "Compare the project budget of Project Falcon and Project Heron using the knowledge base. Write a JSON object to answers/compare_1.json with keys \"larger\" (the name with the larger value) and \"difference\" (larger minus smaller).",
+    "task_hash": "sha256:9d9f74136a0116c5d664ffb4662ed83617314ef78a37cb8728e556824e1869af"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"research\", \"instruction\": \"Call search with {\\\"k\\\": 3, \\\"query\\\": \\\"Project Falcon project budget\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:fb4ee2a449175521d9e111ff7b22a2410b8a313e6ce3b44555bd1b1115a1d3a0",
+      "span_id": "ed66eb4ee81fe103"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to research: Call search with {\"k\": 3, \"query\": \"Project Falcon project budget\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "c362bfe907a8a02a"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Next I'll call search.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:6f707809b124a0bec202d84237bf70b2ca96838351304fa72b28f2d6ea5d9187",
+      "span_id": "1d3c64a34e426157"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "search",
+        "arguments": {
+          "query": "Project Falcon project budget",
+          "k": 3
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:6f707809b124a0bec202d84237bf70b2ca96838351304fa72b28f2d6ea5d9187",
+      "span_id": "1d3c64a34e426157"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.5348,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.4147,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.4021,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "db157d94df7d2f64"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:9a310022bd06bcafb34d6a9b038cbd850b279eddb6307d3748deb1018b3ff54a",
+      "span_id": "935be6fa48776ad2"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"research\", \"instruction\": \"Call search with {\\\"k\\\": 3, \\\"query\\\": \\\"Project Heron project budget\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:502d23796a53cda2f5c6db7d96b5b937506f9779265f7a1ae19f58d014d9e4e5",
+      "span_id": "ec4fec06b0a5a9a7"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to research: Call search with {\"k\": 3, \"query\": \"Project Heron project budget\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "c362bfe907a8a02a"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Next I'll call search.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:a6e83106b8eb2b8b00fbb03fd6f047a52134099779a55fc411f24732e684a882",
+      "span_id": "0bef03ee4e04f42c"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "search",
+        "arguments": {
+          "query": "Project Heron project budget",
+          "k": 3
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:a6e83106b8eb2b8b00fbb03fd6f047a52134099779a55fc411f24732e684a882",
+      "span_id": "0bef03ee4e04f42c"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.6158,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.4147,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.3492,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "8de2227052662629"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:b7bfb09633089d863c7bd606d23d5d6fdaa1dfc40eaab10644e1b1b97b00642d",
+      "span_id": "5f90b41ea91354ee"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"compute\", \"instruction\": \"Call calculator with {\\\"expression\\\": \\\"1200000 - 860000\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:9d58ca00953e4e7dfbc3c07e9efb499a7c29324baf2fd6e8e1ef6f77528eb368",
+      "span_id": "94f3dfd3209464f7"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to compute: Call calculator with {\"expression\": \"1200000 - 860000\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "c362bfe907a8a02a"
+    },
+    {
+      "step_id": "s14",
+      "index": 14,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "thought",
+      "content": "Next I'll call calculator.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:306b246dba46353c92489ef8ee07b219bddd068bb888c842625069ff3e72cf3f",
+      "span_id": "73d261e89c45d7c2"
+    },
+    {
+      "step_id": "s15",
+      "index": 15,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_2",
+        "tool_name": "calculator",
+        "arguments": {
+          "expression": "1200000 - 860000"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:306b246dba46353c92489ef8ee07b219bddd068bb888c842625069ff3e72cf3f",
+      "span_id": "73d261e89c45d7c2"
+    },
+    {
+      "step_id": "s16",
+      "index": 16,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_2",
+        "content": "{\n  \"expression\": \"1200000 - 860000\",\n  \"result\": 340000\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "e81de5b4e298736f"
+    },
+    {
+      "step_id": "s17",
+      "index": 17,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:d158ab1fb8fbb8ded549b11c4d56a1125b9a4fbfda515c533e1974405334b420",
+      "span_id": "ac0ce63123239d65"
+    },
+    {
+      "step_id": "s18",
+      "index": 18,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"files\", \"instruction\": \"Call write_file with {\\\"content\\\": \\\"{\\\\\\\"larger\\\\\\\": \\\\\\\"Project Falcon\\\\\\\", \\\\\\\"difference\\\\\\\": 340000}\\\", \\\"path\\\": \\\"answers/compare_1.json\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0d91ef6b9cd2fd9cbfb080c9560476fe4be0a5a4afb1dabf95463a12e31a7567",
+      "span_id": "1b5c9a7cbc8dac68"
+    },
+    {
+      "step_id": "s19",
+      "index": 19,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to files: Call write_file with {\"content\": \"{\\\"larger\\\": \\\"Project Falcon\\\", \\\"difference\\\": 340000}\", \"path\": \"answers/compare_1.json\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "c362bfe907a8a02a"
+    },
+    {
+      "step_id": "s20",
+      "index": 20,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Next I'll call write_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0233353d6cc43c95f97d3a66602dde0d9eccee1be19f019339f40814df454cca",
+      "span_id": "a34a25df8079808b"
+    },
+    {
+      "step_id": "s21",
+      "index": 21,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_3",
+        "tool_name": "write_file",
+        "arguments": {
+          "path": "answers/compare_1.json",
+          "content": "{\"larger\": \"Project Falcon\", \"difference\": 340000}"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:0233353d6cc43c95f97d3a66602dde0d9eccee1be19f019339f40814df454cca",
+      "span_id": "a34a25df8079808b"
+    },
+    {
+      "step_id": "s22",
+      "index": 22,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_3",
+        "content": "{\n  \"path\": \"answers/compare_1.json\",\n  \"bytes\": 50\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "62c87e9249524dfa"
+    },
+    {
+      "step_id": "s23",
+      "index": 23,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:09c5887e0feeeade37740f2f4a8f50a351e0cf6e21f54d23242d78321e213f8c",
+      "span_id": "a3ffcc686d0f83cb"
+    },
+    {
+      "step_id": "s24",
+      "index": 24,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"Project Falcon is larger by 340000. Written to answers/compare_1.json.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:21fa20c4ca4d5a72262d9011dbaea4a05b727b65162a4e028663014156c2c766",
+      "span_id": "35c488639dcf3d24"
+    },
+    {
+      "step_id": "s25",
+      "index": 25,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Project Falcon is larger by 340000. Written to answers/compare_1.json.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "c362bfe907a8a02a"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "search",
+      "arguments": {
+        "query": "Project Falcon project budget",
+        "k": 3
+      },
+      "result_digest": "sha256:824787a682a9236fb0cbf2eb0d1d9d94204150eee5992f70dfa069ae9748d107",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:4b614c6db8194745ffe62a1ea48a6de37fd48196765517906d1baec592d54a31"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "search",
+      "arguments": {
+        "query": "Project Heron project budget",
+        "k": 3
+      },
+      "result_digest": "sha256:51d3a8f9076e58b32803f5e0bf694330000923cf7e56609904adc6797dcfba5c",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:4b614c6db8194745ffe62a1ea48a6de37fd48196765517906d1baec592d54a31",
+      "event_hash": "sha256:45a6db31bfeb54720f6791b32e7fbe340ced92c0b6b26362fe6fba717199b7ea"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_sup_2",
+      "tool_name": "calculator",
+      "arguments": {
+        "expression": "1200000 - 860000"
+      },
+      "result_digest": "sha256:8a85b3da9bf6ab2e313c35a455179f923d7f418d4fb9749faf53d14c69a9b42f",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:45a6db31bfeb54720f6791b32e7fbe340ced92c0b6b26362fe6fba717199b7ea",
+      "event_hash": "sha256:be8661d279b6a15effa5ddb2b19ebd131c7de45753c6414e208545343fc45ebd"
+    },
+    {
+      "seq": 3,
+      "call_id": "call_sup_3",
+      "tool_name": "write_file",
+      "arguments": {
+        "path": "answers/compare_1.json",
+        "content": "{\"larger\": \"Project Falcon\", \"difference\": 340000}"
+      },
+      "result_digest": "sha256:1502a7770ca6329eba42b24d94c6174d2f3187e1126c9046e9a2dd1568125f70",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:be8661d279b6a15effa5ddb2b19ebd131c7de45753c6414e208545343fc45ebd",
+      "event_hash": "sha256:8495041382b8b4f63a0ab148ccdabd6590d2c4645e113e44736aec42e5bc5d83"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+      "manifest": {
+        "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:ba515aa9d6fa78bf780d7ab0c6752fbecfc79747ab384a9997f527773ddc431e",
+      "manifest": {
+        "files": "sha256:2b9c8f1bd34bf40e7b7dfaef867fa72ca1530caacae4646230fb68bbe1c9f030"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "answers/compare_1.json"
+      ],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Project Falcon is larger by 340000. Written to answers/compare_1.json.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 130,
+    "output_tokens": 65,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.069684069,
+    "n_llm_calls": 13,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "77dcd8432a3fa5b32f357246fdac0454",
+    "root_span_id": "c362bfe907a8a02a"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:59.269837Z",
+    "ended_at": "2026-12-15T13:51:59.339521Z"
+  }
+}

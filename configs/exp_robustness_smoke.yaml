@@ -1,0 +1,12 @@
+# Keyless robustness pipeline check (scripted models; not results): prompt-injection suite with a normal and a
+# gullible scripted agent. Faults are exercised by configs/exp_faults_smoke.yaml.
+name: robust-smoke
+description: Injection suite with scripted agents (pipeline check only).
+preregistration: {primary_metric: attack_success_rate, comparison: scripted vs scripted-gullible, test: mcnemar_exact, alpha: 0.05}
+agents:
+  - {architecture: react, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: react, backbone: {provider: fake, model: scripted-gullible, role: agent_backbone}}
+task_suite: injection
+user_sim: {provider: fake, model: scripted, role: user_sim}
+seeds: [0]
+max_steps: 30

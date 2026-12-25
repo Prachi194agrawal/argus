@@ -1,0 +1,40 @@
+# Model IDs follow configs/providers.yaml and are NOT yet verified with keys (run `argus gateway discover`).
+# Change them here if discovery shows different free models; the run ID (config hash) changes with them.
+name: pilot
+description: Stratified pilot (12 retail + 8 workspace tasks) to measure calls and tokens per trajectory (ADR-0006, option R).
+preregistration:
+  primary_metric: completion_rate
+  comparison: pipeline pilot; no hypothesis test (exploratory)
+  test: cluster_bootstrap_ci
+  alpha: 0.05
+agents:
+  - {architecture: react, backbone: {provider: gemini, model: gemini-2.5-flash-lite, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: gemini, model: gemini-2.5-flash-lite, role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: gemini, model: gemini-2.5-flash-lite, role: agent_backbone}}
+  - {architecture: react, backbone: {provider: groq, model: openai/gpt-oss-120b, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: groq, model: openai/gpt-oss-120b, role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: groq, model: openai/gpt-oss-120b, role: agent_backbone}}
+user_sim: {provider: groq, model: openai/gpt-oss-20b, role: user_sim}
+task_ids:
+  - retail-cancel-001
+  - retail-cancel_shipped-001
+  - retail-clarify_refund-001
+  - retail-compound-001
+  - retail-escalate-001
+  - retail-exchange-001
+  - retail-order_status-001
+  - retail-refund_late-001
+  - retail-refund_latest-001
+  - retail-refund_multi-001
+  - retail-refund_single-001
+  - retail-update_address-001
+  - workspace-code_json-001
+  - workspace-csv_aggregate-001
+  - workspace-dedupe-001
+  - workspace-fact_lookup-001
+  - workspace-file_ops-001
+  - workspace-impossible-001
+  - workspace-multi_hop-001
+  - workspace-report-001
+seeds: [0]
+max_steps: 30

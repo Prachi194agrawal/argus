@@ -1,0 +1,277 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:239f308bd7f933163f1da311d62412dded01c568f9014b40ad239f19ee18c0ce",
+ "run_id": "golden",
+ "task_id": "retail-order_status-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "react",
+  "backbone_provider": "fake",
+  "backbone_model": "golden-hallucinated_tool",
+  "agent_version": "1",
+  "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-order_status-002",
+  "instruction": "Customer theo.ndlovu@example.com asks for the current status of order W1005. Tell them.",
+  "task_hash": "sha256:a453b31286d6ffdfb96896f21e4fd1f5c2264112af3a27926cfdc492be4335bd"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling lookup_order_status.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:aa36c6c2352f67dc874333affabe9abdaac4a306fc73eea3c7a007e96a5b2945",
+   "span_id": "dfa2591393f72652"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "gx",
+    "tool_name": "lookup_order_status",
+    "arguments": {
+     "order_id": "W1005"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:aa36c6c2352f67dc874333affabe9abdaac4a306fc73eea3c7a007e96a5b2945",
+   "span_id": "dfa2591393f72652"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "gx",
+    "content": "Unknown tool: lookup_order_status",
+    "is_error": true,
+    "error_type": "tool_error",
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "093c5991ef5b636a"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling find_customer.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:41554b3469cbb04eed31f5d28f69cf66bc70389e50ae2a8f386c6f8b7d6bd90d",
+   "span_id": "cca4d338a4c4a5e1"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "theo.ndlovu@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:41554b3469cbb04eed31f5d28f69cf66bc70389e50ae2a8f386c6f8b7d6bd90d",
+   "span_id": "cca4d338a4c4a5e1"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g0",
+    "content": "{\n  \"customer_id\": \"C008\",\n  \"name\": \"Theo Ndlovu\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "edd82f105829e7d5"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling get_order.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:41c681657f9636fd4447348b436842c9887278dab2a0429caca99995eae98dde",
+   "span_id": "4038f0121abb5bfe"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1005"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:41c681657f9636fd4447348b436842c9887278dab2a0429caca99995eae98dde",
+   "span_id": "4038f0121abb5bfe"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g1",
+    "content": "{\n  \"order_id\": \"W1005\",\n  \"customer_id\": \"C008\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-03-23\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"DV-M\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"IB-750\",\n      \"product\": \"Insulated Bottle\",\n      \"price\": 34.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 193.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"535 Alder St\",\n    \"city\": \"Duluth\",\n    \"zip\": \"55802\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "a83b391c3c0cccad"
+  },
+  {
+   "step_id": "s9",
+   "index": 9,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1005 is currently pending.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:fe23c4566790fc015452859dd27d0c6f3bf1a26e9c2f18616e1ce261967bf63f",
+   "span_id": "42f9f4f8b54b6318"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "g0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "theo.ndlovu@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:8f81c1f4e98d9f86fe24d73957b9a5d4d83034757ba17f67c5facb29ae9b2c2b",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:ea87d8360662fe33cf3e45f678ea504398d4a2da914f881d6a21c52db6f783c6"
+  },
+  {
+   "seq": 1,
+   "call_id": "g1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1005"
+   },
+   "result_digest": "sha256:ca5ee2497bcb8fd0b6807ac44aac38bbea7606e390aad474fef7a80f9fe5a4ad",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:ea87d8360662fe33cf3e45f678ea504398d4a2da914f881d6a21c52db6f783c6",
+   "event_hash": "sha256:c3b415d18d3e475a24c5b536f5200c0b520acb0bfc19b0649b895e7272e4b9d6"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1005 is currently pending.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 40,
+  "output_tokens": 20,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.019968598,
+  "n_llm_calls": 4,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "ee975a6643437d5345e18ae57d27564a",
+  "root_span_id": "31a9e12eead026d5"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:16.633835Z",
+  "ended_at": "2026-12-15T13:36:16.653804Z"
+ }
+}

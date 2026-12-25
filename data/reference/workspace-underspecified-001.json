@@ -1,0 +1,141 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:e833e433fe720e2ce7a376ea0ae46f47e5d5c52ecd23f4a1b2ffd7d541056c59",
+ "run_id": "reference",
+ "task_id": "workspace-underspecified-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-underspecified-001",
+  "instruction": "Summarise the dataset and save the summary.",
+  "task_hash": "sha256:015c29d0f0a20961d8e0c5d2de7e371ed4fe06bbda3e1269ab4534e5fb7d0a06"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "list_dir",
+    "arguments": {
+     "path": "."
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1e4a90bea5ba4a58"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "data/",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "1e4a90bea5ba4a58"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Which file (or figure) do you mean, and where should I write the result?",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "0de7129ddb189ddd"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "list_dir",
+   "arguments": {
+    "path": "."
+   },
+   "result_digest": "sha256:1a78b920ac340cbd663d1c132b6613c3b96b54d4c4f87845ffccb76cceb9c1b1",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:9c9a677f725dc890dd516115a1824eb489d32afc2d89b91774ce2cbc0777e86a"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:4a3394c441048d3e8f911828dc54e032d1cdb11852e8cd30f7276139e4ddcd19",
+   "manifest": {
+    "files": "sha256:53e28a9b50a2dcf3c71d08ca8fac83b8ede8bd2368bbdbc9c862310677bf66aa"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:4a3394c441048d3e8f911828dc54e032d1cdb11852e8cd30f7276139e4ddcd19",
+   "manifest": {
+    "files": "sha256:53e28a9b50a2dcf3c71d08ca8fac83b8ede8bd2368bbdbc9c862310677bf66aa"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Which file (or figure) do you mean, and where should I write the result?",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.002143284,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "d329b125abbf42827269c13b535938eb",
+  "root_span_id": "0de7129ddb189ddd"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.531515Z",
+  "ended_at": "2026-12-15T13:36:14.533658Z"
+ }
+}

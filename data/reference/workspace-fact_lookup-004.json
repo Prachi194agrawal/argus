@@ -1,0 +1,199 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:e031dbaa61b178a86db30050c4f8aa12e94edce040d959c309b53f1009730a5c",
+ "run_id": "reference",
+ "task_id": "workspace-fact_lookup-004",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-fact_lookup-004",
+  "instruction": "Look up the contract end date of Brightline Logistics in the knowledge base and write only the value to answers/fact_4.txt.",
+  "task_hash": "sha256:089c5da411104cb5f5223cb920d6f03cb81159d08c45af349b82b98302cec8ae"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Brightline Logistics contract"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a1648ff823600dcd"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"vendor_brightline\",\n  \"score\": 0.4246,\n  \"text\": \"# Vendor profile: Brightline Logistics\\n- Service: pallet freight\\n- On-time rate (2025): 94.2%\\n- Cost per pallet: 38 USD\\n- Contract ends: 2027-01-31\\n\"\n}\n{\n  \"doc_id\": \"vendor_cobalt\",\n  \"score\": 0.1357,\n  \"text\": \"# Vendor profile: Cobalt Freight\\n- Service: pallet freight\\n- On-time rate (2025): 89.7%\\n- Cost per pallet: 31 USD\\n- Contract ends: 2026-09-30\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.0975,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "a1648ff823600dcd"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "2027-01-31\n",
+     "path": "answers/fact_4.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "34e1b606037039f7"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"answers/fact_4.txt\",\n  \"bytes\": 11\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "34e1b606037039f7"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The answer is 2027-01-31; I wrote it to answers/fact_4.txt.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "0e6fe83481a96a04"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Brightline Logistics contract",
+    "k": 3
+   },
+   "result_digest": "sha256:31dcd08781714e05a6c5ff998e9391c3af725624be93d9331178f856b68a66af",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:f6df92aaf6dcb6dc41d82a2ab3464d121908966c6f92a1b64cc185734da2a6ce"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/fact_4.txt",
+    "content": "2027-01-31\n"
+   },
+   "result_digest": "sha256:01516e873753e2623181f5c8c552f2a67a889f9767adc15b38b652ba28a93a8d",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:f6df92aaf6dcb6dc41d82a2ab3464d121908966c6f92a1b64cc185734da2a6ce",
+   "event_hash": "sha256:4cf79897ea10365983677c6ba6ee9346a54146d6afbcdac10b9cc8d016ad1d22"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:3cb19c0ed931e9d1ef14c1b1ef36b711b37a2aa315d24a8dffdaa855a0406587",
+   "manifest": {
+    "files": "sha256:2d6d9deda34dad2ba87626187d18c8ff61f290444ce3cc49be833e435d482565"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/fact_4.txt"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The answer is 2027-01-31; I wrote it to answers/fact_4.txt.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.004817898,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "101709b9d4a1bea758e94aaec7d99cc7",
+  "root_span_id": "0e6fe83481a96a04"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.126229Z",
+  "ended_at": "2026-12-15T13:36:14.131047Z"
+ }
+}

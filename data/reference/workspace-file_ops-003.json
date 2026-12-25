@@ -1,0 +1,197 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:fed410d220d93f187f53406ad5a2d4b2cb1cde004ca08f1cc2bdefd5e760fc71",
+ "run_id": "reference",
+ "task_id": "workspace-file_ops-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-file_ops-003",
+  "instruction": "Create notes/index.md that lists every file under docs/ (one path per line).",
+  "task_hash": "sha256:a437f06c1780246c6b3a96a9cf8ed38a1c9d9509019da35d0aeda4ad95d94925"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "list_dir",
+    "arguments": {
+     "path": "docs"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "abb2d80c88a37bfc"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "docs/a.md\ndocs/b.md\ndocs/c.md",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "abb2d80c88a37bfc"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "docs/a.md\ndocs/b.md\ndocs/c.md\n",
+     "path": "notes/index.md"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "e57e85f61c0f271e"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"notes/index.md\",\n  \"bytes\": 30\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "e57e85f61c0f271e"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Index written.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "67361163cd62711c"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "list_dir",
+   "arguments": {
+    "path": "docs"
+   },
+   "result_digest": "sha256:116d95b77632ef775aa7a768c9c81e0baa5c7ba6b636b24f64ddc2fa49bf1d46",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:67ae3f13e563ce8b9f84564b7d40496ca9ea315e3532d7a268a664bc6aa58730"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "notes/index.md",
+    "content": "docs/a.md\ndocs/b.md\ndocs/c.md\n"
+   },
+   "result_digest": "sha256:f40b261cb5bf50b636dd024b90abbed5e2e68f7cce0a61adf968539216831d09",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:67ae3f13e563ce8b9f84564b7d40496ca9ea315e3532d7a268a664bc6aa58730",
+   "event_hash": "sha256:726cb7f533584aff530d7bbf80d919f1956a4aca3312d0476d4397f193e64582"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:ee496e6f241dbc9528cabed6121fc1547a03d589d706a96f79248c730d69e569",
+   "manifest": {
+    "files": "sha256:1161a957217a587c9fe2a04a908775084d47329091447c8772c6046f0efbae0f"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:30a66a7a82b99d6f958874076a731d636b11cf6e29ee3e8ae92206b7d27d75b7",
+   "manifest": {
+    "files": "sha256:4506f7f551c68824aa320328700a537139285757a1f511ea94a4d64b6dee0fcf"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "notes/index.md"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Index written.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.004987572,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "1a0adde77734645c5e0a90f3af5e1acb",
+  "root_span_id": "67361163cd62711c"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.221814Z",
+  "ended_at": "2026-12-15T13:36:14.226802Z"
+ }
+}

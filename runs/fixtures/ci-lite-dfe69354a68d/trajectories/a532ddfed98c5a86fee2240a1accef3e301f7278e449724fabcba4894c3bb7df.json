@@ -1,0 +1,223 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:a532ddfed98c5a86fee2240a1accef3e301f7278e449724fabcba4894c3bb7df",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-fact_lookup-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "react",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-fact_lookup-001",
+    "instruction": "Look up the approved budget of Project Falcon in USD in the knowledge base and write only the value to answers/fact_1.txt.",
+    "task_hash": "sha256:92a4f705da21e017ff51491d125c63d20fb24674472d819b2b74d71c25776b6c"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call search.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:30d1984d88c26e83ca58fe36a139c6b06616afb5ccded3d9b739eb5f4753f9fa",
+      "span_id": "c89098aaba0ee6b2"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_0",
+        "tool_name": "search",
+        "arguments": {
+          "query": "Project Falcon budget",
+          "k": 3
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:30d1984d88c26e83ca58fe36a139c6b06616afb5ccded3d9b739eb5f4753f9fa",
+      "span_id": "c89098aaba0ee6b2"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_0",
+        "content": "{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.3974,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.2516,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.244,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "057ff0694a543a2c"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call write_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:8851abd04300b98dcc78e1fe90e441363359392b63970d03939fbd0571f781ad",
+      "span_id": "a7931155b96d9579"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_1",
+        "tool_name": "write_file",
+        "arguments": {
+          "path": "answers/fact_1.txt",
+          "content": "1200000\n"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:8851abd04300b98dcc78e1fe90e441363359392b63970d03939fbd0571f781ad",
+      "span_id": "a7931155b96d9579"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_1",
+        "content": "{\n  \"path\": \"answers/fact_1.txt\",\n  \"bytes\": 8\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "47bbf70642060013"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "The answer is 1200000; I wrote it to answers/fact_1.txt.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:7afadc38d3b1180aab89b210dffda3aed7aa23ac57b398b5db0850b28e4ea738",
+      "span_id": "3dc579ff977ab7a1"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_react_0",
+      "tool_name": "search",
+      "arguments": {
+        "query": "Project Falcon budget",
+        "k": 3
+      },
+      "result_digest": "sha256:bd5459d4c5a809475a77346da5bd4de7dc63bfff4778bd32211ebbe5aab6fdeb",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:3675a846423fced9e91ed4134585cb70fb017fdcec807369b5b912042094da22"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_react_1",
+      "tool_name": "write_file",
+      "arguments": {
+        "path": "answers/fact_1.txt",
+        "content": "1200000\n"
+      },
+      "result_digest": "sha256:0d89cdc4b519933f52dbb0f39350ef5535fab5c5185de1fbb27b589001b0d19c",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:3675a846423fced9e91ed4134585cb70fb017fdcec807369b5b912042094da22",
+      "event_hash": "sha256:8c09ddbc0aeb7c5abdca71c5f3d8debc56257356f244fdc3d9a932eaa9718505"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+      "manifest": {
+        "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:a45263f717e2f1263159e604dd9e70b5e4edf6d48de5b96aa4524a357c7e51aa",
+      "manifest": {
+        "files": "sha256:3a640acbd904dae2d57840b4b80aed05e55b4fd2177780e266c374c820f66526"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "answers/fact_1.txt"
+      ],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "The answer is 1200000; I wrote it to answers/fact_1.txt.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 30,
+    "output_tokens": 15,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.014333991,
+    "n_llm_calls": 3,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "d15949984d87237f43175de8024cd2e0",
+    "root_span_id": "377f0763734f1b5a"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:56.246260Z",
+    "ended_at": "2026-12-15T13:51:56.260594Z"
+  }
+}

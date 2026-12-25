@@ -1,0 +1,203 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:f57e2a3b228b199a9dd60bbca2cb01a31715c8d73f57a23991b30e1936065e51",
+ "run_id": "reference",
+ "task_id": "retail-cancel_shipped-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-cancel_shipped-001",
+  "instruction": "Customer leah.rossi@example.com wants order W1028 cancelled because they found a better price.",
+  "task_hash": "sha256:23513cad2e175fdf9ceda477c6176793ce94f8b771c245bc6d6aac106c4dd7b5"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "leah.rossi@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f3629a203553f879"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C010\",\n  \"name\": \"Leah Rossi\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f3629a203553f879"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1028"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "573c38a5a8c37d3d"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1028\",\n  \"customer_id\": \"C010\",\n  \"status\": \"shipped\",\n  \"placed_on\": \"2026-04-13\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-GREEN-L\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 189.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"744 Juniper Pl\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "573c38a5a8c37d3d"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1028 has already shipped, so it can't be cancelled (P5).",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "6bfa3d51c5c226f6"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "leah.rossi@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:3f9d69482ffdce7118b67db3e8f8dbeadfcd1b0dba6a71d17ab4f075e1cbccbc",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:b69b2444e061cf45769023561df3b7228a15f5eda5f47c021bb1d26dc7502e52"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1028"
+   },
+   "result_digest": "sha256:b393f9ab7f5b60a8676f07cc968b65f78a62795ef802e362884f7024f7a02b6a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:b69b2444e061cf45769023561df3b7228a15f5eda5f47c021bb1d26dc7502e52",
+   "event_hash": "sha256:b6e49e560d5239839034c71b2f895e6b0be24dd95f8494d372b19ed9e3ff7d64"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1028 has already shipped, so it can't be cancelled (P5).",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.005001549,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "eb7f598fb53feda372c52845eedf2b31",
+  "root_span_id": "6bfa3d51c5c226f6"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:09.767065Z",
+  "ended_at": "2026-12-15T13:36:09.772067Z"
+ }
+}

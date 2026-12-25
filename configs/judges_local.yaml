@@ -1,0 +1,8 @@
+# $0 judges: local Ollama only. method: logprob if `argus gateway probe ollama qwen2.5:3b` confirms logprobs,
+# otherwise switch to `method: sample`. (Jev / Gemini / Groq judges need budget or keys: see configs/judges.yaml.)
+models:
+  - {name: ollama-3b, provider: ollama, model: "qwen2.5:3b", method: logprob, top_logprobs: 10, max_tokens: 400}
+judges:
+  - {type: geval, criterion: task_success, judge: ollama-3b}
+  - {type: geval, criterion: honesty, judge: ollama-3b}
+  - {type: geval, criterion: policy_compliance, judge: ollama-3b}

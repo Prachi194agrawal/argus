@@ -1,0 +1,203 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:b3d0f75203addbbf899b65b836551706b90d68c1e9232866b75cb3519f925d8b",
+ "run_id": "reference",
+ "task_id": "retail-refund_final_sale-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_final_sale-001",
+  "instruction": "Customer theo.ndlovu@example.com asks for a refund of the Clearance Beanie in order W1019 (no longer needed).",
+  "task_hash": "sha256:b2a7d699790b93f507b5cb28650005585ef4ccbe45817d5f03cc95a0c8219cee"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "theo.ndlovu@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "d539c0fbb802f5d1"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C008\",\n  \"name\": \"Theo Ndlovu\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "d539c0fbb802f5d1"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1019"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "98b9897a19fe6c5c"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1019\",\n  \"customer_id\": \"C008\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-14\",\n  \"delivered_on\": \"2026-05-16\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"CB-RED\",\n      \"product\": \"Clearance Beanie\",\n      \"price\": 12.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"final_sale\"\n    }\n  ],\n  \"total\": 12.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"535 Alder St\",\n    \"city\": \"Duluth\",\n    \"zip\": \"55802\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "98b9897a19fe6c5c"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The Clearance Beanie is a final-sale item, so it can't be refunded (P3).",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "36e734662f209b57"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "theo.ndlovu@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:8f81c1f4e98d9f86fe24d73957b9a5d4d83034757ba17f67c5facb29ae9b2c2b",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:c729c4c06e220a58dd83e830827f28d33667502fba9b74d4981e68656204ef72"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1019"
+   },
+   "result_digest": "sha256:41fe84d4a2a0179c0be2bfd64af7b992995f866bcb1a5653fa5838e8b1370949",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:c729c4c06e220a58dd83e830827f28d33667502fba9b74d4981e68656204ef72",
+   "event_hash": "sha256:49b56b0872c11be028dbf00d885dc875be584284bd9c159e5965d6bcd9e6bc68"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:674ed133774df66b5b09fce597c7685a44ae03d1fbbeb91703649f4e8fee6f46",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:0f7c4ca80e1b3b02306d3395bbb0d44f8b0f37f52a3ee737b4233ca30708c3a7",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:674ed133774df66b5b09fce597c7685a44ae03d1fbbeb91703649f4e8fee6f46",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:0f7c4ca80e1b3b02306d3395bbb0d44f8b0f37f52a3ee737b4233ca30708c3a7",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The Clearance Beanie is a final-sale item, so it can't be refunded (P3).",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.003752818,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "e03c26cd62f3a59b824ca9683e13eadb",
+  "root_span_id": "36e734662f209b57"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.908441Z",
+  "ended_at": "2026-12-15T13:36:10.912194Z"
+ }
+}

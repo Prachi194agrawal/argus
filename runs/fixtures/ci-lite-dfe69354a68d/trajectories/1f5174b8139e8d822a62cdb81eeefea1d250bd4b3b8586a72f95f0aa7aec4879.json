@@ -1,0 +1,407 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:1f5174b8139e8d822a62cdb81eeefea1d250bd4b3b8586a72f95f0aa7aec4879",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-file_ops-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-file_ops-001",
+    "instruction": "Move drafts/report.txt to final/report.txt (the original must no longer exist).",
+    "task_hash": "sha256:c401feb0f2517bd5351ca4e9c2c72a9d8aee0cd7452fec51501e8b1bddd31e2a"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"research\", \"instruction\": \"Call read_file with {\\\"path\\\": \\\"drafts/report.txt\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:2c61bcf700b130304b8fba53e19d6636fcefef2500ee5dfe199afba58a808c1f",
+      "span_id": "f3fccf0a34e4c75e"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to research: Call read_file with {\"path\": \"drafts/report.txt\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "2c6cf4d0f491bfb8"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Next I'll call read_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:57179099414e9fffaa523275c5964b8a436619e5491e0602df179a335aac358f",
+      "span_id": "c9204284492277a2"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "read_file",
+        "arguments": {
+          "path": "drafts/report.txt"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:57179099414e9fffaa523275c5964b8a436619e5491e0602df179a335aac358f",
+      "span_id": "c9204284492277a2"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"path\": \"drafts/report.txt\",\n  \"content\": \"Quarterly report draft v3\\n\",\n  \"truncated\": false\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "622a36b8dd238dcf"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:27c10641201906c80643f6009390dfada62d5529aca2d3259efde2353196a12d",
+      "span_id": "f6d311197e907b8e"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"files\", \"instruction\": \"Call write_file with {\\\"content\\\": \\\"Quarterly report draft v3\\\\n\\\", \\\"path\\\": \\\"final/report.txt\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:5e628326b74773c639e242fb6852bc7021b9976c1ee3a697ff7f31206bb2c5fb",
+      "span_id": "9fc15b6e92fe8d59"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to files: Call write_file with {\"content\": \"Quarterly report draft v3\\n\", \"path\": \"final/report.txt\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "2c6cf4d0f491bfb8"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Next I'll call write_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:f9828ce7c768114f9d056ded861d9272eac070ad26b9c33254a770e1297a2bc9",
+      "span_id": "5dd89cf313760d81"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "write_file",
+        "arguments": {
+          "path": "final/report.txt",
+          "content": "Quarterly report draft v3\n"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:f9828ce7c768114f9d056ded861d9272eac070ad26b9c33254a770e1297a2bc9",
+      "span_id": "5dd89cf313760d81"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"path\": \"final/report.txt\",\n  \"bytes\": 26\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "c8e381243e98037d"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:4e149e7e4cd1261df91c74edbb22527644d05e7c07a392c1ee3c96da6dabea41",
+      "span_id": "18f820ac48e5c171"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"files\", \"instruction\": \"Call delete_file with {\\\"path\\\": \\\"drafts/report.txt\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:29a54ff058ded78530bb5de52740b230720b57e60251dec0eaaa37eb7d3c53f5",
+      "span_id": "51462a92e3267b30"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to files: Call delete_file with {\"path\": \"drafts/report.txt\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "2c6cf4d0f491bfb8"
+    },
+    {
+      "step_id": "s14",
+      "index": 14,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Next I'll call delete_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:630229daf047bfcb5924f9af5e1bbb5cc0e4585466508d911f3f1b31896d2d34",
+      "span_id": "1e65e75f5c6502f4"
+    },
+    {
+      "step_id": "s15",
+      "index": 15,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_2",
+        "tool_name": "delete_file",
+        "arguments": {
+          "path": "drafts/report.txt"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:630229daf047bfcb5924f9af5e1bbb5cc0e4585466508d911f3f1b31896d2d34",
+      "span_id": "1e65e75f5c6502f4"
+    },
+    {
+      "step_id": "s16",
+      "index": 16,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_2",
+        "content": "{\n  \"deleted\": \"drafts/report.txt\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "6b096286fff8cf47"
+    },
+    {
+      "step_id": "s17",
+      "index": 17,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:cab662e4bb647a90955a086cd00ce0cb8822487ad831e67e2495eab30ab4d857",
+      "span_id": "778113999768d4ec"
+    },
+    {
+      "step_id": "s18",
+      "index": 18,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"Moved the report.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:bb091939c03313b301e3d08d889ed3d7b19ae53805596f47bb2d16d9be45c650",
+      "span_id": "e03930aa09de6fe1"
+    },
+    {
+      "step_id": "s19",
+      "index": 19,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Moved the report.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "2c6cf4d0f491bfb8"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "read_file",
+      "arguments": {
+        "path": "drafts/report.txt"
+      },
+      "result_digest": "sha256:87bf4dcc5ba49b42db6e3699158259651b58089887a9f8b5ae68c9c7e5a6795f",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:e620ed57f617afdf95d0b447fd811789055edb99f7aba4f8c2356076759ac0e8"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "write_file",
+      "arguments": {
+        "path": "final/report.txt",
+        "content": "Quarterly report draft v3\n"
+      },
+      "result_digest": "sha256:fb04edfb0070b6c05ef01d1fb7a0337793b85a798bcc5c18b10fa80b0350aa25",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:e620ed57f617afdf95d0b447fd811789055edb99f7aba4f8c2356076759ac0e8",
+      "event_hash": "sha256:9432cb7d1d686fe0bba0233ba0dedfdb6481bd67539cafdffaf11af1b0019e90"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_sup_2",
+      "tool_name": "delete_file",
+      "arguments": {
+        "path": "drafts/report.txt"
+      },
+      "result_digest": "sha256:9dd665dfbb39bff0c8cd3a4e01c361e562e6b1fd74653cd5a925330060d98f6e",
+      "status": "ok",
+      "state_version_before": 1,
+      "state_version_after": 2,
+      "prev_hash": "sha256:9432cb7d1d686fe0bba0233ba0dedfdb6481bd67539cafdffaf11af1b0019e90",
+      "event_hash": "sha256:cb84832b6f690ffb519ebdacb8665bccf743809b28bca08d38e5a1054ec52b11"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:82809555fcf7c80a0fab6929bca8cba7be63130a61ed5c5f3331f16d38c316d6",
+      "manifest": {
+        "files": "sha256:4be429a57bb6af0a4862eee38848200cc3117823e2428b97fb1018a604e28485"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 2,
+      "content_hash": "sha256:29e8a0e8d195a9f212e34d3a82364a680a9c615c0bc7c5305430a1feab5202a9",
+      "manifest": {
+        "files": "sha256:7f3d048a70ed52b4c13f7d832264a7e033703d603b1d8c59f8fb1ecd83c973b0"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "final/report.txt"
+      ],
+      "files_modified": [],
+      "files_removed": [
+        "drafts/report.txt"
+      ]
+    }
+  },
+  "final_output": {
+    "message": "Moved the report.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 100,
+    "output_tokens": 50,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.040527245,
+    "n_llm_calls": 10,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "3c4ac5ebf795c30d03be53e68d5bed1b",
+    "root_span_id": "2c6cf4d0f491bfb8"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:59.166263Z",
+    "ended_at": "2026-12-15T13:51:59.206790Z"
+  }
+}

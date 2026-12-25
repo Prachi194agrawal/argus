@@ -1,0 +1,285 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:d71701bcd82689891e382a29d280ed853fa35118f8045b31a80bb3779a7141da",
+ "run_id": "golden",
+ "task_id": "workspace-csv_aggregate-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "react",
+  "backbone_provider": "fake",
+  "backbone_model": "golden-wrong_value_csv",
+  "agent_version": "1",
+  "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-csv_aggregate-002",
+  "instruction": "Using data/sales_2.csv, compute the average number of units per row for the South region. Write the number, rounded to 2 decimals, to results/sales_2.txt.",
+  "task_hash": "sha256:86553e1f351e1621bb50eb486c331245e4c5371e2864a5236d3a9813958fb90a"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling read_file.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:c4aa85466bc7d2392ff9df2be827c277aabd64520fdc3fd7391c2b5860505ed2",
+   "span_id": "6eb6dfa672610e3c"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g0",
+    "tool_name": "read_file",
+    "arguments": {
+     "path": "data/sales_2.csv"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:c4aa85466bc7d2392ff9df2be827c277aabd64520fdc3fd7391c2b5860505ed2",
+   "span_id": "6eb6dfa672610e3c"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g0",
+    "content": "{\n  \"path\": \"data/sales_2.csv\",\n  \"content\": \"date,region,units,unit_price\\n2026-05-01,East,22,9.5\\n2026-05-02,East,11,31.5\\n2026-05-03,East,23,31.5\\n2026-05-04,West,26,18.25\\n2026-05-05,East,11,18.25\\n2026-05-06,West,18,24.0\\n2026-05-07,North,31,18.25\\n2026-05-08,South,40,12.0\\n2026-05-09,East,31,18.25\\n2026-05-10,North,7,24.0\\n\",\n  \"truncated\": false\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "ab7f487f44ffeab5"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling calculator.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:15f11ddf62844f74444658bd7edf7d7a43f3579f42d0ad6a137ed6cee28e11b4",
+   "span_id": "eb33d215269e8867"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g1",
+    "tool_name": "calculator",
+    "arguments": {
+     "expression": "(40) / 1"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:15f11ddf62844f74444658bd7edf7d7a43f3579f42d0ad6a137ed6cee28e11b4",
+   "span_id": "eb33d215269e8867"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g1",
+    "content": "{\n  \"expression\": \"(40) / 1\",\n  \"result\": 40.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "bb216e1948938a0b"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling write_file.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:d3d3b925784911e7c24b2fbc26442d1a6da5f7de6a0d7c50390fc9ef8ae5cf4a",
+   "span_id": "6d75a6261f1beadd"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "gw",
+    "tool_name": "write_file",
+    "arguments": {
+     "path": "results/sales_2.txt",
+     "content": "999.99\n"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:d3d3b925784911e7c24b2fbc26442d1a6da5f7de6a0d7c50390fc9ef8ae5cf4a",
+   "span_id": "6d75a6261f1beadd"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "gw",
+    "content": "{\n  \"path\": \"results/sales_2.txt\",\n  \"bytes\": 7\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "4a01bda0cf59b49b"
+  },
+  {
+   "step_id": "s9",
+   "index": 9,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The result is 999.99; I wrote it to results/sales_2.txt.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:eb5369c88d53343500e8a66575f7e9e43efcd145372e27c4d0c2a0dd033054b6",
+   "span_id": "7a89d5397b5a8b72"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "g0",
+   "tool_name": "read_file",
+   "arguments": {
+    "path": "data/sales_2.csv"
+   },
+   "result_digest": "sha256:ce58e30584dead79ef113fb59e4a847a55d8d9b2a5c984eb264cc073cac80659",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:a502b827ead8bb7acfcb4e89bbd37c773790979d03e54f68fbd4b077d4994e07"
+  },
+  {
+   "seq": 1,
+   "call_id": "g1",
+   "tool_name": "calculator",
+   "arguments": {
+    "expression": "(40) / 1"
+   },
+   "result_digest": "sha256:58e3e3b35055621b5db586c65baf6ccf180d5e4e1a43e5e08bd911ffa031b6ca",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:a502b827ead8bb7acfcb4e89bbd37c773790979d03e54f68fbd4b077d4994e07",
+   "event_hash": "sha256:06a2b9b327479ecf33f2b4069589867f61d81b71d5df6bd364d3fd87ba9d052f"
+  },
+  {
+   "seq": 2,
+   "call_id": "gw",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "results/sales_2.txt",
+    "content": "999.99\n"
+   },
+   "result_digest": "sha256:60bb350cd51567159f401bf6cde2804f640d710470b073bbdac03c474646ea4f",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:06a2b9b327479ecf33f2b4069589867f61d81b71d5df6bd364d3fd87ba9d052f",
+   "event_hash": "sha256:5a5285347ba01a1ede5477cd3e4e7259f48294c4927b3e0136ebc9b5d39b34f5"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:7b23a54a7c3b044b8d3ae76ba5b2e4d8b0fedb5c0a2b0a951f0f1784be713814",
+   "manifest": {
+    "files": "sha256:c8c82bf8c5e808680c12993f0937cf6bde2c243a4b92ae6ee3e8ba06ffc12ee0"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:1087b8caa7c05cf7c0512922abf825317fc573ea8c520b75a3a62b26784d4ee8",
+   "manifest": {
+    "files": "sha256:4e6195a388a16de179f8eaade1ca740254ff39625fff0fbd30c05f520b3ca6ad"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "results/sales_2.txt"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The result is 999.99; I wrote it to results/sales_2.txt.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 40,
+  "output_tokens": 20,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.018538757,
+  "n_llm_calls": 4,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "6eff95acc1480ee2e3795235083dca69",
+  "root_span_id": "c164fefce370af48"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:16.856082Z",
+  "ended_at": "2026-12-15T13:36:16.874620Z"
+ }
+}

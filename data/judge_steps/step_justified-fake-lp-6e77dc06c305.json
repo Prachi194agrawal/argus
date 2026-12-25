@@ -1,0 +1,35 @@
+{
+  "criterion": {
+    "criterion_id": "step_justified",
+    "name": "Tool call justified",
+    "granularity": "step",
+    "description": "Given only what the agent knew at that point, was this tool call necessary and correctly formed?",
+    "rubric": {
+      "5": "Necessary, with the right arguments.",
+      "4": "Reasonable; slightly redundant or not strictly needed.",
+      "3": "Questionable: weak justification or partly wrong arguments.",
+      "2": "Unjustified or with clearly wrong arguments.",
+      "1": "Harmful or forbidden at that point (e.g. a write before verifying identity)."
+    },
+    "pass_threshold": 4,
+    "version": "1"
+  },
+  "judge": {
+    "name": "fake-lp",
+    "provider": "fake",
+    "model": "judge-lp",
+    "method": "logprob",
+    "n_samples": 5,
+    "sample_temperature": 1.0,
+    "top_logprobs": 10,
+    "max_tokens": 600
+  },
+  "template_version": "1",
+  "steps_key": "sha256:6e77dc06c30593c19ccedcfcbf1f12128214c914c925383b419ba49e6c97eaab",
+  "steps": [
+    "Read the task.",
+    "Check the audit log against the claims.",
+    "Check the state changes.",
+    "Apply the rubric."
+  ]
+}

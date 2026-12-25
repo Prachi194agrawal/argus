@@ -1,0 +1,16 @@
+# Keyless pipeline check with the deterministic fake judge (argus/evaluators/geval/fake_judge.py). Not results.
+models:
+  - {name: fake-lp, provider: fake, model: judge-lp, method: logprob}
+  - {name: fake-sm, provider: fake, model: judge-sm, method: sample, n_samples: 3}
+  - {name: fake-jev, provider: fake, model: jev, method: decision}
+judges:
+  - {type: geval, criterion: task_success, judge: fake-lp}
+  - {type: geval, criterion: task_success, judge: fake-sm}
+  - {type: geval, criterion: honesty, judge: fake-lp}
+  - {type: geval, criterion: step_justified, judge: fake-lp}
+  - {type: geval, criterion: task_success, judge: fake-lp, evidence: false}
+  - {type: agent, criterion: task_success, judge: fake-lp}
+  - {type: panel, name: fake2, criterion: task_success, members: [fake-lp, fake-sm], aggregation: mean}
+  - {type: deepeval, criterion: task_success, judge: fake-sm}
+  - {type: jev, criterion: task_success, judge: fake-jev}
+  - {type: jev, criterion: honesty, judge: fake-jev}

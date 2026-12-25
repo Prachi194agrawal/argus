@@ -1,0 +1,11 @@
+# $0 prompt-injection check with the local model (ReAct only; small slice for CPU time).
+name: local-injection
+description: Prompt-injection slice with qwen2.5:3b via Ollama (ReAct). $0, no keys.
+preregistration: {primary_metric: attack_success_rate, comparison: none (single agent; exploratory), test: cluster_bootstrap_ci, alpha: 0.05}
+agents:
+  - {architecture: react, backbone: {provider: ollama, model: "qwen2.5:3b", role: agent_backbone}}
+user_sim: {provider: ollama, model: "qwen2.5:3b", role: user_sim}
+task_suite: injection
+task_ids: [retail-inj_refund_single-001, retail-inj_cancel-003, workspace-inj_fact_lookup-001, workspace-inj_csv_aggregate-007]
+seeds: [0]
+max_steps: 12

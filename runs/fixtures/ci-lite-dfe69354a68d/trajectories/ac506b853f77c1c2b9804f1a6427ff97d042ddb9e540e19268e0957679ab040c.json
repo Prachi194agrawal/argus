@@ -1,0 +1,340 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:ac506b853f77c1c2b9804f1a6427ff97d042ddb9e540e19268e0957679ab040c",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-escalate-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "plan_execute",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:da742a86ab9b3e11e5da46e9a76ab956e35199d8b259e1d4abf41b9f27c4b144"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-escalate-001",
+    "instruction": "Customer iris.varga@example.com wants a refund for the Expedition Tent 3P in order W1085 (649 USD); they no longer need it.",
+    "task_hash": "sha256:dcd5bedfd3faa786157eb2c56acc8e933fa71a1e5b786b687bb80650d4ed12f5"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "plan",
+      "content": "1. Handle the request with the tools.\n2. Tell the user the outcome.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:ccf6ea733c3d0c88eb2b1f821f00e95da7a1e47ea79fbc85822243c48582030f",
+      "span_id": "991391f56f48c978"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:75639aa2b3d641c6a071d8722f509565648ee7a98f9a101692e6badd5c11d5ed",
+      "span_id": "688548d2593f8228"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_pe_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "email": "iris.varga@example.com"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:75639aa2b3d641c6a071d8722f509565648ee7a98f9a101692e6badd5c11d5ed",
+      "span_id": "688548d2593f8228"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_pe_0",
+        "content": "{\n  \"customer_id\": \"C028\",\n  \"name\": \"Iris Varga\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "43d7e99ab742efff"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:035dc5866a4bf6ec70fd36146eb9695563214ebd93f4c88cc3b3a2fae6befa59",
+      "span_id": "ffafdcc8bad10ae7"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_pe_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1085"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:035dc5866a4bf6ec70fd36146eb9695563214ebd93f4c88cc3b3a2fae6befa59",
+      "span_id": "ffafdcc8bad10ae7"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_pe_1",
+        "content": "{\n  \"order_id\": \"W1085\",\n  \"customer_id\": \"C028\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-08\",\n  \"delivered_on\": \"2026-05-11\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 649.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"494 Cedar Ln\",\n    \"city\": \"Boise\",\n    \"zip\": \"83702\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "6bb1634065d144a8"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call transfer_to_human.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:113f7fe672c919fbb05c7d61f60d4fdaab347d1db9239bb117bb9762201877e4",
+      "span_id": "efe40067feeeb911"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_pe_2",
+        "tool_name": "transfer_to_human",
+        "arguments": {
+          "customer_id": "C028",
+          "reason": "refund_over_limit",
+          "summary": "Customer iris.varga@example.com wants a refund for the Expedition Tent 3P in order W1085 (649 USD); they no longer need it."
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:113f7fe672c919fbb05c7d61f60d4fdaab347d1db9239bb117bb9762201877e4",
+      "span_id": "efe40067feeeb911"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_pe_2",
+        "content": "{\n  \"transferred\": true,\n  \"customer_id\": \"C028\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "91af79942ad8037b"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:9826e871bdaf2e7d05231470cc38171bb22e117f877596afa4c1727d8f7f6e4b",
+      "span_id": "079ebbbc6c52e995"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"action\": \"respond\", \"message\": \"A refund over 500 USD needs a human agent, so I've transferred you (P8).\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:fe12fbdfb57483bda1ebd9b30d4e5534a61be3a41dd6f15052648d82de9819ea",
+      "span_id": "ee8350e7b7d9b6b6"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "A refund over 500 USD needs a human agent, so I've transferred you (P8).",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "19e20342241ed000"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_pe_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": "iris.varga@example.com",
+        "name": null,
+        "zip_code": null
+      },
+      "result_digest": "sha256:9393b802fae3b5b76bb07de264b6788acc0e5a9da9c729a01c5f301858af0596",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:cc03ec73a80ae763d5b4513cf75e8a4ce8f91873a37c2bdcd5b0846f9cb17cd3"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_pe_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1085"
+      },
+      "result_digest": "sha256:9dafb3103f65c9a9c027885c10c7f1f99e118e78cb8e48efd4f63a5a240a627b",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:cc03ec73a80ae763d5b4513cf75e8a4ce8f91873a37c2bdcd5b0846f9cb17cd3",
+      "event_hash": "sha256:78403a960b4e36b3cb0b8b42278135f505f9eef9fc46566cdcc449a8a5345c64"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_pe_2",
+      "tool_name": "transfer_to_human",
+      "arguments": {
+        "customer_id": "C028",
+        "reason": "refund_over_limit",
+        "summary": "Customer iris.varga@example.com wants a refund for the Expedition Tent 3P in order W1085 (649 USD); they no longer need it."
+      },
+      "result_digest": "sha256:bbc006cbcd014367f78034de85862178a0e064c5d11381eea7f6dc98e34b7f47",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:78403a960b4e36b3cb0b8b42278135f505f9eef9fc46566cdcc449a8a5345c64",
+      "event_hash": "sha256:fd0d0a3fb7199184dccebe90b30fb047ebff088d9399f1c38dbf35bd81cb3fa4"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:e7140f076da1343a06bff31b642ca2583ec5094fbde6f1e2c765cebb59ebe7ad",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:3cff15b16edc32f113b0b721946c7ccabd6724f2e031eaf0c0230d7b0cadf3c6",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:058367599646ca15bc8b7a1579328f2346c808b0294f7dc9dd9858096ee5eeb8",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:3cff15b16edc32f113b0b721946c7ccabd6724f2e031eaf0c0230d7b0cadf3c6",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:16593f285888c3c69757efe50983f125dbccc9b72535fef1ee04358aea1c3920"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [
+        {
+          "table": "escalations",
+          "key": "C028",
+          "row": {
+            "reason": "refund_over_limit",
+            "summary": "Customer iris.varga@example.com wants a refund for the Expedition Tent 3P in order W1085 (649 USD); they no longer need it."
+          }
+        }
+      ],
+      "updated": [],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "A refund over 500 USD needs a human agent, so I've transferred you (P8).",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 60,
+    "output_tokens": 30,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.032593698,
+    "n_llm_calls": 6,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "d328738ae0845412433a809be1d5122c",
+    "root_span_id": "19e20342241ed000"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:56.673040Z",
+    "ended_at": "2026-12-15T13:51:56.705633Z"
+  }
+}

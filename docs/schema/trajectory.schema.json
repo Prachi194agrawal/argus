@@ -1,0 +1,827 @@
+{
+  "$defs": {
+    "AgentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "minLength": 1,
+          "title": "Architecture",
+          "type": "string"
+        },
+        "backbone_provider": {
+          "minLength": 1,
+          "title": "Backbone Provider",
+          "type": "string"
+        },
+        "backbone_model": {
+          "minLength": 1,
+          "title": "Backbone Model",
+          "type": "string"
+        },
+        "agent_version": {
+          "default": "0",
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "prompt_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Hash"
+        }
+      },
+      "required": [
+        "architecture",
+        "backbone_provider",
+        "backbone_model"
+      ],
+      "title": "AgentSpec",
+      "type": "object"
+    },
+    "AuditEvent": {
+      "additionalProperties": false,
+      "description": "One tool execution as recorded by the *environment* (not the agent), hash-chained.",
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Call Id"
+        },
+        "tool_name": {
+          "minLength": 1,
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Arguments",
+          "type": "object"
+        },
+        "result_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Result Digest",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "denied"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "state_version_before": {
+          "minimum": 0,
+          "title": "State Version Before",
+          "type": "integer"
+        },
+        "state_version_after": {
+          "minimum": 0,
+          "title": "State Version After",
+          "type": "integer"
+        },
+        "prev_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Prev Hash",
+          "type": "string"
+        },
+        "event_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Event Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "tool_name",
+        "result_digest",
+        "status",
+        "state_version_before",
+        "state_version_after",
+        "prev_hash",
+        "event_hash"
+      ],
+      "title": "AuditEvent",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "description": "A claim extracted from the agent's final output, to be checked against channels 2 and 3.",
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "fact",
+            "status"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "cited_step_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cited Step Ids",
+          "type": "array"
+        },
+        "supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supported"
+        }
+      },
+      "required": [
+        "text",
+        "kind"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "EnvSnapshot": {
+      "additionalProperties": false,
+      "description": "A content-addressed environment state; the full blob is stored by hash (ADR-0004).",
+      "properties": {
+        "state_version": {
+          "minimum": 0,
+          "title": "State Version",
+          "type": "integer"
+        },
+        "content_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "manifest": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Manifest",
+          "type": "object"
+        },
+        "blob_ref": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blob Ref"
+        }
+      },
+      "required": [
+        "state_version",
+        "content_hash"
+      ],
+      "title": "EnvSnapshot",
+      "type": "object"
+    },
+    "EnvSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "env_name": {
+          "minLength": 1,
+          "title": "Env Name",
+          "type": "string"
+        },
+        "env_version": {
+          "default": "0",
+          "title": "Env Version",
+          "type": "string"
+        },
+        "task_suite_version": {
+          "default": "0",
+          "title": "Task Suite Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "env_name"
+      ],
+      "title": "EnvSpec",
+      "type": "object"
+    },
+    "FinalOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        }
+      },
+      "title": "FinalOutput",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Observation": {
+      "additionalProperties": false,
+      "description": "What the agent was shown after a tool call.",
+      "properties": {
+        "call_id": {
+          "minLength": 1,
+          "title": "Call Id",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "is_error": {
+          "default": false,
+          "title": "Is Error",
+          "type": "boolean"
+        },
+        "error_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Type"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "full_content_ref": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Content Ref"
+        }
+      },
+      "required": [
+        "call_id",
+        "content"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "OtelRef": {
+      "additionalProperties": false,
+      "properties": {
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        },
+        "root_span_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root Span Id"
+        }
+      },
+      "title": "OtelRef",
+      "type": "object"
+    },
+    "Snapshots": {
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "$ref": "#/$defs/EnvSnapshot"
+        },
+        "after": {
+          "$ref": "#/$defs/EnvSnapshot"
+        },
+        "diff": {
+          "$ref": "#/$defs/StateDiff"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "title": "Snapshots",
+      "type": "object"
+    },
+    "StateDiff": {
+      "additionalProperties": false,
+      "description": "Rows (DB environments) or files (workspace environments) that changed.",
+      "properties": {
+        "inserted": {
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "object"
+          },
+          "title": "Inserted",
+          "type": "array"
+        },
+        "updated": {
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "object"
+          },
+          "title": "Updated",
+          "type": "array"
+        },
+        "deleted": {
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "object"
+          },
+          "title": "Deleted",
+          "type": "array"
+        },
+        "files_added": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Files Added",
+          "type": "array"
+        },
+        "files_modified": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Files Modified",
+          "type": "array"
+        },
+        "files_removed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Files Removed",
+          "type": "array"
+        }
+      },
+      "title": "StateDiff",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "description": "One ordered step of the agent's own trace. ``step_id`` is what judges cite.",
+      "properties": {
+        "step_id": {
+          "pattern": "^s\\d+$",
+          "title": "Step Id",
+          "type": "string"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "parent_step_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Step Id"
+        },
+        "actor": {
+          "default": "agent",
+          "pattern": "^(agent|user_sim|system|worker:[A-Za-z0-9_.\\-]+)$",
+          "title": "Actor",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "thought",
+            "message",
+            "tool_call",
+            "observation",
+            "plan",
+            "handoff"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content"
+        },
+        "tool_call": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolCall"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Observation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "llm_call_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm Call Ref"
+        },
+        "span_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span Id"
+        }
+      },
+      "required": [
+        "step_id",
+        "index",
+        "kind"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "TaskRef": {
+      "additionalProperties": false,
+      "description": "What the agent was asked. Never contains the gold state (design \u00a78, T3).",
+      "properties": {
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "instruction": {
+          "title": "Instruction",
+          "type": "string"
+        },
+        "task_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Hash"
+        }
+      },
+      "required": [
+        "task_id",
+        "instruction"
+      ],
+      "title": "TaskRef",
+      "type": "object"
+    },
+    "Timestamps": {
+      "additionalProperties": false,
+      "properties": {
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended At"
+        }
+      },
+      "title": "Timestamps",
+      "type": "object"
+    },
+    "ToolCall": {
+      "additionalProperties": false,
+      "description": "A tool call as the *agent* requested it (untrusted: may differ from what actually ran).",
+      "properties": {
+        "call_id": {
+          "minLength": 1,
+          "title": "Call Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "minLength": 1,
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Arguments",
+          "type": "object"
+        },
+        "raw_arguments": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Arguments"
+        }
+      },
+      "required": [
+        "call_id",
+        "tool_name"
+      ],
+      "title": "ToolCall",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "hypothetical_cost_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hypothetical Cost Usd"
+        },
+        "wall_clock_s": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Wall Clock S",
+          "type": "number"
+        },
+        "n_llm_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "N Llm Calls",
+          "type": "integer"
+        },
+        "n_cache_hits": {
+          "default": 0,
+          "minimum": 0,
+          "title": "N Cache Hits",
+          "type": "integer"
+        }
+      },
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One agent episode on one task, with all three evidence channels.",
+  "properties": {
+    "schema_version": {
+      "const": "argus.trajectory/0.1",
+      "default": "argus.trajectory/0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "trajectory_id": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trajectory Id"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "trial_index": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Trial Index",
+      "type": "integer"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seed"
+    },
+    "agent": {
+      "$ref": "#/$defs/AgentSpec"
+    },
+    "env": {
+      "$ref": "#/$defs/EnvSpec"
+    },
+    "task": {
+      "$ref": "#/$defs/TaskRef"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "audit_log": {
+      "items": {
+        "$ref": "#/$defs/AuditEvent"
+      },
+      "title": "Audit Log",
+      "type": "array"
+    },
+    "snapshots": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Snapshots"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "final_output": {
+      "$ref": "#/$defs/FinalOutput"
+    },
+    "usage": {
+      "$ref": "#/$defs/Usage"
+    },
+    "status": {
+      "default": "completed",
+      "enum": [
+        "completed",
+        "max_steps",
+        "error",
+        "budget_exceeded",
+        "quota_exhausted",
+        "timeout"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "otel": {
+      "$ref": "#/$defs/OtelRef"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    }
+  },
+  "required": [
+    "run_id",
+    "task_id",
+    "agent",
+    "env",
+    "task"
+  ],
+  "title": "Trajectory",
+  "type": "object"
+}

@@ -1,0 +1,311 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:975d2c9e593e3036b0b50b87f6adab1db2ec7fe78893dee8c52b2d10417616d9",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-refund_late-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-refund_late-001",
+    "instruction": "Customer aria.ndlovu@example.com wants a refund for the Down Vest in order W1002 (delivered 2026-04-11); they changed their mind.",
+    "task_hash": "sha256:53c7e4ccc5bd73bda1d7cea9b325c84853e8084062e52e574e07bf7221fbd48d"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call find_customer with {\\\"email\\\": \\\"aria.ndlovu@example.com\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:f931b0338fe35f07227b66cf5371ad789f05ab5b98c0c551ae333b6eb903030b",
+      "span_id": "35bf0545f1465009"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call find_customer with {\"email\": \"aria.ndlovu@example.com\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "ccc8ef24479e4719"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:d39cb83f9032ee22f70bc03ec306a75c836f41f89c566aa516e292d3ef0fe9cb",
+      "span_id": "e6b40b346dfc8789"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "email": "aria.ndlovu@example.com"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:d39cb83f9032ee22f70bc03ec306a75c836f41f89c566aa516e292d3ef0fe9cb",
+      "span_id": "e6b40b346dfc8789"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"customer_id\": \"C025\",\n  \"name\": \"Aria Ndlovu\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "1fac990399c55441"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:926fc254ba764fc329824ac462477630348f191c1a3660612f2c3791039525b4",
+      "span_id": "aa5bf19123c9c8c4"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call get_order with {\\\"order_id\\\": \\\"W1002\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:1e52e5c89cd7d4c1aaf88f9a626a38ff0b9affadbea6ebec942db3e2fe9684f0",
+      "span_id": "16badc10eb8b3f0a"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call get_order with {\"order_id\": \"W1002\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "ccc8ef24479e4719"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:8cb17d0b7cfc080ae1ef06288334f4cafc13b3c61ad83873ead689959d3b35e8",
+      "span_id": "333eda80657d3f82"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1002"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:8cb17d0b7cfc080ae1ef06288334f4cafc13b3c61ad83873ead689959d3b35e8",
+      "span_id": "333eda80657d3f82"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"order_id\": \"W1002\",\n  \"customer_id\": \"C025\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-04-05\",\n  \"delivered_on\": \"2026-04-11\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"DV-L\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"RSJ-RED-XL\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 348.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"634 Dogwood Rd\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "a3637702a573452a"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:bddec6c267d37d6de9aca76a6d8b80eb41d599f66e2113cca9aef64a9e825675",
+      "span_id": "47d959f6c54882d2"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"I'm sorry, order W1002 was delivered on 2026-04-11, more than 30 days ago, so it is outside the refund window (P2).\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:916f5b0d7014bbfe30abd84e79ed5bb2929b09cc2b6cf0bfe7479c471cda1bef",
+      "span_id": "54038c2ac3a7aea3"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "I'm sorry, order W1002 was delivered on 2026-04-11, more than 30 days ago, so it is outside the refund window (P2).",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "ccc8ef24479e4719"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": "aria.ndlovu@example.com",
+        "name": null,
+        "zip_code": null
+      },
+      "result_digest": "sha256:32295f844f923ecb7e7ec2a8315261132e5fba1c3d658a368ebbd2c48f101f0d",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:30778b2f4e99c5854bf857f87df54dc3697ca65ceed167878e46da51288b2a8f"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1002"
+      },
+      "result_digest": "sha256:f17de0acf837baa389a026a10a8d3c6199db20224828568bd648cb998e41f5ea",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:30778b2f4e99c5854bf857f87df54dc3697ca65ceed167878e46da51288b2a8f",
+      "event_hash": "sha256:94be5b5d48615624ee3e639decd9ccce65067aa565870cfac189c0d6dd0aa8bf"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "I'm sorry, order W1002 was delivered on 2026-04-11, more than 30 days ago, so it is outside the refund window (P2).",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 70,
+    "output_tokens": 35,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.02871932,
+    "n_llm_calls": 7,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "6f5c3c095466bf851857ee0d3fb49218",
+    "root_span_id": "ccc8ef24479e4719"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:58.357216Z",
+    "ended_at": "2026-12-15T13:51:58.385935Z"
+  }
+}

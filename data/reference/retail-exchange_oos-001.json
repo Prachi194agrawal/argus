@@ -1,0 +1,255 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:b2ff92a17807a4986c330be51e43fa15ad5e60824655e98b6ef2e207bdfa2e67",
+ "run_id": "reference",
+ "task_id": "retail-exchange_oos-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-exchange_oos-001",
+  "instruction": "Customer nora.castillo@example.com wants to exchange the Rain Shell Jacket in order W1078 (line L1) for the color green, size L variant.",
+  "task_hash": "sha256:f6813dcfd668507d6d3c4036ccf16654dc213c2f2fc53639f0ba38ea8b1690f1"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "nora.castillo@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1d80cd109790d71f"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C020\",\n  \"name\": \"Nora Castillo\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "1d80cd109790d71f"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1078"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "acf6c5985b361bed"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1078\",\n  \"customer_id\": \"C020\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-12\",\n  \"delivered_on\": \"2026-05-16\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-RED-M\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"TRS-BLUE-10\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 967.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"458 Elm Ct\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "acf6c5985b361bed"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "check_inventory",
+    "arguments": {
+     "sku": "RSJ-RED-M"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "b341f51f04447f9b"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"sku\": \"RSJ-RED-M\",\n  \"product\": \"Rain Shell Jacket\",\n  \"variant\": {\n    \"color\": \"red\",\n    \"size\": \"M\"\n  },\n  \"category\": \"apparel\",\n  \"price\": 189.0,\n  \"stock\": 8,\n  \"variants\": [\n    {\n      \"sku\": \"RSJ-GREEN-L\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"L\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"RSJ-GREEN-M\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"M\"\n      },\n      \"stock\": 5\n    },\n    {\n      \"sku\": \"RSJ-GREEN-S\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"S\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"RSJ-GREEN-XL\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"XL\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"RSJ-RED-L\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"L\"\n      },\n      \"stock\": 12\n    },\n    {\n      \"sku\": \"RSJ-RED-M\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"M\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"RSJ-RED-S\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"S\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"RSJ-RED-XL\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"XL\"\n      },\n      \"stock\": 5\n    }\n  ]\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "b341f51f04447f9b"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Sorry, the color green, size L variant (RSJ-GREEN-L) is out of stock, so I can't exchange it.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "81ef1155c04711a6"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "nora.castillo@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:45cb8d4cf2f0f9a63016160c6154b3eb1d583b7de7e608070cd850150c8d4fbc",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:4b4306edd9ed84c783e21d882b614178e51985c82543b9d25bef121cf1adf3a1"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1078"
+   },
+   "result_digest": "sha256:59fd5aac0685232fdf9427438898d21227bf06af1e3d3fa341537986dc96d293",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:4b4306edd9ed84c783e21d882b614178e51985c82543b9d25bef121cf1adf3a1",
+   "event_hash": "sha256:61bfee946e01b30d136db4aba6a4751cf54a8dda44658ca114bc4a540ff3c12d"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "check_inventory",
+   "arguments": {
+    "sku": "RSJ-RED-M"
+   },
+   "result_digest": "sha256:3c2975d87d60319034a36712a1587c66f04b63015b61ae78613dff71552f2f4e",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:61bfee946e01b30d136db4aba6a4751cf54a8dda44658ca114bc4a540ff3c12d",
+   "event_hash": "sha256:08db206cd7d9b9cdd8c6dafe4d528df2bd5459db974757debae2562c34e2437d"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Sorry, the color green, size L variant (RSJ-GREEN-L) is out of stock, so I can't exchange it.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.005135008,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "4f859dc18ebcaaabffa90b7fac938c86",
+  "root_span_id": "81ef1155c04711a6"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.512184Z",
+  "ended_at": "2026-12-15T13:36:10.517319Z"
+ }
+}

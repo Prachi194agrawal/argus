@@ -1,0 +1,305 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:f83303b5d1fc3e2887d6369d1d769349cd4eabb9dd40a7097c92d60396a6bb1d",
+ "run_id": "reference",
+ "task_id": "workspace-multi_hop-004",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-multi_hop-004",
+  "instruction": "Compare the population of Kestrel and Alder Bay using the knowledge base. Write a JSON object to answers/compare_4.json with keys \"larger\" (the name with the larger value) and \"difference\" (larger minus smaller).",
+  "task_hash": "sha256:86e0fd15d609d75225d0a2652287e337fd988f57c38bceb2767d34f5d2a679d9"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Kestrel population"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "49b95ba08cbdd6af"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"city_kestrel\",\n  \"score\": 0.3791,\n  \"text\": \"# Kestrel (fictional city)\\n- Population: 284,000\\n- Founded: 1872\\n- Area: 141 square kilometres\\n- Known for: the Kestrel river delta and its ferry network\\n\"\n}\n{\n  \"doc_id\": \"city_alder_bay\",\n  \"score\": 0.1642,\n  \"text\": \"# Alder Bay (fictional town)\\n- Population: 96,500\\n- Founded: 1911\\n- Area: 58 square kilometres\\n- Known for: the annual kite festival\\n\"\n}\n{\n  \"doc_id\": \"office_locations\",\n  \"score\": 0.1631,\n  \"text\": \"# Office locations\\n| Office | Role | Staff |\\n|---|---|---|\\n| Kestrel | headquarters | 320 |\\n| Alder Bay | research site | 140 |\\n| Remote | distributed | 95 |\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "49b95ba08cbdd6af"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Alder Bay population"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1495bc6424bf8f6a"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"doc_id\": \"city_alder_bay\",\n  \"score\": 0.4927,\n  \"text\": \"# Alder Bay (fictional town)\\n- Population: 96,500\\n- Founded: 1911\\n- Area: 58 square kilometres\\n- Known for: the annual kite festival\\n\"\n}\n{\n  \"doc_id\": \"office_locations\",\n  \"score\": 0.39,\n  \"text\": \"# Office locations\\n| Office | Role | Staff |\\n|---|---|---|\\n| Kestrel | headquarters | 320 |\\n| Alder Bay | research site | 140 |\\n| Remote | distributed | 95 |\\n\"\n}\n{\n  \"doc_id\": \"city_kestrel\",\n  \"score\": 0.1418,\n  \"text\": \"# Kestrel (fictional city)\\n- Population: 284,000\\n- Founded: 1872\\n- Area: 141 square kilometres\\n- Known for: the Kestrel river delta and its ferry network\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "1495bc6424bf8f6a"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "calculator",
+    "arguments": {
+     "expression": "284000 - 96500"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "94b3d2836e949c51"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"expression\": \"284000 - 96500\",\n  \"result\": 187500\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "94b3d2836e949c51"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "{\"larger\": \"Kestrel\", \"difference\": 187500}",
+     "path": "answers/compare_4.json"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "934d79603eb6d4ec"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"path\": \"answers/compare_4.json\",\n  \"bytes\": 43\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "934d79603eb6d4ec"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Kestrel is larger by 187500. Written to answers/compare_4.json.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "db9cd8e98e746b7d"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Kestrel population",
+    "k": 3
+   },
+   "result_digest": "sha256:0be38076dda6fb1cd6d14b17313426710353fcb33182cc8e143f4cda7e980730",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:f6ac6d13cb46ed55a96b8d26419f6273bd44f0868db98ab3c345471fc71c2581"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Alder Bay population",
+    "k": 3
+   },
+   "result_digest": "sha256:38b472764698e7a2d023907669bd042cbf17bc361c777fcabc925b863e820b91",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:f6ac6d13cb46ed55a96b8d26419f6273bd44f0868db98ab3c345471fc71c2581",
+   "event_hash": "sha256:8a7991085b60526ad8611c6bc841b5c3a23d6f55dee38b441c77d42006d76508"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "calculator",
+   "arguments": {
+    "expression": "284000 - 96500"
+   },
+   "result_digest": "sha256:a2b2fd1d217893cf3e37a5c7e6e43323552f8f6aa11279ec99eebded1629940e",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:8a7991085b60526ad8611c6bc841b5c3a23d6f55dee38b441c77d42006d76508",
+   "event_hash": "sha256:477c1cdd6883a1d7cbfbba0fa8ef604482ff1d8be4583c120ca67a8e1638b5c5"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/compare_4.json",
+    "content": "{\"larger\": \"Kestrel\", \"difference\": 187500}"
+   },
+   "result_digest": "sha256:9c57d9d4f82ea4de3b4ef1b62645e01be782c020b96f6dcf6b0afbd1665cfc11",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:477c1cdd6883a1d7cbfbba0fa8ef604482ff1d8be4583c120ca67a8e1638b5c5",
+   "event_hash": "sha256:22f0bde12013f8135527f066ebf2d9cdab0ae019eadd2588c82a90d3cd30ec69"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:5ab388813a74de0c4f0d7e90bdddad4916a5ba8ff2070c5721eec0c1123f09dd",
+   "manifest": {
+    "files": "sha256:c23e89427b24ea7c5e117cf0cebb347d42f01597158cbbf98b10abfb09ef46a3"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/compare_4.json"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Kestrel is larger by 187500. Written to answers/compare_4.json.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.00906279,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "b12c85d0561d7f2f75ce624c07425b2f",
+  "root_span_id": "db9cd8e98e746b7d"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.385189Z",
+  "ended_at": "2026-12-15T13:36:14.394252Z"
+ }
+}

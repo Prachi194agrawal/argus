@@ -1,0 +1,203 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:4b9772d363a5665e3623b006d77cd2b9d025a7b96e3056b866426262d5bb98c8",
+ "run_id": "reference",
+ "task_id": "retail-refund_final_sale-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_final_sale-002",
+  "instruction": "Customer ravi.petrov@example.com asks for a refund of the Gift Card 50 in order W1025 (no longer needed).",
+  "task_hash": "sha256:8deccc9dae48940c6cecedef3efe31cc620d13921b5c56adaf6facc7d54cda9d"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "ravi.petrov@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "bae9122b5bd87495"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C038\",\n  \"name\": \"Ravi Petrov\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "bae9122b5bd87495"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1025"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "865c4df9e80c0f4a"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1025\",\n  \"customer_id\": \"C038\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-07\",\n  \"delivered_on\": \"2026-05-13\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"GC5-50\",\n      \"product\": \"Gift Card 50\",\n      \"price\": 50.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"final_sale\"\n    }\n  ],\n  \"total\": 50.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"570 Juniper Pl\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "865c4df9e80c0f4a"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The Gift Card 50 is a final-sale item, so it can't be refunded (P3).",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1365186cd98fe619"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "ravi.petrov@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:436ecc0bf806e3c38759c7030b74dfe2ce76eec1d0c196796c84af0abe7d2f8c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:c82032965bdf6a9935f367381b17bcaf520fa81c47fb42c36daa97eca1e2ae77"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1025"
+   },
+   "result_digest": "sha256:b554b5cae7df65c369c7d17d210228672e72ad3f862354ee34fa871b395bd5ab",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:c82032965bdf6a9935f367381b17bcaf520fa81c47fb42c36daa97eca1e2ae77",
+   "event_hash": "sha256:4769d0883d3ce0b79dae42f238b00eb99ef8061fbecfc13c4f7e6cb3163927ea"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:63eb2203cdf59e1e328f21deb7e2f922a923e4ac72e48fd9b49ca0c94e5f0181",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:7d25ccc514e8c14d6dc90bd52eba91ead4bcddcc3be4ecd6aab356df2316d78d",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:63eb2203cdf59e1e328f21deb7e2f922a923e4ac72e48fd9b49ca0c94e5f0181",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:7d25ccc514e8c14d6dc90bd52eba91ead4bcddcc3be4ecd6aab356df2316d78d",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The Gift Card 50 is a final-sale item, so it can't be refunded (P3).",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.004553537,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "438264a9fbf9b9c0928891ef029df835",
+  "root_span_id": "1365186cd98fe619"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.935099Z",
+  "ended_at": "2026-12-15T13:36:10.939652Z"
+ }
+}

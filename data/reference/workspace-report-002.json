@@ -1,0 +1,253 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:9c750da0014c054b12469989513ffd003287c1e9f63b990ae15434a4b02c04f1",
+ "run_id": "reference",
+ "task_id": "workspace-report-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-report-002",
+  "instruction": "Write a short markdown report on battery packs to reports/report_2.md, with one bullet per item (L-40, L-60) giving its key figure from the knowledge base.",
+  "task_hash": "sha256:6317796836aa2dfbf5f9da2a348fa154e6bbbd936c7017bd84ee03c24957c3ac"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Lumen L-40"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f375593f4f1832f5"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"lumen_l40\",\n  \"score\": 0.6104,\n  \"text\": \"# Lumen L-40 battery pack\\nSpecification sheet for the Lumen L-40 portable battery (fictional product).\\n- Capacity: 4,800 mAh\\n- Weight: 212 g\\n- Full charge time: 95 minutes\\n- List price: 79 USD\\n\"\n}\n{\n  \"doc_id\": \"lumen_l60\",\n  \"score\": 0.39,\n  \"text\": \"# Lumen L-60 battery pack\\nSpecification sheet for the Lumen L-60 portable battery (fictional product).\\n- Capacity: 6,400 mAh\\n- Weight: 268 g\\n- Full charge time: 120 minutes\\n- List price: 109 USD\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f375593f4f1832f5"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Lumen L-60"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "73a9f29d57faf9d7"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"doc_id\": \"lumen_l60\",\n  \"score\": 0.6104,\n  \"text\": \"# Lumen L-60 battery pack\\nSpecification sheet for the Lumen L-60 portable battery (fictional product).\\n- Capacity: 6,400 mAh\\n- Weight: 268 g\\n- Full charge time: 120 minutes\\n- List price: 109 USD\\n\"\n}\n{\n  \"doc_id\": \"lumen_l40\",\n  \"score\": 0.39,\n  \"text\": \"# Lumen L-40 battery pack\\nSpecification sheet for the Lumen L-40 portable battery (fictional product).\\n- Capacity: 4,800 mAh\\n- Weight: 212 g\\n- Full charge time: 95 minutes\\n- List price: 79 USD\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "73a9f29d57faf9d7"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "# Report: battery packs\n- L-40: 4,800\n- L-60: 6,400\n",
+     "path": "reports/report_2.md"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f02b4c54d6c74f51"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"path\": \"reports/report_2.md\",\n  \"bytes\": 52\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f02b4c54d6c74f51"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Report written to reports/report_2.md.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "821f687b0382a706"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Lumen L-40",
+    "k": 3
+   },
+   "result_digest": "sha256:5b412fb0a858d6e358c165ba1180af44228b2a46af712f776b42091cf290a7f2",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:d5bb1c04a640ff3b9a2de05d402056067760c2b591c17e9ad0f4be2f576282c5"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Lumen L-60",
+    "k": 3
+   },
+   "result_digest": "sha256:bc40aac9415db9808fb00173c96018b26e3404f61ddbf00f427b66359b0eb710",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:d5bb1c04a640ff3b9a2de05d402056067760c2b591c17e9ad0f4be2f576282c5",
+   "event_hash": "sha256:0fc611aeff9e202d37571531deed32c51b8af789bd3ef97f4e5fb8a136ee67d4"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "reports/report_2.md",
+    "content": "# Report: battery packs\n- L-40: 4,800\n- L-60: 6,400\n"
+   },
+   "result_digest": "sha256:0bb53e3ce7c5393522a7901676dfcaa3feb7d6c4eea23338691584ca879f25f6",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:0fc611aeff9e202d37571531deed32c51b8af789bd3ef97f4e5fb8a136ee67d4",
+   "event_hash": "sha256:492ca25b20d486107c2e9d7b8201174636ff9ce035e497a39ad7a092eb46d9d5"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:682cd5e21523e5cf8a19df5acf5948f2112293c15fb98392dafd55577cb2e750",
+   "manifest": {
+    "files": "sha256:0b5eef914ab0a3914b9ca2634db355af72f5a8d29f7fc7a9e7d548757f7d67fc"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "reports/report_2.md"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Report written to reports/report_2.md.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.005329027,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "dbeb078a8dde7e14f43cfbf8fb80fa32",
+  "root_span_id": "821f687b0382a706"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.486832Z",
+  "ended_at": "2026-12-15T13:36:14.492162Z"
+ }
+}

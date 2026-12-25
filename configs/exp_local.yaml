@@ -1,0 +1,26 @@
+# $0 real-model run: everything local on CPU through Ollama (no API keys, no budget).
+# A small stratified slice, because a 3B model on CPU takes ~tens of seconds per call. This is a REAL run, but with
+# a small local model: its numbers describe qwen2.5:3b on these tasks, not the planned Gemini/Groq baseline.
+name: local
+description: Local CPU run with qwen2.5:3b via Ollama (3 architectures, stratified slice). $0, no keys.
+preregistration:
+  primary_metric: task_success_rate
+  comparison: react vs plan_execute vs supervisor on the same tasks (exploratory; small slice)
+  test: paired_cluster_bootstrap
+  alpha: 0.05
+agents:
+  - {architecture: react, backbone: {provider: ollama, model: "qwen2.5:3b", role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: ollama, model: "qwen2.5:3b", role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: ollama, model: "qwen2.5:3b", role: agent_backbone}}
+user_sim: {provider: ollama, model: "qwen2.5:3b", role: user_sim}
+task_ids:
+  - retail-order_status-001
+  - retail-refund_single-001
+  - retail-cancel-001
+  - retail-refund_late-001
+  - retail-identity_fail-001
+  - retail-underspecified-001
+  - workspace-fact_lookup-001
+  - workspace-csv_aggregate-001
+seeds: [0]
+max_steps: 12

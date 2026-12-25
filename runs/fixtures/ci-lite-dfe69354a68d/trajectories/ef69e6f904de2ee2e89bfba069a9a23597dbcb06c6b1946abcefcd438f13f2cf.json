@@ -1,0 +1,289 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:ef69e6f904de2ee2e89bfba069a9a23597dbcb06c6b1946abcefcd438f13f2cf",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-report-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "react",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-report-001",
+    "instruction": "Write a short markdown report on project budgets to reports/report_1.md, with one bullet per item (Falcon, Heron) giving its key figure from the knowledge base.",
+    "task_hash": "sha256:bf21ff1e386bf2d4bc376fbaf5c14a85f03f5756742a02054f3e340711223cf9"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call search.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:165e2d47cce4bb9254bade441628da08c3dcd14b187c8d0f10a4aa4229e6f960",
+      "span_id": "112d6989d74e48de"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_0",
+        "tool_name": "search",
+        "arguments": {
+          "query": "Project Falcon",
+          "k": 3
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:165e2d47cce4bb9254bade441628da08c3dcd14b187c8d0f10a4aa4229e6f960",
+      "span_id": "112d6989d74e48de"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_0",
+        "content": "{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.3229,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.1631,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.1581,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "996d91aaedd7f57f"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call search.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:94fc9fe654245e596535f4f305e94b2009fb9984225f375f242a969cb2f476fe",
+      "span_id": "8e1fb1d4683995e5"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_1",
+        "tool_name": "search",
+        "arguments": {
+          "query": "Project Heron",
+          "k": 3
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:94fc9fe654245e596535f4f305e94b2009fb9984225f375f242a969cb2f476fe",
+      "span_id": "8e1fb1d4683995e5"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_1",
+        "content": "{\n  \"doc_id\": \"project_heron\",\n  \"score\": 0.3718,\n  \"text\": \"# Project Heron\\nProject Heron builds the water-quality sensor network for Corvid Labs.\\n- Lead: Tomas Reyes\\n- Start: August 2024\\n- Approved budget: 860,000 USD\\n- Team size: 9 engineers\\n- Current stage: phase 1 (prototyping)\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.1631,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}\n{\n  \"doc_id\": \"project_falcon\",\n  \"score\": 0.1373,\n  \"text\": \"# Project Falcon\\nProject Falcon is the satellite-imaging programme of Corvid Labs (a fictional company).\\n- Lead: Dr. Mira Sandoval\\n- Start: March 2024\\n- Approved budget: 1,200,000 USD\\n- Team size: 14 engineers\\n- Current stage: phase 2 (field trials)\\n\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "d54d3a781018f247"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call write_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:4b7a77e2447c0a3c2ff3e4306a0e62ab010249770d980ea2b611042949211b64",
+      "span_id": "d38c2ef472727873"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_2",
+        "tool_name": "write_file",
+        "arguments": {
+          "path": "reports/report_1.md",
+          "content": "# Report: project budgets\n- Falcon: 1,200,000\n- Heron: 860,000\n"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:4b7a77e2447c0a3c2ff3e4306a0e62ab010249770d980ea2b611042949211b64",
+      "span_id": "d38c2ef472727873"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_2",
+        "content": "{\n  \"path\": \"reports/report_1.md\",\n  \"bytes\": 63\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "18ee7c44e95ff18f"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Report written to reports/report_1.md.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0a246d46b5c4985628f532f5dc22e8ac799a50d58bcb2f1d1e37da335251f403",
+      "span_id": "6997fc2a619229b6"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_react_0",
+      "tool_name": "search",
+      "arguments": {
+        "query": "Project Falcon",
+        "k": 3
+      },
+      "result_digest": "sha256:821a1c0431cae0c100bbd50570d762199c772907bd9aafa294745b87805e5d18",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:1200926e8b383b16aeb76234c9fe747ff9f87b64962ee484c6853dd313a7d800"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_react_1",
+      "tool_name": "search",
+      "arguments": {
+        "query": "Project Heron",
+        "k": 3
+      },
+      "result_digest": "sha256:e99e8ac1d867bc04769383493dd18764971f9f7dda9dd8f02d7358bd59eed7e9",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:1200926e8b383b16aeb76234c9fe747ff9f87b64962ee484c6853dd313a7d800",
+      "event_hash": "sha256:fd142b877464022d4b8c1fb38182a729aff28ba940079d674ea595ed91d185f9"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_react_2",
+      "tool_name": "write_file",
+      "arguments": {
+        "path": "reports/report_1.md",
+        "content": "# Report: project budgets\n- Falcon: 1,200,000\n- Heron: 860,000\n"
+      },
+      "result_digest": "sha256:6c2834f25b1548c57a3bc312003abd92f191b07ea745a3b2ba12edff76d32cc7",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:fd142b877464022d4b8c1fb38182a729aff28ba940079d674ea595ed91d185f9",
+      "event_hash": "sha256:b5412d13a8910a1f59e5238ae9f1a8fffda9377d0a230cb3f59eafa06bdbb9d7"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+      "manifest": {
+        "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:784c02ffc7ef164864cf3ea07137afcf49825996e070c0ab31268b0f8343959a",
+      "manifest": {
+        "files": "sha256:3bd39285c7a805077c57e650387d7530022de90223afd63c1ed680882e19bf47"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "reports/report_1.md"
+      ],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Report written to reports/report_1.md.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 40,
+    "output_tokens": 20,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.015207609,
+    "n_llm_calls": 4,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "91da71b7d1bd8b21d8e65c8f573837c2",
+    "root_span_id": "ae911d911b3d3cee"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:56.361701Z",
+    "ended_at": "2026-12-15T13:51:56.376908Z"
+  }
+}

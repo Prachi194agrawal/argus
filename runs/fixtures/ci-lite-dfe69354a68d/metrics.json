@@ -1,0 +1,50 @@
+{
+  "agents": {
+    "plan_execute@fake/scripted": {
+      "mean_llm_calls": 6.15,
+      "mean_tokens": 92.2,
+      "mean_wall_clock_s": 0.045,
+      "n": 20,
+      "status": {
+        "completed": 20
+      },
+      "total_cost_usd": 0.0
+    },
+    "react@fake/scripted": {
+      "mean_llm_calls": 4.05,
+      "mean_tokens": 60.8,
+      "mean_wall_clock_s": 0.036,
+      "n": 20,
+      "status": {
+        "completed": 20
+      },
+      "total_cost_usd": 0.0
+    },
+    "supervisor@fake/scripted": {
+      "mean_llm_calls": 9.85,
+      "mean_tokens": 147.8,
+      "mean_wall_clock_s": 0.061,
+      "n": 20,
+      "status": {
+        "completed": 20
+      },
+      "total_cost_usd": 0.0
+    }
+  },
+  "config_hash": "sha256:dfe69354a68de3be42514147e13736950562fb0954b071fc339cea7ee4caba7f",
+  "profile": {
+    "plan_execute": {
+      "calls_per_trajectory": 6.15,
+      "tokens_per_call": 15.0
+    },
+    "react": {
+      "calls_per_trajectory": 4.05,
+      "tokens_per_call": 15.0
+    },
+    "supervisor": {
+      "calls_per_trajectory": 9.85,
+      "tokens_per_call": 15.0
+    }
+  },
+  "run_id": "ci-lite-dfe69354a68d"
+}

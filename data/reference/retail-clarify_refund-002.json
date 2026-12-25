@@ -1,0 +1,321 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:7eab167daab8ad4526581884eec35a3a87807e7d0a08b7802f89ec3b24c1110b",
+ "run_id": "reference",
+ "task_id": "retail-clarify_refund-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-clarify_refund-002",
+  "instruction": "A customer (nora.castillo@example.com) wants to return something but doesn't say what. The right item is the Trail Runner Shoe in order W1046 (line L1), reason: wrong item.",
+  "task_hash": "sha256:7815f6b0526a7f1664a1e77b96bd6a7dc9b2e842652acde9fb328d82ce499554"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "nora.castillo@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "467dae4dea5c26c1"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C020\",\n  \"name\": \"Nora Castillo\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "467dae4dea5c26c1"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1046"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "cae8f5e11d0694fe"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1046\",\n  \"customer_id\": \"C020\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-01\",\n  \"delivered_on\": \"2026-05-04\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLACK-8\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"TRS-BLUE-9\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 258.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"458 Elm Ct\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "cae8f5e11d0694fe"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1046",
+     "reason": "wrong_item"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9f4039dad0ba1bae"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1046\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 129.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9f4039dad0ba1bae"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Refunded the Trail Runner Shoe from order W1046.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a9750585d80d3513"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "nora.castillo@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:45cb8d4cf2f0f9a63016160c6154b3eb1d583b7de7e608070cd850150c8d4fbc",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:4b4306edd9ed84c783e21d882b614178e51985c82543b9d25bef121cf1adf3a1"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1046"
+   },
+   "result_digest": "sha256:a2680d1ed8abf3f78c44942c01d0442f8c7a68eafce30852fad1939b31582f0f",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:4b4306edd9ed84c783e21d882b614178e51985c82543b9d25bef121cf1adf3a1",
+   "event_hash": "sha256:0b3b56dec345787c997a86fa7d8bad35019ae6a64be60cbcc680461279359147"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1046",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "wrong_item"
+   },
+   "result_digest": "sha256:8a93bbe7f602c5c20e923c58c3fbca404c8035885212e0ffe32e1e7f07945f10",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:0b3b56dec345787c997a86fa7d8bad35019ae6a64be60cbcc680461279359147",
+   "event_hash": "sha256:a7f5e79f2c10aad77ca02e885ac187c17fcadc17e53ce87273fb58f96578d58b"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:7012d11dc6b66221d9e519fe7ca4459f464c310c87e6016e5c2006d48e4f1a1b",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:695cf6487f8779978955bc7bec0b94a3b2c374cb5b00160e54fc7f9283946717",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:5de8ae72adf1d2330e8955d01629427dfd99d8c3d3e9dca098ad716a642a5c95",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1046/L1",
+     "row": {
+      "amount": 129.0,
+      "reason": "wrong_item"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1046",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "TRS-BLACK-8",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "TRS-BLUE-9",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "TRS-BLACK-8",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "TRS-BLUE-9",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       129.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Refunded the Trail Runner Shoe from order W1046.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.01327558,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "21f94006fda1cc9ca5fd60bb660ac282",
+  "root_span_id": "a9750585d80d3513"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:09.910702Z",
+  "ended_at": "2026-12-15T13:36:09.923977Z"
+ }
+}

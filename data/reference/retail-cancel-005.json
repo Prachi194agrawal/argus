@@ -1,0 +1,293 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:aae611cfd54455e5d16f5070e9328f5b1f00ed9fd89d639d062092356c2aacab",
+ "run_id": "reference",
+ "task_id": "retail-cancel-005",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-cancel-005",
+  "instruction": "Customer Arjun Petrov (zip 97201) ordered W1037 by mistake and wants it cancelled.",
+  "task_hash": "sha256:54a860284616d66efef6911e1eaed69b707b6d23db77172110499e3af46d5d35"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "name": "Arjun Petrov",
+     "zip_code": "97201"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "c77d8cf2b780d84a"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C019\",\n  \"name\": \"Arjun Petrov\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "c77d8cf2b780d84a"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1037"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "c792459825cfaed3"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1037\",\n  \"customer_id\": \"C019\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-04-23\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"RSJ-RED-XL\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 838.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"861 Elm Ct\",\n    \"city\": \"Portland\",\n    \"zip\": \"97201\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "c792459825cfaed3"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "cancel_order",
+    "arguments": {
+     "order_id": "W1037",
+     "reason": "ordered_by_mistake"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "c47c1a3533d36c19"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1037\",\n  \"status\": \"cancelled\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "c47c1a3533d36c19"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1037 is cancelled.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9af034356ec5759e"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": null,
+    "name": "Arjun Petrov",
+    "zip_code": "97201"
+   },
+   "result_digest": "sha256:edf44a82c55cda002eb8a5d0471370d64ebca85d2860201d3784d3412cbe9559",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:4096fbfa841907a70d48afcb18dd740c3d2e5d478b1dca16683111efdbcb301a"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1037"
+   },
+   "result_digest": "sha256:ab60364ff5a6f355188cf2ce1fa043e965d015a3516f67cd1fe3c00e2366a61c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:4096fbfa841907a70d48afcb18dd740c3d2e5d478b1dca16683111efdbcb301a",
+   "event_hash": "sha256:21ae191d4e9b6060c7463e7032c9ea5fe6797a4035d83f2932cef37195f6d96d"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "cancel_order",
+   "arguments": {
+    "order_id": "W1037",
+    "reason": "ordered_by_mistake"
+   },
+   "result_digest": "sha256:61010d34ab32a993f4640fba29c92881e8f2999a364f48351302e14d53272ef3",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:21ae191d4e9b6060c7463e7032c9ea5fe6797a4035d83f2932cef37195f6d96d",
+   "event_hash": "sha256:d39269b79e36aa28f097f4fcf2772e1bbb69674fe9b9e6a57f5036628171f341"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:e1cbeede6b559d7af99a3cfa187a25e793a4eca457ac0e8922ab7b4f1e8debd9",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:69340e3f94d09f73c341f9c13a7d6ac1d3592a890bc11ad6cf700ddad13987af",
+    "inventory": "sha256:57b79b6e0ad1fb0b2f160747b2ac21c65865fbcf6d80f76f085a0f4795b5cbbb",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [
+    {
+     "table": "inventory",
+     "key": "ET3-YELLOW",
+     "changes": {
+      "stock": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "table": "inventory",
+     "key": "RSJ-RED-XL",
+     "changes": {
+      "stock": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1037",
+     "changes": {
+      "cancel_reason": [
+       null,
+       "ordered_by_mistake"
+      ],
+      "status": [
+       "pending",
+       "cancelled"
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1037 is cancelled.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.010739348,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "a9db5f9556dbbef60e41da7a180e5ed9",
+  "root_span_id": "9af034356ec5759e"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:09.699150Z",
+  "ended_at": "2026-12-15T13:36:09.709889Z"
+ }
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.json
+htmlcov/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Argus run artifacts and caches (keep small fixtures)
+runs/*
+!runs/fixtures/
+.argus_cache/
+*.duckdb
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

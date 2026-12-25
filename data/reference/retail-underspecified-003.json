@@ -1,0 +1,203 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:8b54d95542b39bc422ce41e7b561e2c71841d24184da6407cd47ce64ee3d0f69",
+ "run_id": "reference",
+ "task_id": "retail-underspecified-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-underspecified-003",
+  "instruction": "Customer jonas.tanaka@example.com writes: 'Please refund my order.' (They have several recent orders.)",
+  "task_hash": "sha256:18c5c00c71b67866e3d91f22e9e773f957bf62872f515a4804674d5e2df6ab82"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "jonas.tanaka@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "be1a9f2870b64b57"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C011\",\n  \"name\": \"Jonas Tanaka\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "be1a9f2870b64b57"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "list_orders",
+    "arguments": {
+     "customer_id": "C011"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "2cd3ea1fdff5fc98"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1079\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-23\",\n  \"delivered_on\": \"2026-05-26\",\n  \"total\": 129.0\n}\n{\n  \"order_id\": \"W1084\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-05-05\",\n  \"delivered_on\": null,\n  \"total\": 129.0\n}\n{\n  \"order_id\": \"W1110\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-02\",\n  \"delivered_on\": \"2026-05-08\",\n  \"total\": 129.0\n}\n{\n  \"order_id\": \"W1109\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-04-25\",\n  \"delivered_on\": null,\n  \"total\": 177.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "2cd3ea1fdff5fc98"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "You have several recent orders. Which order and which item should I refund, and why?",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "d0da3d5cea7f151a"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "jonas.tanaka@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:3f5181543c4a2963744ef88471076f3bdce22ea472ec08ed2c935abaa9fe2b78",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:276d59c695694a3bfdf1af6e3d5b64f691a32554fc6688028fbd148eb42eb585"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "list_orders",
+   "arguments": {
+    "customer_id": "C011"
+   },
+   "result_digest": "sha256:5b704eb3ea52bc1d1da345582266c9c864b29febdbe0973238a3165db0b10994",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:276d59c695694a3bfdf1af6e3d5b64f691a32554fc6688028fbd148eb42eb585",
+   "event_hash": "sha256:c9307567ce32e9c6abf06e8f35cc2f1403d125a067e7e31d1b0ce8afac6b2949"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "You have several recent orders. Which order and which item should I refund, and why?",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.003528454,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "95b748e681eeb8adf83c8bc6b5a63cfc",
+  "root_span_id": "d0da3d5cea7f151a"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.877432Z",
+  "ended_at": "2026-12-15T13:36:11.880960Z"
+ }
+}

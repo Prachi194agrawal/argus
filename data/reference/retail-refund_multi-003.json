@@ -1,0 +1,347 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:8084b0db9602eea7b38fed1490aefe62445213c68854e22feab7e4910997722c",
+ "run_id": "reference",
+ "task_id": "retail-refund_multi-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_multi-003",
+  "instruction": "Customer noah.castillo@example.com no longer needs the Trail Runner Shoe and the Trail Runner Shoe from order W1057 (lines L1, L2) and asks for a refund of both.",
+  "task_hash": "sha256:1fe83c0e8b2fa35e825ea379b1156b74c7fe5c4a1d4522f06b81261d55916c92"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "noah.castillo@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1a6b40b373b6c47f"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C036\",\n  \"name\": \"Noah Castillo\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "1a6b40b373b6c47f"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1057"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "16a45e6fbfc82b8a"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1057\",\n  \"customer_id\": \"C036\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-13\",\n  \"delivered_on\": \"2026-05-17\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLACK-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"TRS-BLUE-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"TRS-BLUE-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 387.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"595 Cedar Ln\",\n    \"city\": \"Duluth\",\n    \"zip\": \"55802\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "16a45e6fbfc82b8a"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1",
+      "L2"
+     ],
+     "order_id": "W1057",
+     "reason": "no_longer_needed"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "b60190ef6562c375"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1057\",\n  \"refunded_lines\": [\n    \"L1\",\n    \"L2\"\n  ],\n  \"amount\": 258.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "b60190ef6562c375"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Refunded 258.00 USD for lines L1, L2 of order W1057.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "cf63f1eddc21a18e"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "noah.castillo@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:f1b86b39ed79c210b13be1e0a6df66401c4ac3c53f29ee85dd71fb005232d51a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:d087dd53fb8cd0ea751a5dbac54cdb02d80e7789d6e5a038aa3aebaff57a8160"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1057"
+   },
+   "result_digest": "sha256:0892d725f729f0031a0a268b93f303c0207325e5f0c5ec77d9728db231c8e5bf",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:d087dd53fb8cd0ea751a5dbac54cdb02d80e7789d6e5a038aa3aebaff57a8160",
+   "event_hash": "sha256:03632db2968c2577ffe9b38fa9075633439c15b8079a052a64876a6b5dc10c4c"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1057",
+    "line_ids": [
+     "L1",
+     "L2"
+    ],
+    "reason": "no_longer_needed"
+   },
+   "result_digest": "sha256:40024db249b5968be9386c7d43d4e7c7da6c6a033e706b9ed0da514a11e58f37",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:03632db2968c2577ffe9b38fa9075633439c15b8079a052a64876a6b5dc10c4c",
+   "event_hash": "sha256:1978e99713d28667a681537c6bee5300f83f976ca671834ba69ab2c9e1f8a572"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:748136e11ddef96226aa3d0025976d6083d19389de94d1e869351e1bdff36545",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:d81edcaaae6bdf5a1d534af904ca7dc6079c7051220fa3228e9de5d0154f8451",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:251ee9625f7fdea1d1960238a4d3b5e469e39ecc3bf42cdda122dc0d8c34ba07",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1057/L1",
+     "row": {
+      "amount": 129.0,
+      "reason": "no_longer_needed"
+     }
+    },
+    {
+     "table": "refunds",
+     "key": "W1057/L2",
+     "row": {
+      "amount": 129.0,
+      "reason": "no_longer_needed"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1057",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "TRS-BLACK-11",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "TRS-BLUE-11",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "TRS-BLUE-11",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "TRS-BLACK-11",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "TRS-BLUE-11",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "TRS-BLUE-11",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       258.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Refunded 258.00 USD for lines L1, L2 of order W1057.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.009705719,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "659d4a35437679365e4ae8a6b2af2b63",
+  "root_span_id": "cf63f1eddc21a18e"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.458685Z",
+  "ended_at": "2026-12-15T13:36:11.468391Z"
+ }
+}

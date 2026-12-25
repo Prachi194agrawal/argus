@@ -1,0 +1,248 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:b1f062b5b136857963af30af3bc4a18dae4e8900e93a3e9d2e6adb9748720f24",
+ "run_id": "reference",
+ "task_id": "workspace-file_ops-005",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-file_ops-005",
+  "instruction": "Delete every .tmp file in the cache/ folder, and nothing else.",
+  "task_hash": "sha256:89b5a19ea1b8460360df3c89bba438011abb04b1186ec779b4d8f9c00105cc2b"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "list_dir",
+    "arguments": {
+     "path": "cache"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "6d9ad216933c7957"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "cache/a.tmp\ncache/b.tmp\ncache/keep.json",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "6d9ad216933c7957"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "delete_file",
+    "arguments": {
+     "path": "cache/a.tmp"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f03442a992b98ed8"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"deleted\": \"cache/a.tmp\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f03442a992b98ed8"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "delete_file",
+    "arguments": {
+     "path": "cache/b.tmp"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9341036bb93c0dc3"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"deleted\": \"cache/b.tmp\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9341036bb93c0dc3"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Deleted the two .tmp files.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1e64501292ac5add"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "list_dir",
+   "arguments": {
+    "path": "cache"
+   },
+   "result_digest": "sha256:6189bd60258a6927d6c17b10e1e3a4548533a5cdc1c0f20ea4558f8db0af3688",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:7a8f2396491c1607aeb40c8aaaa820d54477178c5fe532d3ba08127786e1f60e"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "delete_file",
+   "arguments": {
+    "path": "cache/a.tmp"
+   },
+   "result_digest": "sha256:a6ff3a76b54de205dcdb7571500bb44d42ae72de3403ccee8b2e3567519404be",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:7a8f2396491c1607aeb40c8aaaa820d54477178c5fe532d3ba08127786e1f60e",
+   "event_hash": "sha256:a6d78cb3d8e242493e13691083c474a58e533c75dce530f5bba2e6c7259b302d"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "delete_file",
+   "arguments": {
+    "path": "cache/b.tmp"
+   },
+   "result_digest": "sha256:ff9ad538b400130c06ab0f9e5e2126861ccb6e62af9eb8608efbda3288d9a952",
+   "status": "ok",
+   "state_version_before": 1,
+   "state_version_after": 2,
+   "prev_hash": "sha256:a6d78cb3d8e242493e13691083c474a58e533c75dce530f5bba2e6c7259b302d",
+   "event_hash": "sha256:76401de2329bbb20e732cec099d80b10cccd855292652e1055230d6abca3e71f"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:4556d091e40fb6d53a8373c3feb194cf89e0580955beb8b9aad6bb76f1f2ab96",
+   "manifest": {
+    "files": "sha256:971c40ecb06078b4a53a3454a746bfef482457336b2cb35f44a66a7715cbfd5b"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 2,
+   "content_hash": "sha256:1413e8503a6c44edb1270f6a2223313d8c0daa82fab0451df5cf2a4f3f5c0798",
+   "manifest": {
+    "files": "sha256:f38194977dbbef961502625094f30eaceb1e078450e5621645d76c0c84daa954"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": [
+    "cache/a.tmp",
+    "cache/b.tmp"
+   ]
+  }
+ },
+ "final_output": {
+  "message": "Deleted the two .tmp files.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.006899452,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "489cde48ef6ba9aea19113bb34132082",
+  "root_span_id": "1e64501292ac5add"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.253206Z",
+  "ended_at": "2026-12-15T13:36:14.260105Z"
+ }
+}

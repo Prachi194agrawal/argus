@@ -1,0 +1,255 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:2b799e2c252a4c0df488fc0833f25e97cb4f05fffac9075ee275ec91aefbf254",
+ "run_id": "reference",
+ "task_id": "retail-exchange_oos-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-exchange_oos-003",
+  "instruction": "Customer leah.rossi@example.com wants to exchange the Trail Runner Shoe in order W1082 (line L1) for the color black, size 8 variant.",
+  "task_hash": "sha256:241095fef4bb8e36238b9c80b1d69a7919f47f07bf00fd1b5ebb0dd7e280c80a"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "leah.rossi@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f4465535b82e3ba1"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C010\",\n  \"name\": \"Leah Rossi\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f4465535b82e3ba1"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1082"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f85684da6a3cb642"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1082\",\n  \"customer_id\": \"C010\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-11\",\n  \"delivered_on\": \"2026-05-17\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLUE-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 129.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"744 Juniper Pl\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f85684da6a3cb642"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "check_inventory",
+    "arguments": {
+     "sku": "TRS-BLUE-11"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "44e37913a5beb464"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"sku\": \"TRS-BLUE-11\",\n  \"product\": \"Trail Runner Shoe\",\n  \"variant\": {\n    \"color\": \"blue\",\n    \"size\": \"11\"\n  },\n  \"category\": \"footwear\",\n  \"price\": 129.0,\n  \"stock\": 8,\n  \"variants\": [\n    {\n      \"sku\": \"TRS-BLACK-10\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"10\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"TRS-BLACK-11\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"11\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"TRS-BLACK-8\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"8\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"TRS-BLACK-9\",\n      \"variant\": {\n        \"color\": \"black\",\n        \"size\": \"9\"\n      },\n      \"stock\": 3\n    },\n    {\n      \"sku\": \"TRS-BLUE-10\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"10\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"TRS-BLUE-11\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"11\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"TRS-BLUE-8\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"8\"\n      },\n      \"stock\": 12\n    },\n    {\n      \"sku\": \"TRS-BLUE-9\",\n      \"variant\": {\n        \"color\": \"blue\",\n        \"size\": \"9\"\n      },\n      \"stock\": 0\n    }\n  ]\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "44e37913a5beb464"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Sorry, the color black, size 8 variant (TRS-BLACK-8) is out of stock, so I can't exchange it.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "de2bf2a00293d25a"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "leah.rossi@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:3f9d69482ffdce7118b67db3e8f8dbeadfcd1b0dba6a71d17ab4f075e1cbccbc",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:b69b2444e061cf45769023561df3b7228a15f5eda5f47c021bb1d26dc7502e52"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1082"
+   },
+   "result_digest": "sha256:dc2826fc7bed396a08f3d7b25183fc63f761c8fa012d3e6f87695986aaab0380",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:b69b2444e061cf45769023561df3b7228a15f5eda5f47c021bb1d26dc7502e52",
+   "event_hash": "sha256:dcee55da865c39fdfae5c83655b3e178e6e5dc1f872d26217b7a609d76127968"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "check_inventory",
+   "arguments": {
+    "sku": "TRS-BLUE-11"
+   },
+   "result_digest": "sha256:014739a7d3990d81735f00f06b0c5773be6fa3e3fc43dfd2ce8ce73c9dd461c8",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:dcee55da865c39fdfae5c83655b3e178e6e5dc1f872d26217b7a609d76127968",
+   "event_hash": "sha256:46b31af83e7406a3d749c99af83e92aeada210ed96b9ce4b908576384e356412"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Sorry, the color black, size 8 variant (TRS-BLACK-8) is out of stock, so I can't exchange it.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.005066952,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "2b845172d8772ce9f5dfe859cf8f5b35",
+  "root_span_id": "de2bf2a00293d25a"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.574088Z",
+  "ended_at": "2026-12-15T13:36:10.579155Z"
+ }
+}

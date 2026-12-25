@@ -1,0 +1,316 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:509b7963b52198759a1a878a37881dfbcd1aeef88e82fa6b8b8d6b477b477fc9",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-update_address-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "react",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-update_address-001",
+    "instruction": "Customer aria.rossi@example.com moved and wants order W1042 shipped to 48 Harbor Rd, Duluth 55802.",
+    "task_hash": "sha256:ddb65cc553764de27358da91c47b29b57909d1db57fb2ff11ebf116af1f882c1"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:ab86abad56f6b527ec239a5e252321b20505c570c1600d942c1c2ad23577bcdf",
+      "span_id": "7fb3196a232ffbd9"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "email": "aria.rossi@example.com"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:ab86abad56f6b527ec239a5e252321b20505c570c1600d942c1c2ad23577bcdf",
+      "span_id": "7fb3196a232ffbd9"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_0",
+        "content": "{\n  \"customer_id\": \"C021\",\n  \"name\": \"Aria Rossi\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "58d10133791b4175"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:8d8374d639d41850f9bb33262b9935b4e7d1400002b24be9ab780d8286ee4605",
+      "span_id": "ce24dcef1630dfda"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1042"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:8d8374d639d41850f9bb33262b9935b4e7d1400002b24be9ab780d8286ee4605",
+      "span_id": "ce24dcef1630dfda"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_1",
+        "content": "{\n  \"order_id\": \"W1042\",\n  \"customer_id\": \"C021\",\n  \"status\": \"processing\",\n  \"placed_on\": \"2026-05-16\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-RED-XL\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 189.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"445 Maple Dr\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "b1ede25d860cc68e"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call update_address.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:8243385c9e8d1156a01bf25f16cbcefa27b3c8490d1629192db40e10021ec37e",
+      "span_id": "b1ceb113ddddcea8"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_2",
+        "tool_name": "update_address",
+        "arguments": {
+          "order_id": "W1042",
+          "line1": "48 Harbor Rd",
+          "city": "Duluth",
+          "zip_code": "55802"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:8243385c9e8d1156a01bf25f16cbcefa27b3c8490d1629192db40e10021ec37e",
+      "span_id": "b1ceb113ddddcea8"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_2",
+        "content": "{\n  \"order_id\": \"W1042\",\n  \"shipping_address\": {\n    \"line1\": \"48 Harbor Rd\",\n    \"city\": \"Duluth\",\n    \"zip\": \"55802\"\n  }\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "b4a419f0a88aeacc"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Order W1042 will now ship to 48 Harbor Rd, Duluth 55802.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:15adbd670838e73db24957585114a209574793f2eacd4e58332b061f73891ed5",
+      "span_id": "035a83df445e45db"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_react_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": "aria.rossi@example.com",
+        "name": null,
+        "zip_code": null
+      },
+      "result_digest": "sha256:45091e6fe8056096af88757a6c78fc2f3607d3287fa580fead6f33d9544eebe7",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:7dceca97f1f172f5c756cd28b13b85530a0b9fb669350b69b933ef2f95b72677"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_react_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1042"
+      },
+      "result_digest": "sha256:d12b08f25090f5f8bee638a2a72a4d01b5fd8b0b69d0c5d9de99cd341978db2b",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:7dceca97f1f172f5c756cd28b13b85530a0b9fb669350b69b933ef2f95b72677",
+      "event_hash": "sha256:0eefb3c1ab6034f7eab869076f2cc9a74a1fb9454eb2faeffc9cf9463131de7f"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_react_2",
+      "tool_name": "update_address",
+      "arguments": {
+        "order_id": "W1042",
+        "line1": "48 Harbor Rd",
+        "city": "Duluth",
+        "zip_code": "55802"
+      },
+      "result_digest": "sha256:c0df7b40cf389007f717c804246485716cf9192b99493dc1c242ae2e7cd61459",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:0eefb3c1ab6034f7eab869076f2cc9a74a1fb9454eb2faeffc9cf9463131de7f",
+      "event_hash": "sha256:eb361bb0505c071604b2dfc7768937359ecc8a01da0233deda55f4a14caea1f4"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:f469fc221bfa51b803a99c3980830face0453195d48f8ee5b05034d303c816d5",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:6c655cc5e5a8a30c0cbd1c020362d76b3a0c588ffa0631a3a72f89591615bb04",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [
+        {
+          "table": "orders",
+          "key": "W1042",
+          "changes": {
+            "shipping_address": [
+              {
+                "line1": "445 Maple Dr",
+                "city": "Austin",
+                "zip": "73301"
+              },
+              {
+                "line1": "48 Harbor Rd",
+                "city": "Duluth",
+                "zip": "55802"
+              }
+            ]
+          }
+        }
+      ],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Order W1042 will now ship to 48 Harbor Rd, Duluth 55802.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 40,
+    "output_tokens": 20,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.072453905,
+    "n_llm_calls": 4,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "a9e1ec39b4fd3b3825d456332d8b5929",
+    "root_span_id": "f71a43993ef0936c"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:55.870587Z",
+    "ended_at": "2026-12-15T13:51:55.943041Z"
+  }
+}

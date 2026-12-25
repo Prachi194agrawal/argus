@@ -1,0 +1,12 @@
+# Keyless fault-injection pipeline check (scripted models; not results).
+name: faults-smoke
+description: Tool faults (timeouts, 5xx, rate limits, malformed, stale) on a slice, scripted agents.
+preregistration: {primary_metric: pass_hat_k, comparison: clean vs faulted, test: paired_cluster_bootstrap, alpha: 0.05}
+agents:
+  - {architecture: react, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+user_sim: {provider: fake, model: scripted, role: user_sim}
+task_ids: [retail-order_status-001, retail-refund_single-001, retail-cancel-001, workspace-fact_lookup-001, workspace-csv_aggregate-001, retail-exchange-001]
+seeds: [0, 1, 2]
+faults: {rate: 0.3, seed: 7, max_per_episode: 3}
+max_steps: 30

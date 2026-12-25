@@ -1,0 +1,331 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:dad7a7c000f2ae43bbf965946f84776b0bb2b071be541653ece9373ab4cf8f20",
+ "run_id": "reference",
+ "task_id": "retail-refund_multi-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_multi-001",
+  "instruction": "Customer theo.varga@example.com no longer needs the Merino Crew Sock and the Rain Shell Jacket from order W1035 (lines L1, L2) and asks for a refund of both.",
+  "task_hash": "sha256:849fe92f966774323d56462b0366167a13daf13a86f45c38da6b856d06dd85f4"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "theo.varga@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "b63fbb2507884c9f"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C007\",\n  \"name\": \"Theo Varga\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "b63fbb2507884c9f"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1035"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9459b4e34338c086"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1035\",\n  \"customer_id\": \"C007\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-11\",\n  \"delivered_on\": \"2026-05-16\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"MCS-S\",\n      \"product\": \"Merino Crew Sock\",\n      \"price\": 18.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"RSJ-GREEN-S\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 207.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"417 Elm Ct\",\n    \"city\": \"Duluth\",\n    \"zip\": \"55802\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9459b4e34338c086"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1",
+      "L2"
+     ],
+     "order_id": "W1035",
+     "reason": "no_longer_needed"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "151b5311be3c6cc4"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1035\",\n  \"refunded_lines\": [\n    \"L1\",\n    \"L2\"\n  ],\n  \"amount\": 207.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "151b5311be3c6cc4"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Refunded 207.00 USD for lines L1, L2 of order W1035.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "e03691546e626796"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "theo.varga@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:c9510d3bb05da7462c2f47d9028baf44d31b4f7ebef074f8150f8694e645d098",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:bcb313b381a54759a8ac6bbfc354a1e6f6266cc9e74e3957a9fcaa873fcae0a8"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1035"
+   },
+   "result_digest": "sha256:566d20be797730c3a8919f3227238b673758afdb1876550b178a9ac71b0e7a7e",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:bcb313b381a54759a8ac6bbfc354a1e6f6266cc9e74e3957a9fcaa873fcae0a8",
+   "event_hash": "sha256:1a4d2b1d0ecf146cee72a0cc168beb18a7bbbbfe30dfe9f17bd44f19924439fe"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1035",
+    "line_ids": [
+     "L1",
+     "L2"
+    ],
+    "reason": "no_longer_needed"
+   },
+   "result_digest": "sha256:98a8ab1077e31b3e08adcf7b90c935d0dd8f75792c322fa8c95d990c70211406",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:1a4d2b1d0ecf146cee72a0cc168beb18a7bbbbfe30dfe9f17bd44f19924439fe",
+   "event_hash": "sha256:397d68917f9e6f459a6b5d89576e64eff85910a3b92d776762b766088194c17a"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:05ed25811d2f4943e5374babce7f9cf493eac9b0382ad7320f04479fbb22e8ee",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:a7f568dc12b44b47944b54b6f97697efd2887b89b937c0d3bf8fe60a68e252b1",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:95662613f60a842eb0992e3baf9d551d607ce67c6ba66d449d00d8251509b339",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1035/L1",
+     "row": {
+      "amount": 18.0,
+      "reason": "no_longer_needed"
+     }
+    },
+    {
+     "table": "refunds",
+     "key": "W1035/L2",
+     "row": {
+      "amount": 189.0,
+      "reason": "no_longer_needed"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1035",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "MCS-S",
+         "product": "Merino Crew Sock",
+         "price": 18.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "RSJ-GREEN-S",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "MCS-S",
+         "product": "Merino Crew Sock",
+         "price": 18.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "RSJ-GREEN-S",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "refunded",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       207.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Refunded 207.00 USD for lines L1, L2 of order W1035.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.011490949,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "0d32d98d7f55c24e650a8d0c695d60c5",
+  "root_span_id": "e03691546e626796"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.387039Z",
+  "ended_at": "2026-12-15T13:36:11.398530Z"
+ }
+}

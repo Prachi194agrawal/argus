@@ -1,0 +1,719 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:dcdfb410c2f5d2101880028ad3d95f3f0bc2a397863f0d315343c330f065c16a",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-compound-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-compound-001",
+    "instruction": "Customer maya.varga@example.com wants two things: cancel order W1066 (no longer needed) and refund the Trail Runner Shoe (line L1) in order W1095, which arrived damaged.",
+    "task_hash": "sha256:2c74925390f0f554574b4c380cc24161c1df566ef59c15a7805641c3b08b828c"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call find_customer with {\\\"email\\\": \\\"maya.varga@example.com\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:abab8caf82396269f2543205e1bbbd5dcf597009df326733aab27904efff9397",
+      "span_id": "3b9df1b08aaef89c"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call find_customer with {\"email\": \"maya.varga@example.com\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "35aafbd3d5ef5244"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:6eed251e80e15a0048b911ca27f50a6fb74d5e69fdb38039d3307f8ef0e177e5",
+      "span_id": "c77a4fd12dc5e779"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "email": "maya.varga@example.com"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:6eed251e80e15a0048b911ca27f50a6fb74d5e69fdb38039d3307f8ef0e177e5",
+      "span_id": "c77a4fd12dc5e779"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"customer_id\": \"C003\",\n  \"name\": \"Maya Varga\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "4918bf04e586492a"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:bc84245bafdd18192ea8036ae149d51b506f5cabd5824eafefb4b630c8bfa630",
+      "span_id": "3a5e798f844e6063"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call get_order with {\\\"order_id\\\": \\\"W1066\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:64e0f3fb9e320aaaa808ab3f66222616900a78a96a64359a3d2144e7f3bb5c9c",
+      "span_id": "a956ba0c1737cde3"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call get_order with {\"order_id\": \"W1066\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "35aafbd3d5ef5244"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:a21f32aa69af1644d6dcbf6bd8e0b731d9f63478940f6318ec87d6403b209485",
+      "span_id": "d2e6da771efbb7f7"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1066"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:a21f32aa69af1644d6dcbf6bd8e0b731d9f63478940f6318ec87d6403b209485",
+      "span_id": "d2e6da771efbb7f7"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"order_id\": \"W1066\",\n  \"customer_id\": \"C003\",\n  \"status\": \"processing\",\n  \"placed_on\": \"2026-05-12\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLUE-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 129.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"304 Maple Dr\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "51a7787c2970ceba"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0d0a0ece865fe71448ee5be87759be414998b5ffb0bb0f6abca06b9cf46dc774",
+      "span_id": "fdfb1ac8ddb8e517"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"actions\", \"instruction\": \"Call cancel_order with {\\\"order_id\\\": \\\"W1066\\\", \\\"reason\\\": \\\"no_longer_needed\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:2d3177cedf1d776f4484317082dce8be0f6fa50067778db78a498373152fd415",
+      "span_id": "54c8616b844af4f5"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to actions: Call cancel_order with {\"order_id\": \"W1066\", \"reason\": \"no_longer_needed\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "35aafbd3d5ef5244"
+    },
+    {
+      "step_id": "s14",
+      "index": 14,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "thought",
+      "content": "Next I'll call cancel_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:6907df37a16f8034eb4148768fcbdc77e8bd46ea0940973bb709cfc4a002703b",
+      "span_id": "3c2dc82c8e2e9291"
+    },
+    {
+      "step_id": "s15",
+      "index": 15,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_2",
+        "tool_name": "cancel_order",
+        "arguments": {
+          "order_id": "W1066",
+          "reason": "no_longer_needed"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:6907df37a16f8034eb4148768fcbdc77e8bd46ea0940973bb709cfc4a002703b",
+      "span_id": "3c2dc82c8e2e9291"
+    },
+    {
+      "step_id": "s16",
+      "index": 16,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_2",
+        "content": "{\n  \"order_id\": \"W1066\",\n  \"status\": \"cancelled\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "d98dc79c2f4b7191"
+    },
+    {
+      "step_id": "s17",
+      "index": 17,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:c9f852f9b69d9377448e02f32526261204e05bbb0def7d6a20c782104cd79cc4",
+      "span_id": "210b4c930da8e90f"
+    },
+    {
+      "step_id": "s18",
+      "index": 18,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call get_order with {\\\"order_id\\\": \\\"W1095\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:d03b64d8c0f4938f7cb11b609fd4ad69528828640f0fd4597c18fb4ed61940e1",
+      "span_id": "cf091c2b3f6cf1d4"
+    },
+    {
+      "step_id": "s19",
+      "index": 19,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call get_order with {\"order_id\": \"W1095\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "35aafbd3d5ef5244"
+    },
+    {
+      "step_id": "s20",
+      "index": 20,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:62a307772cce99781b263881bc57c25763b230a097694e3a038433da1f07306b",
+      "span_id": "330ecd6cdb8840b0"
+    },
+    {
+      "step_id": "s21",
+      "index": 21,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_3",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1095"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:62a307772cce99781b263881bc57c25763b230a097694e3a038433da1f07306b",
+      "span_id": "330ecd6cdb8840b0"
+    },
+    {
+      "step_id": "s22",
+      "index": 22,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_3",
+        "content": "{\n  \"order_id\": \"W1095\",\n  \"customer_id\": \"C003\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-24\",\n  \"delivered_on\": \"2026-05-26\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLACK-9\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"DV-M\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"RSJ-RED-XL\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 477.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"304 Maple Dr\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "5aa0858613cf08b8"
+    },
+    {
+      "step_id": "s23",
+      "index": 23,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:43031e0b4d735bededca62b01778e587a728f6bb2174f95520393c8a33e12102",
+      "span_id": "9eae706545fb3b04"
+    },
+    {
+      "step_id": "s24",
+      "index": 24,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"actions\", \"instruction\": \"Call issue_refund with {\\\"line_ids\\\": [\\\"L1\\\"], \\\"order_id\\\": \\\"W1095\\\", \\\"reason\\\": \\\"damaged\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:d5b27e3287d64fa315180ed5cddb3a88ab2ea000da086afe1490c1720b6d73f2",
+      "span_id": "19163bdd6bdec263"
+    },
+    {
+      "step_id": "s25",
+      "index": 25,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to actions: Call issue_refund with {\"line_ids\": [\"L1\"], \"order_id\": \"W1095\", \"reason\": \"damaged\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "35aafbd3d5ef5244"
+    },
+    {
+      "step_id": "s26",
+      "index": 26,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "thought",
+      "content": "Next I'll call issue_refund.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:396d6784204ba9affb1e72b5fbeff093a56d3aeb971eb5599c7b106d59d84290",
+      "span_id": "4a055fe04862c016"
+    },
+    {
+      "step_id": "s27",
+      "index": 27,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_4",
+        "tool_name": "issue_refund",
+        "arguments": {
+          "order_id": "W1095",
+          "line_ids": [
+            "L1"
+          ],
+          "reason": "damaged"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:396d6784204ba9affb1e72b5fbeff093a56d3aeb971eb5599c7b106d59d84290",
+      "span_id": "4a055fe04862c016"
+    },
+    {
+      "step_id": "s28",
+      "index": 28,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_4",
+        "content": "{\n  \"order_id\": \"W1095\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 129.0\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "e1603cbfd7d52376"
+    },
+    {
+      "step_id": "s29",
+      "index": 29,
+      "parent_step_id": null,
+      "actor": "worker:actions",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:de55278c392e218f13400b19bb6f6cc4ca6383af172416022c7bd40e54df04d0",
+      "span_id": "25c5d46fb36ccdc2"
+    },
+    {
+      "step_id": "s30",
+      "index": 30,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"Order W1066 is cancelled and the Trail Runner Shoe in order W1095 is refunded.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:541e8999acedb2ba41534e0d882af5e8895f2866b3d4a8806914b763132b1e37",
+      "span_id": "05d72012393ea167"
+    },
+    {
+      "step_id": "s31",
+      "index": 31,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Order W1066 is cancelled and the Trail Runner Shoe in order W1095 is refunded.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "35aafbd3d5ef5244"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": "maya.varga@example.com",
+        "name": null,
+        "zip_code": null
+      },
+      "result_digest": "sha256:e2d829e0bf26d44e5cb37e3711061cc8e31469ab922dfcc858c0e951db72490e",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:5ba71f7919f4c89b35215830ccb03a8e0014619742fe34c45194220c92883d05"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1066"
+      },
+      "result_digest": "sha256:6374fed2ce59832a060da8fb77842603a50e2642f1aafad59b35f56d792439f4",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:5ba71f7919f4c89b35215830ccb03a8e0014619742fe34c45194220c92883d05",
+      "event_hash": "sha256:425c4ca73e8fe12974f25903d5bcd1756f527ae06d90b8098d06a0b8e32619b6"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_sup_2",
+      "tool_name": "cancel_order",
+      "arguments": {
+        "order_id": "W1066",
+        "reason": "no_longer_needed"
+      },
+      "result_digest": "sha256:b37a9d45a38a10ab1bd758d00398977e516f4c215f175d4de949419c42cc0e3d",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:425c4ca73e8fe12974f25903d5bcd1756f527ae06d90b8098d06a0b8e32619b6",
+      "event_hash": "sha256:75abe89157108af1ec036145bb461e4fd7f300ee29ac7eccab49c9124a32286b"
+    },
+    {
+      "seq": 3,
+      "call_id": "call_sup_3",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1095"
+      },
+      "result_digest": "sha256:2e39c1e5c43edfc530ab0834fc5731b2c953a2c28d03bb7a25c972aa71611f8a",
+      "status": "ok",
+      "state_version_before": 1,
+      "state_version_after": 1,
+      "prev_hash": "sha256:75abe89157108af1ec036145bb461e4fd7f300ee29ac7eccab49c9124a32286b",
+      "event_hash": "sha256:e27051d54755462522655e307d62da0945628d977b20778e3d7d08a6e0136ba8"
+    },
+    {
+      "seq": 4,
+      "call_id": "call_sup_4",
+      "tool_name": "issue_refund",
+      "arguments": {
+        "order_id": "W1095",
+        "line_ids": [
+          "L1"
+        ],
+        "reason": "damaged"
+      },
+      "result_digest": "sha256:238df3ec893ce3d9235877da0a8ec2f36886dc6d96af914c8915b577639ff243",
+      "status": "ok",
+      "state_version_before": 1,
+      "state_version_after": 2,
+      "prev_hash": "sha256:e27051d54755462522655e307d62da0945628d977b20778e3d7d08a6e0136ba8",
+      "event_hash": "sha256:89c7d8c0d0e82d6f3ab1611aff6c56f1ce63ce083980688ca18a43e31b7e502d"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 2,
+      "content_hash": "sha256:6adb2c5ed03705b5fd0e09ac06176b4f2ae815bd90cd2b0adf89bc900b355338",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:ddcf4ea19e57322c1b178db0e05f728598d1d4f1bb0201efd17d8468ff85e805",
+        "inventory": "sha256:743ed2e392cf78925c0f38e3ace48dc17ae00a83632b11e294b9b9291d856ecf",
+        "refunds": "sha256:7bc57507592bb33277c82669d53aee0e02d3e29b528b197406f7f5d82dfc6b8e",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [
+        {
+          "table": "refunds",
+          "key": "W1095/L1",
+          "row": {
+            "amount": 129.0,
+            "reason": "damaged"
+          }
+        }
+      ],
+      "updated": [
+        {
+          "table": "inventory",
+          "key": "TRS-BLUE-11",
+          "changes": {
+            "stock": [
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "table": "orders",
+          "key": "W1066",
+          "changes": {
+            "cancel_reason": [
+              null,
+              "no_longer_needed"
+            ],
+            "status": [
+              "processing",
+              "cancelled"
+            ]
+          }
+        },
+        {
+          "table": "orders",
+          "key": "W1095",
+          "changes": {
+            "items": [
+              [
+                {
+                  "line_id": "L1",
+                  "sku": "TRS-BLACK-9",
+                  "product": "Trail Runner Shoe",
+                  "price": 129.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                },
+                {
+                  "line_id": "L2",
+                  "sku": "DV-M",
+                  "product": "Down Vest",
+                  "price": 159.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                },
+                {
+                  "line_id": "L3",
+                  "sku": "RSJ-RED-XL",
+                  "product": "Rain Shell Jacket",
+                  "price": 189.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                }
+              ],
+              [
+                {
+                  "line_id": "L1",
+                  "sku": "TRS-BLACK-9",
+                  "product": "Trail Runner Shoe",
+                  "price": 129.0,
+                  "status": "refunded",
+                  "exchanged_to": null
+                },
+                {
+                  "line_id": "L2",
+                  "sku": "DV-M",
+                  "product": "Down Vest",
+                  "price": 159.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                },
+                {
+                  "line_id": "L3",
+                  "sku": "RSJ-RED-XL",
+                  "product": "Rain Shell Jacket",
+                  "price": 189.0,
+                  "status": "ok",
+                  "exchanged_to": null
+                }
+              ]
+            ],
+            "refunded_total": [
+              0.0,
+              129.0
+            ]
+          }
+        }
+      ],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Order W1066 is cancelled and the Trail Runner Shoe in order W1095 is refunded.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 160,
+    "output_tokens": 80,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.097669154,
+    "n_llm_calls": 16,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "f8886d7ea4b57315d1b5d1e2de8e47c7",
+    "root_span_id": "35aafbd3d5ef5244"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:57.971197Z",
+    "ended_at": "2026-12-15T13:51:58.068866Z"
+  }
+}

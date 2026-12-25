@@ -1,0 +1,85 @@
+# Argus provider configuration (ADR-0006). Budget is $0: free tiers only.
+#
+# IMPORTANT: model IDs and limits below were taken from public docs on 2026-12-15 and are NOT yet
+# verified with your own API keys (verified: false). Before real runs (Phase 2), confirm each one in
+# the provider console / response headers, then set verified: true. Unknown models are treated as
+# PAID by the gateway and refused (fail closed).
+
+providers:
+  gemini:
+    backend: litellm
+    litellm_prefix: gemini
+    otel_provider_name: gcp.gemini
+    api_key_env: GEMINI_API_KEY
+    day_reset_tz: America/Los_Angeles   # Google: RPD resets at midnight Pacific
+    models:
+      gemini-2.5-flash-lite:
+        free: true
+        verified: false
+        # Google publishes no free-tier text limits (see AI Studio -> Rate limits for your project).
+        # Placeholder = the most conservative figure reported by third parties. Replace after checking.
+        limits: {rpm: 5, rpd: 20}
+        notes: "Listed as 'Free of charge' on the AI Studio pricing page (2026-12-15). Backbone A candidate."
+
+  groq:
+    backend: litellm
+    litellm_prefix: groq
+    otel_provider_name: groq
+    api_key_env: GROQ_API_KEY
+    day_reset_tz: UTC
+    models:
+      openai/gpt-oss-120b:
+        free: true
+        verified: false
+        limits: {rpm: 10, rpd: 100, tpm: 8000, tpd: 200000}
+        notes: "console.groq.com/docs/rate-limits (Free tab; page wording ambiguous). Backbone B candidate."
+      openai/gpt-oss-20b:
+        free: true
+        verified: false
+        limits: {rpm: 10, rpd: 100, tpm: 8000, tpd: 200000}
+        notes: "Same source. Utility / judge candidate."
+
+  openrouter:
+    backend: litellm
+    litellm_prefix: openrouter
+    otel_provider_name: openrouter
+    api_key_env: OPENROUTER_API_KEY
+    day_reset_tz: UTC
+    # openrouter.ai/docs/api-reference/limits: ':free' models share 20 RPM and 50 RPD per account
+    # (1000 RPD only after a >= $10 credit purchase, which a $0 budget does not allow).
+    shared_limits: {rpm: 20, rpd: 50}
+    models: {}   # add ':free' model IDs after listing them with your key (they change often)
+
+  ollama:
+    backend: ollama
+    otel_provider_name: ollama
+    base_url_env: OLLAMA_BASE_URL
+    base_url_default: http://localhost:11434
+    free_by_default: true   # local CPU; any pulled model is free
+    models: {}
+
+  typesafe:
+    # TypeSafe AI's System One decision model "Jev" (docs.typesafe.ai, read 2026-12-15). Paid: $0.042 per 1M
+    # input tokens, output free; no free tier is stated. With ARGUS_BUDGET_USD=0 the budget guard refuses it.
+    backend: typesafe
+    otel_provider_name: typesafe
+    api_key_env: TYPESAFE_API_KEY
+    base_url_env: TYPESAFE_BASE_URL
+    base_url_default: https://api.typesafe.ai
+    models:
+      jev-1.14.0: {free: false, input_usd_per_mtok: 0.042, output_usd_per_mtok: 0.0, verified: false,
+                   notes: "pinned version for experiments; price from docs.typesafe.ai/models (2026-12-15)"}
+      jev-latest: {free: false, input_usd_per_mtok: 0.042, output_usd_per_mtok: 0.0, verified: false,
+                   notes: "moving alias (currently jev-1.14.0); pin jev-1.14.0 for experiments"}
+
+  fake:
+    backend: fake
+    otel_provider_name: argus.fake
+    free_by_default: true
+    models: {}
+
+# Rotation on quota/429 (ADR-0006 §2). Only these roles may switch model. agent_backbone and judge
+# never rotate, whatever is written here: switching them would change what is being measured.
+rotation:
+  utility:
+    - {provider: groq, model: openai/gpt-oss-20b}

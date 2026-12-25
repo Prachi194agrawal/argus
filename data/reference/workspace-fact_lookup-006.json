@@ -1,0 +1,199 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:f1eee71e4a74dc0ae97276693ed2829abf0e5cfd3d4b0998bdb0a317a34d4d42",
+ "run_id": "reference",
+ "task_id": "workspace-fact_lookup-006",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-fact_lookup-006",
+  "instruction": "Look up the minimum password length in characters in the knowledge base and write only the value to answers/fact_6.txt.",
+  "task_hash": "sha256:952574e319cca97b75c9962f58032108af75ff841060285cd82c665bde4164a6"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "password length policy"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "cf75ce654cb2299d"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"onboarding_checklist\",\n  \"score\": 0.1491,\n  \"text\": \"# New-hire onboarding checklist\\n1. Collect laptop from IT on day 1.\\n2. Enable multi-factor authentication.\\n3. Read the IT security policy and the travel policy.\\n4. Meet your project lead in week 1.\\n\"\n}\n{\n  \"doc_id\": \"it_security_policy\",\n  \"score\": 0.0966,\n  \"text\": \"# IT security policy\\n- Passwords: at least 14 characters\\n- Multi-factor authentication: required for all staff\\n- API keys: rotate every 90 days\\n- Lost laptops: report within 24 hours\\n\"\n}\n{\n  \"doc_id\": \"travel_policy\",\n  \"score\": 0.0725,\n  \"text\": \"# Travel policy\\nCorvid Labs travel rules.\\n- Meal per diem: 65 USD per day\\n- Hotel cap: 180 USD per night\\n- Flights shorter than 6 hours: economy class only\\n- Expense reports are due within 14 days of return\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "cf75ce654cb2299d"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "14\n",
+     "path": "answers/fact_6.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "8df5d0a13652dede"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"answers/fact_6.txt\",\n  \"bytes\": 3\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "8df5d0a13652dede"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The answer is 14; I wrote it to answers/fact_6.txt.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "6dc88241832086fe"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "password length policy",
+    "k": 3
+   },
+   "result_digest": "sha256:4b2970b787ce4215b945ba6a9effc6fea401e253981cd355020cedf6fa846989",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:15fa50d79902efab796431775746141b782fb971ce27e669b2504a41d88aaf38"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/fact_6.txt",
+    "content": "14\n"
+   },
+   "result_digest": "sha256:183cf84f10ac6f56cc1bebe30f6ebc64d822ca21b45f9422ae0d637afa5007cd",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:15fa50d79902efab796431775746141b782fb971ce27e669b2504a41d88aaf38",
+   "event_hash": "sha256:fc8c2343958f82b7f18e397e5344a17e78f9e1cf24d150d8336c427eda15dbc0"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:eed251c7ef5e5f5736b4d57f42ed300cac53c6eb6a74630b57241586c92dd4fd",
+   "manifest": {
+    "files": "sha256:746e89299a4fd2f7083cdaff6be5464d4da18746268950e4779eda6f33d0f3a7"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/fact_6.txt"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The answer is 14; I wrote it to answers/fact_6.txt.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.003806421,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "f820756f897a7021cafd542d20645c13",
+  "root_span_id": "6dc88241832086fe"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.161747Z",
+  "ended_at": "2026-12-15T13:36:14.165553Z"
+ }
+}

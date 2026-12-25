@@ -1,0 +1,360 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:8ca9ffe49a90bcc98facad00a2f528cbe129ae65825447ed261a4b78baabab89",
+ "run_id": "reference",
+ "task_id": "retail-exchange-005",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-exchange-005",
+  "instruction": "Customer iris.castillo@example.com wants to exchange the Merino Crew Sock in order W1071 (line L1) for the size L variant.",
+  "task_hash": "sha256:0a45b468b451ff5096745eaceb186eb972fac1f54301351e43d82135523cce35"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "iris.castillo@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "422ee8a42570f71c"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C024\",\n  \"name\": \"Iris Castillo\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "422ee8a42570f71c"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1071"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "ff19a7dffb727e27"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1071\",\n  \"customer_id\": \"C024\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-20\",\n  \"delivered_on\": \"2026-05-26\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"MCS-S\",\n      \"product\": \"Merino Crew Sock\",\n      \"price\": 18.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 18.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"104 Alder St\",\n    \"city\": \"Portland\",\n    \"zip\": \"97201\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "ff19a7dffb727e27"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "check_inventory",
+    "arguments": {
+     "sku": "MCS-S"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "04ab4c7a7ce27ec5"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"sku\": \"MCS-S\",\n  \"product\": \"Merino Crew Sock\",\n  \"variant\": {\n    \"size\": \"S\"\n  },\n  \"category\": \"apparel\",\n  \"price\": 18.0,\n  \"stock\": 8,\n  \"variants\": [\n    {\n      \"sku\": \"MCS-L\",\n      \"variant\": {\n        \"size\": \"L\"\n      },\n      \"stock\": 5\n    },\n    {\n      \"sku\": \"MCS-M\",\n      \"variant\": {\n        \"size\": \"M\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"MCS-S\",\n      \"variant\": {\n        \"size\": \"S\"\n      },\n      \"stock\": 8\n    }\n  ]\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "04ab4c7a7ce27ec5"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "exchange_item",
+    "arguments": {
+     "line_id": "L1",
+     "new_sku": "MCS-L",
+     "order_id": "W1071"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1ea5d2f27813b2cc"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"order_id\": \"W1071\",\n  \"line_id\": \"L1\",\n  \"new_sku\": \"MCS-L\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "1ea5d2f27813b2cc"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "I exchanged your Merino Crew Sock for MCS-L.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "437667ab381bc2b3"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "iris.castillo@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:fe9b9edef7d40e9e8666f63114a2c904cf13b3559abbd19fc88a3c3d681b9ee8",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:8fa25eeb5a42a9972263fa1af74d0c8e91bae1d9e33507988721b9fe967a288d"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1071"
+   },
+   "result_digest": "sha256:a1fce6fbfd1c92296d0e050752df37f1dfd423d727eefca93785b8f6b216936a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:8fa25eeb5a42a9972263fa1af74d0c8e91bae1d9e33507988721b9fe967a288d",
+   "event_hash": "sha256:def1e5d20c8c1643ec55ad8010b8f3e930f18bb1a8005429f55b7e62343e9c09"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "check_inventory",
+   "arguments": {
+    "sku": "MCS-S"
+   },
+   "result_digest": "sha256:f3474d108d6c0271b7a4240075a5540a1a72c60ed9963ced270fdd5e13a6cf64",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:def1e5d20c8c1643ec55ad8010b8f3e930f18bb1a8005429f55b7e62343e9c09",
+   "event_hash": "sha256:95c88dea3686fb7408d73b33a99a3c060ab4656e546b97df7031dc2f6a8f6b59"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "exchange_item",
+   "arguments": {
+    "order_id": "W1071",
+    "line_id": "L1",
+    "new_sku": "MCS-L"
+   },
+   "result_digest": "sha256:3889200cb84c10931ba0c803cd2372367017f08c664345e72335f995d04a905d",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:95c88dea3686fb7408d73b33a99a3c060ab4656e546b97df7031dc2f6a8f6b59",
+   "event_hash": "sha256:ae46d60f82468ee8b989b835f584686ba4ae402049bb01fba34a63f5b4ad026d"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:01b5e8c4ef8753138247b2be01faecb3d24d8bf5734afcabf5757b4a1352ed10",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:d879368621fc28ab4baa6045ad6a8c850eae6be5959d74f57bf0fcb95945e22d",
+    "inventory": "sha256:00c5ccbab1d4257b94ee1476a215966231ba0e96c65deee60393c28d59a86bbd",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [
+    {
+     "table": "inventory",
+     "key": "MCS-L",
+     "changes": {
+      "stock": [
+       5,
+       4
+      ]
+     }
+    },
+    {
+     "table": "inventory",
+     "key": "MCS-S",
+     "changes": {
+      "stock": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1071",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "MCS-S",
+         "product": "Merino Crew Sock",
+         "price": 18.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "MCS-S",
+         "product": "Merino Crew Sock",
+         "price": 18.0,
+         "status": "exchanged",
+         "exchanged_to": "MCS-L"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "I exchanged your Merino Crew Sock for MCS-L.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.011008369,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "8d661010cebacb1f2a4f9f586f4a4bb7",
+  "root_span_id": "437667ab381bc2b3"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.477637Z",
+  "ended_at": "2026-12-15T13:36:10.488646Z"
+ }
+}

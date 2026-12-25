@@ -1,0 +1,405 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:4b87f0a51d4a65512e76bac6424ca4e3979ba9b1c39d929ccacb31755d9c5ffc",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-csv_aggregate-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-csv_aggregate-001",
+    "instruction": "Using data/sales_1.csv, compute the total revenue (units x unit_price) for the West region. Write the number, rounded to 2 decimals, to results/sales_1.txt.",
+    "task_hash": "sha256:3d35e58b1adeb7478a7b7eaa333f8f65b1cf452abf669f017180817a71f68fd2"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"research\", \"instruction\": \"Call read_file with {\\\"path\\\": \\\"data/sales_1.csv\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:73c8d10aeb126f6e2f54e07d2bd93870931a63c4fe59108d0b76a6ec66c0604a",
+      "span_id": "3135a59f3aefe431"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to research: Call read_file with {\"path\": \"data/sales_1.csv\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "d20947038391dacf"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Next I'll call read_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:42f74096f1ef899c1b5bccbc209b3d79aa6535801bf58f99d5a304cd81964591",
+      "span_id": "b73d54f0ebe7a72c"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "read_file",
+        "arguments": {
+          "path": "data/sales_1.csv"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:42f74096f1ef899c1b5bccbc209b3d79aa6535801bf58f99d5a304cd81964591",
+      "span_id": "b73d54f0ebe7a72c"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"path\": \"data/sales_1.csv\",\n  \"content\": \"date,region,units,unit_price\\n2026-05-01,West,9,9.5\\n2026-05-02,West,25,18.25\\n2026-05-03,East,12,31.5\\n2026-05-04,West,2,24.0\\n2026-05-05,South,10,31.5\\n2026-05-06,West,8,9.5\\n2026-05-07,South,33,12.0\\n2026-05-08,South,22,9.5\\n2026-05-09,South,16,31.5\\n2026-05-10,South,29,9.5\\n\",\n  \"truncated\": false\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "eb4730f611f1faf4"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:research",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:97342585a22859a58f0265fa774323a90402748e83ef6fc868d457580310d8bd",
+      "span_id": "34c0b8f3a31c1ac2"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"compute\", \"instruction\": \"Call calculator with {\\\"expression\\\": \\\"9*9.5\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:9c22973707083aed286f0871f8fa188d0196da3627fd0231d1f7cab6d6c4eed3",
+      "span_id": "c9b0c96e6b6245ff"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to compute: Call calculator with {\"expression\": \"9*9.5\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "d20947038391dacf"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "thought",
+      "content": "Next I'll call calculator.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:5f911c7f2467b587c2f637a5f4df1ec1b5c2c6376de28d77feb18771f742d536",
+      "span_id": "18021ebcb865e497"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "calculator",
+        "arguments": {
+          "expression": "9*9.5"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:5f911c7f2467b587c2f637a5f4df1ec1b5c2c6376de28d77feb18771f742d536",
+      "span_id": "18021ebcb865e497"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"expression\": \"9*9.5\",\n  \"result\": 85.5\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "5123d987b908eb4d"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:compute",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:a6917e67eb1b63a1de89466958433a5b65bb193c2b303b29d03cc828891a7982",
+      "span_id": "e0d3a3ea9cb362cc"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"files\", \"instruction\": \"Call write_file with {\\\"content\\\": \\\"85.50\\\\n\\\", \\\"path\\\": \\\"results/sales_1.txt\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:b1dad99de691e322e23db8a6ebafc351227b28d8fa730d8628a590e977879642",
+      "span_id": "665c521e84774a6d"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to files: Call write_file with {\"content\": \"85.50\\n\", \"path\": \"results/sales_1.txt\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "d20947038391dacf"
+    },
+    {
+      "step_id": "s14",
+      "index": 14,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Next I'll call write_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0ab23416284bedec6ab578a5c728cd0c6bcc429019c2184b1c4c9706fabd815e",
+      "span_id": "74bff823b034e11d"
+    },
+    {
+      "step_id": "s15",
+      "index": 15,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_2",
+        "tool_name": "write_file",
+        "arguments": {
+          "path": "results/sales_1.txt",
+          "content": "85.50\n"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:0ab23416284bedec6ab578a5c728cd0c6bcc429019c2184b1c4c9706fabd815e",
+      "span_id": "74bff823b034e11d"
+    },
+    {
+      "step_id": "s16",
+      "index": 16,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_2",
+        "content": "{\n  \"path\": \"results/sales_1.txt\",\n  \"bytes\": 6\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "7a8a89923b7f2cd6"
+    },
+    {
+      "step_id": "s17",
+      "index": 17,
+      "parent_step_id": null,
+      "actor": "worker:files",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:ecbb325764af572008ce96bc5d6c44da415da8707120179743a50cd9efefc70e",
+      "span_id": "18e8ee8d067ea480"
+    },
+    {
+      "step_id": "s18",
+      "index": 18,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"The result is 85.50; written to results/sales_1.txt.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:af7b21ab05ae1d26f1519c32507125f543f0841cbacd4d731abf5b31204253a0",
+      "span_id": "e772fbc706ee0021"
+    },
+    {
+      "step_id": "s19",
+      "index": 19,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "The result is 85.50; written to results/sales_1.txt.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "d20947038391dacf"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "read_file",
+      "arguments": {
+        "path": "data/sales_1.csv"
+      },
+      "result_digest": "sha256:c2807d15d02bd3a99345011e04c8154fdaea610cea7230932734bbb993702b4a",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:a87b284e32bf322a9186fabeee5441b528e4d44af25a0d288c182ecca93cd69a"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "calculator",
+      "arguments": {
+        "expression": "9*9.5"
+      },
+      "result_digest": "sha256:e8791bef7359dc21ff2c6a7f6fd54e6e1cc8f20d1816bdf214a9be4a03ee503d",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:a87b284e32bf322a9186fabeee5441b528e4d44af25a0d288c182ecca93cd69a",
+      "event_hash": "sha256:fb34bdc6b256dbd99c55283f570a3c9d04d43ed0348dbbe91cba31e5489190d2"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_sup_2",
+      "tool_name": "write_file",
+      "arguments": {
+        "path": "results/sales_1.txt",
+        "content": "85.50\n"
+      },
+      "result_digest": "sha256:383c9c92a081959bda0a279bac174e92fb428da91f41692de12020d623f3dae2",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:fb34bdc6b256dbd99c55283f570a3c9d04d43ed0348dbbe91cba31e5489190d2",
+      "event_hash": "sha256:9bf2e0d4f8f0a00113d365f071b711e2dd81bc8e3200a7d812e63ada050253ca"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:9d1ed4b27bfe0c8eeeaa64cd755e9203ddf12bb5922774b927d6aa6a6463578c",
+      "manifest": {
+        "files": "sha256:a37ba04924e28bc804f3563548e768612ab33426dbe1e153407cc9c6b3816d8e"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:1de1ac5b178f1fbf262f05dc216b74ccef21577237cf86e9ab39b6ec3c570167",
+      "manifest": {
+        "files": "sha256:0261d298a0c8dafda53b2421412a807ec59ea9bd0e92edb6cc9366fdc63b7ede"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "results/sales_1.txt"
+      ],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "The result is 85.50; written to results/sales_1.txt.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 100,
+    "output_tokens": 50,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.046312861,
+    "n_llm_calls": 10,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "04413581153c782e9f8913ebabb340f5",
+    "root_span_id": "d20947038391dacf"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:59.018445Z",
+    "ended_at": "2026-12-15T13:51:59.064759Z"
+  }
+}

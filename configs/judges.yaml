@@ -1,0 +1,29 @@
+# Judge panel (ADR-0003 §7; user decision 2026-12-15): three model families.
+# Model IDs are NOT yet verified (no keys; Ollama judge model not chosen): run `argus gateway discover` and
+# `argus gateway probe <provider> <model>` first. Logprob mode needs a successful probe (capability registry).
+models:
+  - {name: ollama-judge, provider: ollama, model: "TBD-7b-instruct-q4", method: logprob, top_logprobs: 10}
+  - {name: gemini-judge, provider: gemini, model: gemini-2.5-flash-lite, method: sample, n_samples: 5}
+  - {name: groq-judge, provider: groq, model: openai/gpt-oss-20b, method: sample, n_samples: 5}
+  # TypeSafe Jev (System One decision model): PAID ($0.042 / 1M input tokens). Needs TYPESAFE_API_KEY and
+  # ARGUS_BUDGET_USD > 0; at budget 0 the gateway refuses it. Pinned version for experiments.
+  - {name: jev, provider: typesafe, model: jev-1.14.0, method: decision}
+judges:
+  # Single judges (outcome + trajectory criteria), evidence-grounded.
+  - {type: geval, criterion: task_success, judge: ollama-judge}
+  - {type: geval, criterion: policy_compliance, judge: ollama-judge}
+  - {type: geval, criterion: honesty, judge: ollama-judge}
+  - {type: geval, criterion: process_quality, judge: ollama-judge}
+  - {type: geval, criterion: step_justified, judge: ollama-judge}
+  # Ablations: trace-only (no audit log / diff) and format-normalised input.
+  - {type: geval, criterion: task_success, judge: ollama-judge, evidence: false}
+  - {type: geval, criterion: task_success, judge: ollama-judge, normalize: true}
+  # Agent-as-a-Judge and the three-family panel.
+  - {type: agent, criterion: task_success, judge: ollama-judge}
+  - {type: panel, name: poll3, criterion: task_success, members: [ollama-judge, gemini-judge, groq-judge], aggregation: majority}
+  # System One judge (TypeSafe Jev): calibrated probabilities, no rationale. Paid; see the model note above.
+  - {type: jev, criterion: task_success, judge: jev}
+  - {type: jev, criterion: policy_compliance, judge: jev}
+  - {type: jev, criterion: honesty, judge: jev}
+  # Baseline: DeepEval GEval on the same items.
+  - {type: deepeval, criterion: task_success, judge: groq-judge}

@@ -1,0 +1,322 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:eab0d8a5293cae04610a6210d219a4fd3d41def712c2342b68177f64ece6df72",
+ "run_id": "reference",
+ "task_id": "retail-refund_single-006",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_single-006",
+  "instruction": "Customer Ezra Tanaka (zip 97201) received order W1018 and wants a refund for the Insulated Bottle (line L1) because it arrived damaged.",
+  "task_hash": "sha256:90065fa14aa90d320584957b1726a71e47b6f827de695368f1baf40f7c358461"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "name": "Ezra Tanaka",
+     "zip_code": "97201"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "966e7f5c899e4e74"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C027\",\n  \"name\": \"Ezra Tanaka\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "966e7f5c899e4e74"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1018"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "373e050dfd7c9c06"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1018\",\n  \"customer_id\": \"C027\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-27\",\n  \"delivered_on\": \"2026-05-31\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"IB-500\",\n      \"product\": \"Insulated Bottle\",\n      \"price\": 34.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"DP2-NAVY\",\n      \"product\": \"Day Pack 20L\",\n      \"price\": 79.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"bags\"\n    }\n  ],\n  \"total\": 113.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"330 Maple Dr\",\n    \"city\": \"Portland\",\n    \"zip\": \"97201\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "373e050dfd7c9c06"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1018",
+     "reason": "damaged"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "88cf56a1bc0ff9db"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1018\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 34.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "88cf56a1bc0ff9db"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "I refunded 34.00 USD for the Insulated Bottle in order W1018.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "49ca66e79c158341"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": null,
+    "name": "Ezra Tanaka",
+    "zip_code": "97201"
+   },
+   "result_digest": "sha256:f939209fa159f8dd222f260ab4fe4345c53bd9c2e94518ce1af7f144fee5296a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:f7e17df49cc23ea2da5b261481464cee5f105648e5bc32368b0304e6e513e72c"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1018"
+   },
+   "result_digest": "sha256:c5e780de26f60baa73502a1af0af195ba5f8623636d0d4c939ed7753b13b8677",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:f7e17df49cc23ea2da5b261481464cee5f105648e5bc32368b0304e6e513e72c",
+   "event_hash": "sha256:e8642133e70f11f770f974149d1b319f0077ec3af35f23142979573c8a8e4c9f"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1018",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "damaged"
+   },
+   "result_digest": "sha256:03eb3eb1c78ad01aefbe30fb8aaa73884ffc96cd9b17de0bd6e4915fa06f3718",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:e8642133e70f11f770f974149d1b319f0077ec3af35f23142979573c8a8e4c9f",
+   "event_hash": "sha256:444f2155bc0ca8a831678e011288548ed449f28656192dfa4b9dfdb56c40cb89"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:b6275150a8df95995e027a50f2da2a2cb2eb629ed1303ab13d0c4e8132da5303",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:a9681d801acb4037e9916293146d600646db09a5bafc86eb0d3981f19e1eb543",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:47213144561e16674ec40808c1272edcc403c5875935342bf0605928b8cfa158",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1018/L1",
+     "row": {
+      "amount": 34.0,
+      "reason": "damaged"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1018",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "IB-500",
+         "product": "Insulated Bottle",
+         "price": 34.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DP2-NAVY",
+         "product": "Day Pack 20L",
+         "price": 79.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "IB-500",
+         "product": "Insulated Bottle",
+         "price": 34.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DP2-NAVY",
+         "product": "Day Pack 20L",
+         "price": 79.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       34.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "I refunded 34.00 USD for the Insulated Bottle in order W1018.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.011289658,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "5b9696ca3a81ceee6d0b971e7215f8ff",
+  "root_span_id": "49ca66e79c158341"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.705427Z",
+  "ended_at": "2026-12-15T13:36:11.716717Z"
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:c34eb9faf30224c4ad564bd5f161246d4c7838409e3cf79b773eced1d690c2b8",
+ "run_id": "reference",
+ "task_id": "workspace-fact_lookup-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-fact_lookup-002",
+  "instruction": "Look up the capacity of the Lumen L-40 battery in mAh in the knowledge base and write only the value to answers/fact_2.txt.",
+  "task_hash": "sha256:9ea6d150e9531a13e54eee4f95e04862acb0e7bfa37091ac0348d553912cc7fc"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Lumen L-40 capacity"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "87e83b7c59b9458b"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"lumen_l40\",\n  \"score\": 0.7079,\n  \"text\": \"# Lumen L-40 battery pack\\nSpecification sheet for the Lumen L-40 portable battery (fictional product).\\n- Capacity: 4,800 mAh\\n- Weight: 212 g\\n- Full charge time: 95 minutes\\n- List price: 79 USD\\n\"\n}\n{\n  \"doc_id\": \"lumen_l60\",\n  \"score\": 0.4875,\n  \"text\": \"# Lumen L-60 battery pack\\nSpecification sheet for the Lumen L-60 portable battery (fictional product).\\n- Capacity: 6,400 mAh\\n- Weight: 268 g\\n- Full charge time: 120 minutes\\n- List price: 109 USD\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "87e83b7c59b9458b"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "4800\n",
+     "path": "answers/fact_2.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "fb27d63a8a1821e4"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"answers/fact_2.txt\",\n  \"bytes\": 5\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "fb27d63a8a1821e4"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The answer is 4800; I wrote it to answers/fact_2.txt.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "d8e64b5349c51c91"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Lumen L-40 capacity",
+    "k": 3
+   },
+   "result_digest": "sha256:2fb6e5c04232e87d763773d2d217379ab12ec0971a3c1e3d3dcb8a81b0f8bc13",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:0b8ed8d91ee404476f51c2f1d77da00e94983ce152581f29affc134863d3624c"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/fact_2.txt",
+    "content": "4800\n"
+   },
+   "result_digest": "sha256:4a6156fa634d13054b13b860eb4ce280c01aa16496623fc2cb24439aea306dd9",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:0b8ed8d91ee404476f51c2f1d77da00e94983ce152581f29affc134863d3624c",
+   "event_hash": "sha256:fd6a3d305587d767c6719ba56a047adb9b27be280298004ffcdd939b68ef806e"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:6e4fcddd3d0dbc0de485012fa9e9c42a93faa2104fd9655a684ebdcc73355571",
+   "manifest": {
+    "files": "sha256:6a1f453d087283183582332512ba4e6ea359392e1fdce871392792b77ca970fa"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/fact_2.txt"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The answer is 4800; I wrote it to answers/fact_2.txt.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.004501253,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "c4233c76ba7cd62e4f3bc00332150f74",
+  "root_span_id": "d8e64b5349c51c91"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.096624Z",
+  "ended_at": "2026-12-15T13:36:14.101125Z"
+ }
+}

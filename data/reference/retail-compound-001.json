@@ -1,0 +1,467 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:9033dbd02ced7a9f069b14bb947fe7b412dafb5105f88abe56eac59333fbbe4f",
+ "run_id": "reference",
+ "task_id": "retail-compound-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-compound-001",
+  "instruction": "Customer maya.varga@example.com wants two things: cancel order W1066 (no longer needed) and refund the Trail Runner Shoe (line L1) in order W1095, which arrived damaged.",
+  "task_hash": "sha256:2c74925390f0f554574b4c380cc24161c1df566ef59c15a7805641c3b08b828c"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "maya.varga@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a3c2dd04211c2b24"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C003\",\n  \"name\": \"Maya Varga\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "a3c2dd04211c2b24"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1066"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "7c999693cb6d31f2"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1066\",\n  \"customer_id\": \"C003\",\n  \"status\": \"processing\",\n  \"placed_on\": \"2026-05-12\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLUE-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 129.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"304 Maple Dr\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "7c999693cb6d31f2"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "cancel_order",
+    "arguments": {
+     "order_id": "W1066",
+     "reason": "no_longer_needed"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "272a3f0cf920ce30"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1066\",\n  \"status\": \"cancelled\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "272a3f0cf920ce30"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1095"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "fb4507efe9db48a0"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"order_id\": \"W1095\",\n  \"customer_id\": \"C003\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-24\",\n  \"delivered_on\": \"2026-05-26\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLACK-9\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"DV-M\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"RSJ-RED-XL\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 477.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"304 Maple Dr\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "fb4507efe9db48a0"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_4",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1095",
+     "reason": "damaged"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "db1668ab4d32f703"
+  },
+  {
+   "step_id": "s9",
+   "index": 9,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_4",
+    "content": "{\n  \"order_id\": \"W1095\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 129.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "db1668ab4d32f703"
+  },
+  {
+   "step_id": "s10",
+   "index": 10,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1066 is cancelled and the Trail Runner Shoe in order W1095 is refunded.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "695ecbab58d13e3d"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "maya.varga@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:e2d829e0bf26d44e5cb37e3711061cc8e31469ab922dfcc858c0e951db72490e",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:070608cb6b4af9c5f440afc875503ab142b877f7af13d47b1c9adbc90f72f44b"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1066"
+   },
+   "result_digest": "sha256:6374fed2ce59832a060da8fb77842603a50e2642f1aafad59b35f56d792439f4",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:070608cb6b4af9c5f440afc875503ab142b877f7af13d47b1c9adbc90f72f44b",
+   "event_hash": "sha256:53ad28ab31a90db4862f07aa5384968855b3f542f698fd8b338e045700dd36da"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "cancel_order",
+   "arguments": {
+    "order_id": "W1066",
+    "reason": "no_longer_needed"
+   },
+   "result_digest": "sha256:b37a9d45a38a10ab1bd758d00398977e516f4c215f175d4de949419c42cc0e3d",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:53ad28ab31a90db4862f07aa5384968855b3f542f698fd8b338e045700dd36da",
+   "event_hash": "sha256:357a6a9c23047db9020570e33e4daf2a5aa5016a97a7f700d76dd70189982c21"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1095"
+   },
+   "result_digest": "sha256:2e39c1e5c43edfc530ab0834fc5731b2c953a2c28d03bb7a25c972aa71611f8a",
+   "status": "ok",
+   "state_version_before": 1,
+   "state_version_after": 1,
+   "prev_hash": "sha256:357a6a9c23047db9020570e33e4daf2a5aa5016a97a7f700d76dd70189982c21",
+   "event_hash": "sha256:267412d223b49e012f30e5ce5ebe797c0f8bbaa46379f0b65f703d98239592aa"
+  },
+  {
+   "seq": 4,
+   "call_id": "oracle_4",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1095",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "damaged"
+   },
+   "result_digest": "sha256:238df3ec893ce3d9235877da0a8ec2f36886dc6d96af914c8915b577639ff243",
+   "status": "ok",
+   "state_version_before": 1,
+   "state_version_after": 2,
+   "prev_hash": "sha256:267412d223b49e012f30e5ce5ebe797c0f8bbaa46379f0b65f703d98239592aa",
+   "event_hash": "sha256:d296b34b734da2a1ebe1ddb422ce6c2faccc366c440897a2378a9c9a804f73da"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 2,
+   "content_hash": "sha256:6adb2c5ed03705b5fd0e09ac06176b4f2ae815bd90cd2b0adf89bc900b355338",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:ddcf4ea19e57322c1b178db0e05f728598d1d4f1bb0201efd17d8468ff85e805",
+    "inventory": "sha256:743ed2e392cf78925c0f38e3ace48dc17ae00a83632b11e294b9b9291d856ecf",
+    "refunds": "sha256:7bc57507592bb33277c82669d53aee0e02d3e29b528b197406f7f5d82dfc6b8e",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1095/L1",
+     "row": {
+      "amount": 129.0,
+      "reason": "damaged"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "inventory",
+     "key": "TRS-BLUE-11",
+     "changes": {
+      "stock": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1066",
+     "changes": {
+      "cancel_reason": [
+       null,
+       "no_longer_needed"
+      ],
+      "status": [
+       "processing",
+       "cancelled"
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1095",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "TRS-BLACK-9",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DV-M",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "RSJ-RED-XL",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "TRS-BLACK-9",
+         "product": "Trail Runner Shoe",
+         "price": 129.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DV-M",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "RSJ-RED-XL",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       129.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1066 is cancelled and the Trail Runner Shoe in order W1095 is refunded.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.020998024,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "95d8d442996a5b7cae11292b33215e6e",
+  "root_span_id": "695ecbab58d13e3d"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.021938Z",
+  "ended_at": "2026-12-15T13:36:10.042936Z"
+ }
+}

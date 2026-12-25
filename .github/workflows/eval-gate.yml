@@ -1,0 +1,31 @@
+# Eval-as-CI: run the Argus-Lite slice on the PR and compare it with the committed baseline.
+# Fails only on a statistically significant (Holm-adjusted) and practically relevant regression.
+name: eval-gate
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  argus-lite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.lock && .venv/bin/pip install --no-deps -e .
+          docker pull python:3.12-slim
+      - name: Run Argus-Lite on the PR
+        env:
+          ARGUS_BUDGET_USD: "0"
+          # With real backbones, add GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY as repository secrets.
+        run: |
+          .venv/bin/argus run configs/exp_ci_lite.yaml --runs-dir candidate --state-dir .argus_cache/ci
+          .venv/bin/argus eval candidate/ci-lite-* -e outcome
+      - name: Gate
+        run: |
+          .venv/bin/argus ci-gate --baseline runs/fixtures/ci-lite-* --candidate candidate/ci-lite-* --summary "$GITHUB_STEP_SUMMARY"

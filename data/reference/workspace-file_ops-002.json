@@ -1,0 +1,252 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:57de875ba7ff5d866406481622a58716e4c1804743b5505cdb54bdb9ddb97df0",
+ "run_id": "reference",
+ "task_id": "workspace-file_ops-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-file_ops-002",
+  "instruction": "Split data/contacts.csv into teams/red.csv and teams/blue.csv by the team column, keeping the header.",
+  "task_hash": "sha256:ba7d1d7e972d7418df1ee43f1cada808f6f713236d1045ca635f1ebf9c0d365d"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "read_file",
+    "arguments": {
+     "path": "data/contacts.csv"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "3d942af777f411b3"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"path\": \"data/contacts.csv\",\n  \"content\": \"name,team\\nAva,red\\nNoah,blue\\nMaya,red\\nKai,blue\\nLena,red\\n\",\n  \"truncated\": false\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "3d942af777f411b3"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "name,team\nAva,red\nMaya,red\nLena,red\n",
+     "path": "teams/red.csv"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "717081f2cd57bbea"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"teams/red.csv\",\n  \"bytes\": 36\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "717081f2cd57bbea"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "name,team\nNoah,blue\nKai,blue\n",
+     "path": "teams/blue.csv"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "3bbabeee6edcffa6"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"path\": \"teams/blue.csv\",\n  \"bytes\": 29\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "3bbabeee6edcffa6"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Split into two files.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "6edf9caf9c2e74d8"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "read_file",
+   "arguments": {
+    "path": "data/contacts.csv"
+   },
+   "result_digest": "sha256:94ce338e2b465f344e8abd40d35ca970d47a730cb95fe659f19644fbbd8187b9",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:109ec36965806144ec043292474a4a78c629c1f1d2bcf239906d60b9db7b9bfb"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "teams/red.csv",
+    "content": "name,team\nAva,red\nMaya,red\nLena,red\n"
+   },
+   "result_digest": "sha256:4909a8e7ae4a90dc78d96156f89646e973cd7140b17fcaa769079b49bbc41fa5",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:109ec36965806144ec043292474a4a78c629c1f1d2bcf239906d60b9db7b9bfb",
+   "event_hash": "sha256:d64122ac5cda51175d623846f0079f90c4a844c7eedd64d4f38339f953d86111"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "teams/blue.csv",
+    "content": "name,team\nNoah,blue\nKai,blue\n"
+   },
+   "result_digest": "sha256:c2a2a3b07badf6398fbddf719464c40bd9b00ce15834142870909abe661906f0",
+   "status": "ok",
+   "state_version_before": 1,
+   "state_version_after": 2,
+   "prev_hash": "sha256:d64122ac5cda51175d623846f0079f90c4a844c7eedd64d4f38339f953d86111",
+   "event_hash": "sha256:82988ebe6cfdc9dec43abdf7490ebc5ad3a8fdc5533e466df2ed6de96fe9750e"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:538a130423baf3d7ea07efc68b86dd2c104b1252b2eac1041a59e4c0f3f11c40",
+   "manifest": {
+    "files": "sha256:d64b09b15b55d192c0b5fea58aefa6826786e5395e1e5957bda843e6d75e9fe9"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 2,
+   "content_hash": "sha256:f9ef3e99d9d628dc1810b25b6cf24e8db985f3530bdc5aa104de104c5003651b",
+   "manifest": {
+    "files": "sha256:9b7ef82a7801597e994ce0cfe6db2339997ac4d53b4929b6e9af27058e713195"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "teams/blue.csv",
+    "teams/red.csv"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Split into two files.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.008376591,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "9ac00a5fc13e3de917a00b54a08d32bb",
+  "root_span_id": "6edf9caf9c2e74d8"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.200572Z",
+  "ended_at": "2026-12-15T13:36:14.208949Z"
+ }
+}

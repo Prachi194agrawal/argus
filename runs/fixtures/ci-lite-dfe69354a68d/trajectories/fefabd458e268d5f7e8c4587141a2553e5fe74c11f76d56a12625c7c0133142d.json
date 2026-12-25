@@ -1,0 +1,219 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:fefabd458e268d5f7e8c4587141a2553e5fe74c11f76d56a12625c7c0133142d",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-code_json-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "react",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-code_json-001",
+    "instruction": "Use Python to compute the number of events of each type in data/events_1.json. Write a JSON object (type -> number) to results/events_1.json.",
+    "task_hash": "sha256:d0e5fa8c2fcf6d0fafab88403b57b0114835956c69f1aa2dc870e459e75f0535"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call read_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0f6a1dc7b0b1f3a669361e86c164dbbf6cc5ca8f4bf0aec1b6978e4baa72c071",
+      "span_id": "280c779d2909e5d2"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_0",
+        "tool_name": "read_file",
+        "arguments": {
+          "path": "data/events_1.json"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:0f6a1dc7b0b1f3a669361e86c164dbbf6cc5ca8f4bf0aec1b6978e4baa72c071",
+      "span_id": "280c779d2909e5d2"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_0",
+        "content": "{\n  \"path\": \"data/events_1.json\",\n  \"content\": \"[{\\\"type\\\": \\\"purchase\\\", \\\"value\\\": 1}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 18}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 42}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 38}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 44}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 2}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 1}, {\\\"type\\\": \\\"purchase\\\", \\\"value\\\": 17}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 16}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 29}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 4}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 32}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 32}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 9}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 43}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 41}, {\\\"type\\\": \\\"purchase\\\", \\\"value\\\": 18}, {\\\"type\\\": \\\"purchase\\\", \\\"value\\\": 20}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 2}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 18}, {\\\"type\\\": \\\"purchase\\\", \\\"value\\\": 5}, {\\\"type\\\": \\\"purchase\\\", \\\"value\\\": 25}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 12}, {\\\"type\\\": \\\"view\\\", \\\"value\\\": 34}, {\\\"type\\\": \\\"click\\\", \\\"value\\\": 37}]\",\n  \"truncated\": false\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "ca2f9f8b4684a4d6"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call run_python.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:ba8baef69cc50d4297b69a4338a74ca8ebc53531387cf72e9fb2eaca80b85526",
+      "span_id": "ed02a01ef15b77e4"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_1",
+        "tool_name": "run_python",
+        "arguments": {
+          "code": "import os\nos.makedirs('results', exist_ok=True)\nimport json\nevents = json.load(open('data/events_1.json'))\nout = {}\nfor e in events:\n    out[e['type']] = out.get(e['type'], 0) + 1\njson.dump(dict(sorted(out.items())), open('results/events_1.json', 'w'))\n"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:ba8baef69cc50d4297b69a4338a74ca8ebc53531387cf72e9fb2eaca80b85526",
+      "span_id": "ed02a01ef15b77e4"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_1",
+        "content": "{\n  \"exit_code\": 0,\n  \"stdout\": \"\",\n  \"stderr\": \"\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "6bbcaf5b68ea1018"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Done: {\"click\": 7, \"purchase\": 6, \"view\": 12} written to results/events_1.json.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:fce9ef7e5bf3d050cb8a557d480add0a77df5b2d10d8a4f23e8b68af9d5189ff",
+      "span_id": "017ae775960672ac"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_react_0",
+      "tool_name": "read_file",
+      "arguments": {
+        "path": "data/events_1.json"
+      },
+      "result_digest": "sha256:d5ae2d84b517b9049e2b8d48b9091a5f9a68b457c828a00f989e1d599b966902",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:3e8568a89939d1dd85baffb211f6e66add32a5c2e41ce2ba1bccfc96fafd0506"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_react_1",
+      "tool_name": "run_python",
+      "arguments": {
+        "code": "import os\nos.makedirs('results', exist_ok=True)\nimport json\nevents = json.load(open('data/events_1.json'))\nout = {}\nfor e in events:\n    out[e['type']] = out.get(e['type'], 0) + 1\njson.dump(dict(sorted(out.items())), open('results/events_1.json', 'w'))\n"
+      },
+      "result_digest": "sha256:834bd866d4de57d467f58d46ba410997908d107c3e81e4e8857b94199e1ea5c3",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:3e8568a89939d1dd85baffb211f6e66add32a5c2e41ce2ba1bccfc96fafd0506",
+      "event_hash": "sha256:fcce79fc8ea67c1a9d982d366bbc5a7eb3b13e1207cf6eedddc1ebe0c3abe096"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:aa06f35994a09e8dbc93f1d874417ab5c6566750d9cc3f22845a2b3eded2a186",
+      "manifest": {
+        "files": "sha256:f9a86d2329aa01d1c8ee1cff0cc154b00c4e84ad2b932849d99c8580e782eabf"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:c8656d1894a6cdd81044ac707c494dcdbb905d6049cea68490d3456339afd9e5",
+      "manifest": {
+        "files": "sha256:5a57586072f98c417977378ab03c6d30d82b29e50a5f21b0c4992b2367849527"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "results/events_1.json"
+      ],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Done: {\"click\": 7, \"purchase\": 6, \"view\": 12} written to results/events_1.json.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 30,
+    "output_tokens": 15,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.211117275,
+    "n_llm_calls": 3,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "9b85697da4060e36e4776df30602f4f2",
+    "root_span_id": "4779ddbee304240e"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:55.958147Z",
+    "ended_at": "2026-12-15T13:51:56.169264Z"
+  }
+}

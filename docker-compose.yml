@@ -1,0 +1,37 @@
+# App (trace viewer), Jaeger (traces) and Ollama (CPU logprob judge; optional profile "judge").
+#   docker compose up -d app jaeger          -> http://localhost:8000 (viewer), http://localhost:16686 (Jaeger)
+#   docker compose --profile judge up -d     -> also Ollama on localhost:11434
+# Note: the workspace code runner (run_python) starts sibling containers, so runs are launched from the host
+# (`argus run ...`); the app container serves results read-only from ./runs.
+services:
+  app:
+    build: .
+    image: argus-eval:dev
+    command: ["argus", "serve", "--host", "0.0.0.0", "--runs-dir", "/data/runs"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./runs:/data/runs:ro
+    environment:
+      - OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://jaeger:4318/v1/traces
+    depends_on: [jaeger]
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686"   # UI
+      - "4317:4317"     # OTLP gRPC
+      - "4318:4318"     # OTLP HTTP
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.40.22
+    profiles: ["judge"]
+    ports:
+      - "127.0.0.1:11434:11434"   # localhost only: the Ollama API has no authentication
+    volumes:
+      - ollama:/root/.ollama      # pulled models survive container restarts
+    restart: unless-stopped
+
+volumes:
+  ollama:

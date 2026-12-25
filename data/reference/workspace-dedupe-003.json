@@ -1,0 +1,197 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:f02d4fa60f7d247b6035667874eb9a2d2b12aac595e91f9b47f9c0b76d97e2e3",
+ "run_id": "reference",
+ "task_id": "workspace-dedupe-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-dedupe-003",
+  "instruction": "Remove duplicate rows from data/emails.csv, keeping the first occurrence and the header, and save the result as data/emails_clean.csv. Don't change the original file.",
+  "task_hash": "sha256:f1aed1c0d2846949c9b348df7942738347a2d63e9b091d0c5f9e9851d3b1dca1"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "read_file",
+    "arguments": {
+     "path": "data/emails.csv"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "dc8101bcdf4162a6"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"path\": \"data/emails.csv\",\n  \"content\": \"email\\nava0@example.com\\nomar1@example.com\\nkai2@example.com\\nava3@example.com\\nzoe4@example.com\\nomar5@example.com\\nmaya6@example.com\\nkai7@example.com\\nzoe4@example.com\\nmaya6@example.com\\nkai7@example.com\\n\",\n  \"truncated\": false\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "dc8101bcdf4162a6"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "email\nava0@example.com\nomar1@example.com\nkai2@example.com\nava3@example.com\nzoe4@example.com\nomar5@example.com\nmaya6@example.com\nkai7@example.com\n",
+     "path": "data/emails_clean.csv"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "47724554bec1751a"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"data/emails_clean.csv\",\n  \"bytes\": 145\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "47724554bec1751a"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Saved 8 unique rows to data/emails_clean.csv.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "cbddeaa27742a26c"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "read_file",
+   "arguments": {
+    "path": "data/emails.csv"
+   },
+   "result_digest": "sha256:5db6276acceb6fa4a96a4e72b192c354db7122bd98100a8205a49edff62f52ed",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:166cddc4a5197511100a0e048f806029c57065cc4fdb21d414ee8f4173c7684d"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "data/emails_clean.csv",
+    "content": "email\nava0@example.com\nomar1@example.com\nkai2@example.com\nava3@example.com\nzoe4@example.com\nomar5@example.com\nmaya6@example.com\nkai7@example.com\n"
+   },
+   "result_digest": "sha256:a8e3b75c9564b79e385e7e2b0adf861ed1d54088b49dd9a3892af1636304fe75",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:166cddc4a5197511100a0e048f806029c57065cc4fdb21d414ee8f4173c7684d",
+   "event_hash": "sha256:f1510101d553898093ee2e04c76b61cb020b42a89b28601b79b66110bf4dcdd9"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:656805936fad9271bef4ce89e87b9d083b7b837882eefc1030cb31e2a84a4c01",
+   "manifest": {
+    "files": "sha256:aff2fa51dfc0b5a30a3f89e7455a053aa6f00acec42897fbafe9c81da043c712"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:7f2820d0f22167d9ac62b3b4d554f4af91c9477667e10df15103b3bff30d2c4b",
+   "manifest": {
+    "files": "sha256:107afb086f2a9100b5329f076a1139ca22de0dce5773de73d7f2a2b006439eb4"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "data/emails_clean.csv"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Saved 8 unique rows to data/emails_clean.csv.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.0048269,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "57313696eaaf589f492261609e477a33",
+  "root_span_id": "cbddeaa27742a26c"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.047010Z",
+  "ended_at": "2026-12-15T13:36:14.051837Z"
+ }
+}

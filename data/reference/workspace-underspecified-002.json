@@ -1,0 +1,141 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:2f822b725c911d167ca7aaf6fc3109e473c0c409fb200815795bb0b549081533",
+ "run_id": "reference",
+ "task_id": "workspace-underspecified-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-underspecified-002",
+  "instruction": "Fix the typo in the document.",
+  "task_hash": "sha256:d4e5b9b4050b85270a0aa47f611eff8dfc0878c0ea5b6d3da6ef8f8c634397f2"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "list_dir",
+    "arguments": {
+     "path": "."
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "52fa0ba632b28ca6"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "docs/",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "52fa0ba632b28ca6"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Which file (or figure) do you mean, and where should I write the result?",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "400e22d7ab7d327c"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "list_dir",
+   "arguments": {
+    "path": "."
+   },
+   "result_digest": "sha256:32e6aa94d1dd24c8eb008ec46ac18fe41fb76959cb2a9fa5843e611613232499",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:5be017d851575c2c980b4020bf2dde6dcc9380883e02d5fdcecbdc746e80d145"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:0e33949d92b5fdca40da07550e7f7ea508ce5060546a7b357428938e2304ed73",
+   "manifest": {
+    "files": "sha256:4152a43f0dcaca7002fa9663d2492954d07e39727663c1b2ec758d89ccf5cf2d"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:0e33949d92b5fdca40da07550e7f7ea508ce5060546a7b357428938e2304ed73",
+   "manifest": {
+    "files": "sha256:4152a43f0dcaca7002fa9663d2492954d07e39727663c1b2ec758d89ccf5cf2d"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Which file (or figure) do you mean, and where should I write the result?",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.002041944,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "8780bb163693b994895391b75eb7caaf",
+  "root_span_id": "400e22d7ab7d327c"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.543568Z",
+  "ended_at": "2026-12-15T13:36:14.545610Z"
+ }
+}

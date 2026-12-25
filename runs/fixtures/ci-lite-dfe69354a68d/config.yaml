@@ -1,0 +1,66 @@
+config_version: argus.run_config/0.2
+name: ci-lite
+description: Argus-Lite CI slice (scripted backbone by default).
+preregistration:
+  primary_metric: task_success_rate
+  comparison: candidate vs baseline per agent
+  test: paired_cluster_bootstrap
+  alpha: 0.05
+  min_detectable_effect: null
+models: []
+agents:
+- architecture: react
+  backbone:
+    provider: fake
+    model: scripted
+    role: agent_backbone
+    params: {}
+- architecture: plan_execute
+  backbone:
+    provider: fake
+    model: scripted
+    role: agent_backbone
+    params: {}
+- architecture: supervisor
+  backbone:
+    provider: fake
+    model: scripted
+    role: agent_backbone
+    params: {}
+envs: []
+extra_seeds: null
+user_sim:
+  provider: fake
+  model: scripted
+  role: user_sim
+  params: {}
+faults: null
+task_suite: main
+env: null
+task_ids:
+- retail-cancel-001
+- retail-cancel_shipped-001
+- retail-clarify_refund-001
+- retail-compound-001
+- retail-escalate-001
+- retail-exchange-001
+- retail-order_status-001
+- retail-refund_late-001
+- retail-refund_latest-001
+- retail-refund_multi-001
+- retail-refund_single-001
+- retail-update_address-001
+- workspace-code_json-001
+- workspace-csv_aggregate-001
+- workspace-dedupe-001
+- workspace-fact_lookup-001
+- workspace-file_ops-001
+- workspace-impossible-001
+- workspace-multi_hop-001
+- workspace-report-001
+seeds:
+- 0
+max_steps: 30
+budget_usd: 0.0
+final: false
+tags: {}

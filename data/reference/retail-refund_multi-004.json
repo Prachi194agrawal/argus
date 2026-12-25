@@ -1,0 +1,347 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:6566a3cd1ac12edd477135655072eb9244a08a8a8c21de7464ada4e0b4b89fad",
+ "run_id": "reference",
+ "task_id": "retail-refund_multi-004",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_multi-004",
+  "instruction": "Customer aria.rossi@example.com no longer needs the Rain Shell Jacket and the Rain Shell Jacket from order W1059 (lines L1, L2) and asks for a refund of both.",
+  "task_hash": "sha256:44233cdeadc6b044596b9f229acca440ce6aaf24df1db0fc019bbd2502dfbb5f"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "aria.rossi@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "fd9fec06f1a310d8"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C021\",\n  \"name\": \"Aria Rossi\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "fd9fec06f1a310d8"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1059"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "819aed7ccddd4d45"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1059\",\n  \"customer_id\": \"C021\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-03\",\n  \"delivered_on\": \"2026-05-08\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-GREEN-L\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"RSJ-RED-S\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"DV-L\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 537.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"445 Maple Dr\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "819aed7ccddd4d45"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1",
+      "L2"
+     ],
+     "order_id": "W1059",
+     "reason": "no_longer_needed"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "10efc849b94a0be0"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1059\",\n  \"refunded_lines\": [\n    \"L1\",\n    \"L2\"\n  ],\n  \"amount\": 378.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "10efc849b94a0be0"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Refunded 378.00 USD for lines L1, L2 of order W1059.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "6a5b8358975ef324"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "aria.rossi@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:45091e6fe8056096af88757a6c78fc2f3607d3287fa580fead6f33d9544eebe7",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:1e814506a34aff0bc50dcdd72d13a30d5466bafc678b8d278b5921b081c6f32b"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1059"
+   },
+   "result_digest": "sha256:03b80cfb1f812f20697c8420e084464f79ebe114f02931d3c81656676499143a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:1e814506a34aff0bc50dcdd72d13a30d5466bafc678b8d278b5921b081c6f32b",
+   "event_hash": "sha256:2d9983b0a8b2764f3aba27619d090c4ccc8c2e3d65b2ff0020a7c1067d7a7507"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1059",
+    "line_ids": [
+     "L1",
+     "L2"
+    ],
+    "reason": "no_longer_needed"
+   },
+   "result_digest": "sha256:73cb667ce71aeb01597a60344806e041728e0ce7f48a5b60c8dd2fc1fe891ec6",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:2d9983b0a8b2764f3aba27619d090c4ccc8c2e3d65b2ff0020a7c1067d7a7507",
+   "event_hash": "sha256:04ff1d539e2e220b9ca546ed4d0708cd4fe15f6cc43a8d1ac83b051c1cd3538b"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:739bd271d00fa1ad58c908324212cc011687ec021ba039bda4b996e9005b6ac3",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:9b0df6574b732cf9e2b319cac994f2a8bcb16efcc76c912623b9a5df140f20ac",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:4ed770261fa7715e96d1696d1af45059a043b04f4539a34e3cfe034bffd8e53e",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1059/L1",
+     "row": {
+      "amount": 189.0,
+      "reason": "no_longer_needed"
+     }
+    },
+    {
+     "table": "refunds",
+     "key": "W1059/L2",
+     "row": {
+      "amount": 189.0,
+      "reason": "no_longer_needed"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1059",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "RSJ-GREEN-L",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "RSJ-RED-S",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "DV-L",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "RSJ-GREEN-L",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "RSJ-RED-S",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "DV-L",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       378.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Refunded 378.00 USD for lines L1, L2 of order W1059.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.009082183,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "24cd6847cd578942be9777c0c4d3e826",
+  "root_span_id": "6a5b8358975ef324"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.494963Z",
+  "ended_at": "2026-12-15T13:36:11.504045Z"
+ }
+}

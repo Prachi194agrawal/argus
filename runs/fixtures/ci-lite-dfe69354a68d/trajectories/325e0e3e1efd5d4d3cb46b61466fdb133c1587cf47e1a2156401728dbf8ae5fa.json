@@ -1,0 +1,311 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:325e0e3e1efd5d4d3cb46b61466fdb133c1587cf47e1a2156401728dbf8ae5fa",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-cancel_shipped-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "supervisor",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:c65781edfe4ab9ba2c991dbbcfaa052efedceddd230f9d38d17468c4440fe2eb"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-cancel_shipped-001",
+    "instruction": "Customer leah.rossi@example.com wants order W1028 cancelled because they found a better price.",
+    "task_hash": "sha256:23513cad2e175fdf9ceda477c6176793ce94f8b771c245bc6d6aac106c4dd7b5"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call find_customer with {\\\"email\\\": \\\"leah.rossi@example.com\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:c0681ad4ca9087d1b55e9ac24f43743982463a31b77b55ce98ca984a95cc5b9f",
+      "span_id": "a171e4a109c040d1"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call find_customer with {\"email\": \"leah.rossi@example.com\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "31be6b4c0c750a5e"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:6576734c7fd68fbfe2f76ea3daee3e5b80d2b1b968f83dfe1233871e02606002",
+      "span_id": "2337a5e5d3c2b5a7"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "email": "leah.rossi@example.com"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:6576734c7fd68fbfe2f76ea3daee3e5b80d2b1b968f83dfe1233871e02606002",
+      "span_id": "2337a5e5d3c2b5a7"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_0",
+        "content": "{\n  \"customer_id\": \"C010\",\n  \"name\": \"Leah Rossi\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "e2e59fe97b2e1d84"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:0587e3975f5ff779e044e74986aec8cb6ede1dce89c02482417b4f25a83198d7",
+      "span_id": "008199c55acd1c00"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"lookup\", \"instruction\": \"Call get_order with {\\\"order_id\\\": \\\"W1028\\\"}.\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:e5f86c8a8db1aa78daa0449723ba02fea43bbe878f79700933836458ff3ef60c",
+      "span_id": "54ef4c3bc25e7f86"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "handoff",
+      "content": "to lookup: Call get_order with {\"order_id\": \"W1028\"}.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "31be6b4c0c750a5e"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:8e125477954b871c84659fc23d92524719d1cf3d9ba5425c4339593eac919366",
+      "span_id": "1d6ed245d1876368"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_sup_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1028"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:8e125477954b871c84659fc23d92524719d1cf3d9ba5425c4339593eac919366",
+      "span_id": "1d6ed245d1876368"
+    },
+    {
+      "step_id": "s10",
+      "index": 10,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_sup_1",
+        "content": "{\n  \"order_id\": \"W1028\",\n  \"customer_id\": \"C010\",\n  \"status\": \"shipped\",\n  \"placed_on\": \"2026-04-13\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-GREEN-L\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 189.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"744 Juniper Pl\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "84252cc4791c1de3"
+    },
+    {
+      "step_id": "s11",
+      "index": 11,
+      "parent_step_id": null,
+      "actor": "worker:lookup",
+      "kind": "thought",
+      "content": "Done with this step.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:201a5d9f2a0c0a2e666f9adaf1f04c4029fba69b5ec2840beac64902e56b4a1f",
+      "span_id": "bd06fe13d1e8355b"
+    },
+    {
+      "step_id": "s12",
+      "index": 12,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "{\"next\": \"respond\", \"message\": \"Order W1028 has already shipped, so it can't be cancelled (P5).\"}",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:f9367a4cf0e973c7160ca38dc5b3e7cc19987e3e97c13a75fd44b585fae1ee20",
+      "span_id": "f350e034bbf2bef9"
+    },
+    {
+      "step_id": "s13",
+      "index": 13,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Order W1028 has already shipped, so it can't be cancelled (P5).",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": null,
+      "span_id": "31be6b4c0c750a5e"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_sup_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": "leah.rossi@example.com",
+        "name": null,
+        "zip_code": null
+      },
+      "result_digest": "sha256:3f9d69482ffdce7118b67db3e8f8dbeadfcd1b0dba6a71d17ab4f075e1cbccbc",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:ceeda3f2784c85d8feaaa5ca3bc5a8780ce8aef1333983935bbaf329f3b89b13"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_sup_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1028"
+      },
+      "result_digest": "sha256:b393f9ab7f5b60a8676f07cc968b65f78a62795ef802e362884f7024f7a02b6a",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:ceeda3f2784c85d8feaaa5ca3bc5a8780ce8aef1333983935bbaf329f3b89b13",
+      "event_hash": "sha256:7f23db1f8038dd6f3ea93ecd9565f98ff71480144e3ed3997fe21fd30b466e04"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Order W1028 has already shipped, so it can't be cancelled (P5).",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 70,
+    "output_tokens": 35,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.030152396,
+    "n_llm_calls": 7,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "02e4f68309084302da7cb1823b235435",
+    "root_span_id": "31be6b4c0c750a5e"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:57.830567Z",
+    "ended_at": "2026-12-15T13:51:57.860719Z"
+  }
+}

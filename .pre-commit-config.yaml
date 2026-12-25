@@ -1,0 +1,24 @@
+# pre-commit install  (runs ruff and mypy from the project venv on each commit)
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: .venv/bin/ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format --check
+        entry: .venv/bin/ruff format --check
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy --strict
+        entry: .venv/bin/mypy
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: no-env-files
+        name: no .env files
+        entry: sh -c 'for f in "$@"; do case "$f" in .env|.env.*) [ "$f" = .env.example ] || { echo "refusing to commit $f"; exit 1; };; esac; done' --
+        language: system

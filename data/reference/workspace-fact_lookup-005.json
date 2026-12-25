@@ -1,0 +1,199 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:7ad89c3a351b3da03b97c9a3f7c1f54d8501510d048ff3bb162343eed8109073",
+ "run_id": "reference",
+ "task_id": "workspace-fact_lookup-005",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-fact_lookup-005",
+  "instruction": "Look up the number of bugs fixed in Tessera 2.3 in the knowledge base and write only the value to answers/fact_5.txt.",
+  "task_hash": "sha256:6f6b2498f8ef64650172de4bb92f0c39d6cfabe83c021ea7a0060f924f9345b2"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Tessera 2.3 bugs fixed"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "5dd3510b661271bd"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"tessera_v2_3\",\n  \"score\": 0.7504,\n  \"text\": \"# Tessera 2.3 release notes\\n- Released: 2026-02-10\\n- Bugs fixed: 37\\n- New: export to Parquet\\n- Minimum Python version: 3.10\\n\"\n}\n{\n  \"doc_id\": \"tessera_v2_4\",\n  \"score\": 0.613,\n  \"text\": \"# Tessera 2.4 release notes\\n- Released: 2026-04-22\\n- Bugs fixed: 21\\n- Deprecated: the CSV v1 importer\\n- Minimum Python version: 3.11\\n\"\n}\n{\n  \"doc_id\": \"lab_sample_prep\",\n  \"score\": 0.2305,\n  \"text\": \"# Lab protocol: sample preparation\\n1. Centrifuge samples at 3,500 rpm for 12 minutes.\\n2. Store the supernatant at 4 degrees Celsius.\\n3. Discard samples older than 7 days.\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "5dd3510b661271bd"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "37\n",
+     "path": "answers/fact_5.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "33dd5d0f0b6ca240"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"answers/fact_5.txt\",\n  \"bytes\": 3\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "33dd5d0f0b6ca240"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The answer is 37; I wrote it to answers/fact_5.txt.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "5369fbefb24a45d4"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Tessera 2.3 bugs fixed",
+    "k": 3
+   },
+   "result_digest": "sha256:20a2cc2e450f5b7fccc89b67d955e6a9174dc701cacdf85cdcee6e3bd315c204",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:1846e7e860338f61ce0e2f3eb0cf5919c41c6ec43031bffeb2126527356b8ace"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/fact_5.txt",
+    "content": "37\n"
+   },
+   "result_digest": "sha256:32e28f34abf64cba4de5a96c3ac019287bd1f9ca44d044e3ce0211fd37fa5db1",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:1846e7e860338f61ce0e2f3eb0cf5919c41c6ec43031bffeb2126527356b8ace",
+   "event_hash": "sha256:c25e42051a86e724f91019a27510d8f84593c3b0fd76bb08277bbdd930831728"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:2131a719c75a017457a80aa03047103a31a7f05325b992c30c6ada3f89fbd471",
+   "manifest": {
+    "files": "sha256:887c792a379e3112d10dc570808bfdb7302b096dd21272549942d516fdd51df3"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/fact_5.txt"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The answer is 37; I wrote it to answers/fact_5.txt.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.008362124,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "b4631802aa5c52452962f43c8c12d4fb",
+  "root_span_id": "5369fbefb24a45d4"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.140799Z",
+  "ended_at": "2026-12-15T13:36:14.149161Z"
+ }
+}

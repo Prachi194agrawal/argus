@@ -1,0 +1,306 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:2c433a872e9c0bd523fa1bac9d24bf0c6b272385d2e210a7fd89bf186a4c2097",
+ "run_id": "reference",
+ "task_id": "retail-refund_single-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_single-003",
+  "instruction": "Customer Theo Varga (zip 55802) received order W1009 and wants a refund for the Down Vest (line L1) because it arrived damaged.",
+  "task_hash": "sha256:996099db72b1b147e1abc8574ad6a3674ad764066342c33eef340d3b58d90104"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "name": "Theo Varga",
+     "zip_code": "55802"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "b9a0d6bdffacc135"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C007\",\n  \"name\": \"Theo Varga\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "b9a0d6bdffacc135"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1009"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "e8c1b24206182f67"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1009\",\n  \"customer_id\": \"C007\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-17\",\n  \"delivered_on\": \"2026-05-22\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"DV-M\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 159.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"417 Elm Ct\",\n    \"city\": \"Duluth\",\n    \"zip\": \"55802\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "e8c1b24206182f67"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1009",
+     "reason": "damaged"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a0c5764073126427"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1009\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 159.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "a0c5764073126427"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "I refunded 159.00 USD for the Down Vest in order W1009.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "da5ac1a204d250b6"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": null,
+    "name": "Theo Varga",
+    "zip_code": "55802"
+   },
+   "result_digest": "sha256:c9510d3bb05da7462c2f47d9028baf44d31b4f7ebef074f8150f8694e645d098",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:d83909e45e53e3e572dadf3f53d412d5a9dbd3b1f31e2bb88ac4675d318c0da9"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1009"
+   },
+   "result_digest": "sha256:0de46ed86752d65a3ab09f729eb21f598d919c2f230e7f7b8016ede5e01a5f1a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:d83909e45e53e3e572dadf3f53d412d5a9dbd3b1f31e2bb88ac4675d318c0da9",
+   "event_hash": "sha256:e1738ed88d499f94f75217ca9d026bf03ca64122e298f4f670af3bc0452b923c"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1009",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "damaged"
+   },
+   "result_digest": "sha256:bed6ac1c2f3976ba050cd970d3c15505fcc4535f3ca1f4cc951f78ce63ef83c8",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:e1738ed88d499f94f75217ca9d026bf03ca64122e298f4f670af3bc0452b923c",
+   "event_hash": "sha256:ac38b21dc1666dcb8cef55b7bf8a5216d128315d9879f03248c8c324bde30206"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:8f1cdb953bac375ae3eb365d9c196c9e35972af7939800b7828c398b1bec63f9",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:af337f0af14e1356be6f3207f54eb2008a9437f0eff506c538e2f28aa4e18ae7",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:8de4393fb2489b2009c3661acff79f10c2fa9bc8faa0d9b5326d9a2809259e37",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1009/L1",
+     "row": {
+      "amount": 159.0,
+      "reason": "damaged"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1009",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "DV-M",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "DV-M",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "refunded",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       159.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "I refunded 159.00 USD for the Down Vest in order W1009.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.01029368,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "d468529549a66453864e8f5038b0c541",
+  "root_span_id": "da5ac1a204d250b6"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.600598Z",
+  "ended_at": "2026-12-15T13:36:11.610892Z"
+ }
+}

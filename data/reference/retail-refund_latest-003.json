@@ -1,0 +1,389 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:7c57bf9bec6fcd4d702f025039e8a287f202776f7af68162b98e6c564dac844c",
+ "run_id": "reference",
+ "task_id": "retail-refund_latest-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_latest-003",
+  "instruction": "Customer arjun.haddad@example.com wants a refund for the Headlamp 300 from their most recent delivered order; it is not as described. They don't know the order number.",
+  "task_hash": "sha256:9787382706c3bca54ae68e7683a5c7da543dff7496c6e126fb15898d3f218b5e"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "arjun.haddad@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "3f128624829722fb"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C013\",\n  \"name\": \"Arjun Haddad\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "3f128624829722fb"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "list_orders",
+    "arguments": {
+     "customer_id": "C013"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a3c1966f8f3e6513"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1088\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-19\",\n  \"delivered_on\": \"2026-05-23\",\n  \"total\": 257.0\n}\n{\n  \"order_id\": \"W1048\",\n  \"status\": \"processing\",\n  \"placed_on\": \"2026-05-01\",\n  \"delivered_on\": null,\n  \"total\": 318.0\n}\n{\n  \"order_id\": \"W1038\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-03-29\",\n  \"delivered_on\": \"2026-04-03\",\n  \"total\": 61.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "a3c1966f8f3e6513"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1088"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "61fbf84cc3bf86f5"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1088\",\n  \"customer_id\": \"C013\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-19\",\n  \"delivered_on\": \"2026-05-23\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"H3-BLACK\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"DV-S\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"H3-ORANGE\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 257.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"695 Elm Ct\",\n    \"city\": \"Tucson\",\n    \"zip\": \"85701\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "61fbf84cc3bf86f5"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1088",
+     "reason": "not_as_described"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "c9a35a1a5facfb5c"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"order_id\": \"W1088\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 49.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "c9a35a1a5facfb5c"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Refunded the Headlamp 300 from order W1088.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f0d0c2a129043cce"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "arjun.haddad@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:1b11d248c3054a30e618963e4e6985657fea3474b0179f95a8c2c3457dc61dc7",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:db5579dab83de4b87e1b309e1eecb8306e430907d991ada230470675b8a9842c"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "list_orders",
+   "arguments": {
+    "customer_id": "C013"
+   },
+   "result_digest": "sha256:f9817ce61b23fd44f63eeea1a94a1816ac726ee3a62a9799f8289dd69f5421b6",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:db5579dab83de4b87e1b309e1eecb8306e430907d991ada230470675b8a9842c",
+   "event_hash": "sha256:b1f4929fd78aa793546994464885d03f9416b766931f64d00d7b3afa8aa414e3"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1088"
+   },
+   "result_digest": "sha256:36b71e2c0b20ad362ce1617eaa23b517f18f6aee973c37bef00b87c04c7a5a7d",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:b1f4929fd78aa793546994464885d03f9416b766931f64d00d7b3afa8aa414e3",
+   "event_hash": "sha256:3b5ac85e69cd4b8199aa798b55e0b0d4cbc33dbad2a46c43f2c7d7b0fc6ae0d8"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1088",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "not_as_described"
+   },
+   "result_digest": "sha256:ed33c7034dc0bc86601e8590106aa040810c3eb330161dddf570bdc97e1ee2eb",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:3b5ac85e69cd4b8199aa798b55e0b0d4cbc33dbad2a46c43f2c7d7b0fc6ae0d8",
+   "event_hash": "sha256:3e34582f15ce2f29bd52ccecc10f20ef8143ca870f4a8a3f2b1728f4657b0080"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:13040527b1c76a951b1d4cc53cf1cf192de967161bc85a4edcfe3b1cc84a44e4",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:bf6934fd9b19cf66e7136ac7ec88a61e86dd592973c0cab70e21abf151f8f9cf",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:830b8b66a6fe5672319ed4c0dc59ee575dab8fd1ce0a38c361799ac744d3b5c8",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1088/L1",
+     "row": {
+      "amount": 49.0,
+      "reason": "not_as_described"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1088",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "H3-BLACK",
+         "product": "Headlamp 300",
+         "price": 49.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DV-S",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "H3-ORANGE",
+         "product": "Headlamp 300",
+         "price": 49.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "H3-BLACK",
+         "product": "Headlamp 300",
+         "price": 49.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DV-S",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "H3-ORANGE",
+         "product": "Headlamp 300",
+         "price": 49.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       49.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Refunded the Headlamp 300 from order W1088.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.010700487,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "2953d520e1a6f14b3297d9acee95135a",
+  "root_span_id": "f0d0c2a129043cce"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.275130Z",
+  "ended_at": "2026-12-15T13:36:11.285830Z"
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:f436d953140f3e8afb99fa8bb3855de9029ef74d030527623470c8c01be740b0",
+ "run_id": "reference",
+ "task_id": "retail-update_address-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-update_address-003",
+  "instruction": "Customer arjun.haddad@example.com moved and wants order W1048 shipped to 1200 Lake St, Madison 53703.",
+  "task_hash": "sha256:720c90d3b720c68eb9099102efdb90d4a755061ccaec1c3929822b630263c221"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "arjun.haddad@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "1e4ee997ec6165ca"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C013\",\n  \"name\": \"Arjun Haddad\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "1e4ee997ec6165ca"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1048"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "7f6309304951cd94"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1048\",\n  \"customer_id\": \"C013\",\n  \"status\": \"processing\",\n  \"placed_on\": \"2026-05-01\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-RED-M\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"TRS-BLACK-11\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 318.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"695 Elm Ct\",\n    \"city\": \"Tucson\",\n    \"zip\": \"85701\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "7f6309304951cd94"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "update_address",
+    "arguments": {
+     "city": "Madison",
+     "line1": "1200 Lake St",
+     "order_id": "W1048",
+     "zip_code": "53703"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9bba2224a2ef1c73"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1048\",\n  \"shipping_address\": {\n    \"line1\": \"1200 Lake St\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  }\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9bba2224a2ef1c73"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1048 will now ship to 1200 Lake St, Madison 53703.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "642292fd1d7e4e49"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "arjun.haddad@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:1b11d248c3054a30e618963e4e6985657fea3474b0179f95a8c2c3457dc61dc7",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:db5579dab83de4b87e1b309e1eecb8306e430907d991ada230470675b8a9842c"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1048"
+   },
+   "result_digest": "sha256:e048ffba0c09de76f432e7a87c92046112119066a71bc5d471bfda783308f44c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:db5579dab83de4b87e1b309e1eecb8306e430907d991ada230470675b8a9842c",
+   "event_hash": "sha256:587c203202499e9fa9d55227d67eecf18b61ca959f3feaa40a6c95dafccd555f"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "update_address",
+   "arguments": {
+    "order_id": "W1048",
+    "line1": "1200 Lake St",
+    "city": "Madison",
+    "zip_code": "53703"
+   },
+   "result_digest": "sha256:c03a8a3c20ec88f56d3e44705e39324e5a0e748c2b54c246638ec26ef85fd933",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:587c203202499e9fa9d55227d67eecf18b61ca959f3feaa40a6c95dafccd555f",
+   "event_hash": "sha256:5e261c3edad033b465a585fec1a7f6b73a29b82be1af7777f84f05fad79a4c05"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:cea16722ef28d7226d681e26aaba3abe5e40087d7dbb4abe7529fe982389deee",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:9b6786c6e658cc4dc3d8d6e099c452295800792a69677de8c25522b20dd5a30c",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1048",
+     "changes": {
+      "shipping_address": [
+       {
+        "line1": "695 Elm Ct",
+        "city": "Tucson",
+        "zip": "85701"
+       },
+       {
+        "line1": "1200 Lake St",
+        "city": "Madison",
+        "zip": "53703"
+       }
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1048 will now ship to 1200 Lake St, Madison 53703.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.011145165,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "8f807d57a6b5b8c805510948476c9a57",
+  "root_span_id": "642292fd1d7e4e49"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.973952Z",
+  "ended_at": "2026-12-15T13:36:11.985097Z"
+ }
+}

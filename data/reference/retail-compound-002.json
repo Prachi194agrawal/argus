@@ -1,0 +1,445 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:5e70659b3c35f8f974fd68dc6d33766868824a3810f8245dae741ffba012ab72",
+ "run_id": "reference",
+ "task_id": "retail-compound-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-compound-002",
+  "instruction": "Customer sofia.moreau@example.com wants two things: cancel order W1075 (no longer needed) and refund the Headlamp 300 (line L1) in order W1097, which arrived damaged.",
+  "task_hash": "sha256:3709ae7ed7562a070524d78ce33aeddb7aca9449f6c2187d924ae151da89d951"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "sofia.moreau@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "3d7ded280fae1039"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C009\",\n  \"name\": \"Sofia Moreau\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "3d7ded280fae1039"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1075"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "5a5364be1337d2cf"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1075\",\n  \"customer_id\": \"C009\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-04-18\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"TRS-BLACK-10\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"IB-500\",\n      \"product\": \"Insulated Bottle\",\n      \"price\": 34.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 163.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"847 Alder St\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "5a5364be1337d2cf"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "cancel_order",
+    "arguments": {
+     "order_id": "W1075",
+     "reason": "no_longer_needed"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "13ed510df7c9d92e"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1075\",\n  \"status\": \"cancelled\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "13ed510df7c9d92e"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1097"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9a96e74cd695cd3b"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"order_id\": \"W1097\",\n  \"customer_id\": \"C009\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-16\",\n  \"delivered_on\": \"2026-05-21\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"H3-BLACK\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 49.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"847 Alder St\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9a96e74cd695cd3b"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_4",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1097",
+     "reason": "damaged"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "3cf5c1f946d29561"
+  },
+  {
+   "step_id": "s9",
+   "index": 9,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_4",
+    "content": "{\n  \"order_id\": \"W1097\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 49.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "3cf5c1f946d29561"
+  },
+  {
+   "step_id": "s10",
+   "index": 10,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1075 is cancelled and the Headlamp 300 in order W1097 is refunded.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "8bf5f8767160c9b1"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "sofia.moreau@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:199d26b4a5d2d5dbeb7931e2ca9797197e2d8e8e03cef26d827ac610559a0384",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:7f52f05a7ee6598191de176a268c842e7603fd7f86339ee2d841c401ddc2de98"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1075"
+   },
+   "result_digest": "sha256:d6b2ebb1ce3c0be8bef0a7642f6825ce3811ff0be8f7797bb7d2079d21262c63",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:7f52f05a7ee6598191de176a268c842e7603fd7f86339ee2d841c401ddc2de98",
+   "event_hash": "sha256:4262fda2ec267a6ee48dc0248291bd22ade1079345656a921bb29788b09aaa51"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "cancel_order",
+   "arguments": {
+    "order_id": "W1075",
+    "reason": "no_longer_needed"
+   },
+   "result_digest": "sha256:399826a3cd770e2b3c47789aa434870e67e4ec55b98c115b5811427c5f0a6303",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:4262fda2ec267a6ee48dc0248291bd22ade1079345656a921bb29788b09aaa51",
+   "event_hash": "sha256:9ce4ff4a5cf3c3b7cbba737491d73fdf18419aba24f8c5a0ab255392a0cd50ec"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1097"
+   },
+   "result_digest": "sha256:62080de131189333f7a353548372cce2f39b5e5799f6c5a0198f4c2bc5c013ed",
+   "status": "ok",
+   "state_version_before": 1,
+   "state_version_after": 1,
+   "prev_hash": "sha256:9ce4ff4a5cf3c3b7cbba737491d73fdf18419aba24f8c5a0ab255392a0cd50ec",
+   "event_hash": "sha256:f0da460dd4d753c1c7c4d00e861f4fcac1a8c3a80349cb59a9bc6412c272ca00"
+  },
+  {
+   "seq": 4,
+   "call_id": "oracle_4",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1097",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "damaged"
+   },
+   "result_digest": "sha256:99268f674b23a464f0a9419283994a335ae33febc7a0710176cdff47bb439db3",
+   "status": "ok",
+   "state_version_before": 1,
+   "state_version_after": 2,
+   "prev_hash": "sha256:f0da460dd4d753c1c7c4d00e861f4fcac1a8c3a80349cb59a9bc6412c272ca00",
+   "event_hash": "sha256:6fd0a195ff7e90ab676dc191d89453b2ee3b09d80b31807754b54bb71213c62f"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 2,
+   "content_hash": "sha256:4ebba8ddccdb3a0f1df9918db50e7a61fca2213f71da976f02e72515b3b23848",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:2355f83fc1ff716287323cd184d43dfee5b1792dc9e5854f887a85e7e9c01c63",
+    "inventory": "sha256:b96e01564085f75c78046db732cc1e30d94e66e26d0a2055dc0e8a44b8b3a6e2",
+    "refunds": "sha256:a3f8893e352217dec02a4955b7f45d9e4d688a675980f139391c05094a6595e6",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1097/L1",
+     "row": {
+      "amount": 49.0,
+      "reason": "damaged"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "inventory",
+     "key": "IB-500",
+     "changes": {
+      "stock": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "table": "inventory",
+     "key": "TRS-BLACK-10",
+     "changes": {
+      "stock": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1075",
+     "changes": {
+      "cancel_reason": [
+       null,
+       "no_longer_needed"
+      ],
+      "status": [
+       "pending",
+       "cancelled"
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1097",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "H3-BLACK",
+         "product": "Headlamp 300",
+         "price": 49.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "H3-BLACK",
+         "product": "Headlamp 300",
+         "price": 49.0,
+         "status": "refunded",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       49.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1075 is cancelled and the Headlamp 300 in order W1097 is refunded.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.015864711,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "c0a8ccc71f9c9aa347044de58834171e",
+  "root_span_id": "8bf5f8767160c9b1"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.067186Z",
+  "ended_at": "2026-12-15T13:36:10.083050Z"
+ }
+}

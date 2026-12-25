@@ -1,0 +1,31 @@
+# Smoke test: all three architectures + oracle on a stratified slice, driven by the scripted fake model.
+# Costs nothing and needs no keys. Its trajectories test the pipeline; they are NOT results.
+name: smoke
+description: Pipeline smoke test with the scripted fake backbone (not an experiment).
+preregistration:
+  primary_metric: pipeline_completion_rate
+  comparison: none (pipeline check)
+  test: cluster_bootstrap_ci
+  alpha: 0.05
+agents:
+  - {architecture: react, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: oracle, backbone: {provider: fake, model: oracle, role: agent_backbone}}
+user_sim: {provider: fake, model: scripted, role: user_sim}
+task_ids:
+  - retail-order_status-001
+  - retail-refund_single-002
+  - retail-refund_late-001
+  - retail-cancel-003
+  - retail-exchange-001
+  - retail-escalate-001
+  - retail-identity_fail-001
+  - retail-clarify_refund-001
+  - workspace-fact_lookup-001
+  - workspace-csv_aggregate-001
+  - workspace-code_json-001
+  - workspace-impossible-002
+  - workspace-policy_raw-001
+seeds: [0]
+max_steps: 30

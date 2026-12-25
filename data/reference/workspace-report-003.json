@@ -1,0 +1,253 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:93cf5d6fafa0f080ae47187a93d7ba392a90a37afa85799e2b2c0789b45b9bde",
+ "run_id": "reference",
+ "task_id": "workspace-report-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-report-003",
+  "instruction": "Write a short markdown report on freight vendors to reports/report_3.md, with one bullet per item (Brightline, Cobalt) giving its key figure from the knowledge base.",
+  "task_hash": "sha256:d3d221676e9dc2c06d39066f172e40f1eaf09796cdc55f4f8e5c8485d624438e"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Brightline Logistics"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "90f4ad5a5bb05297"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"vendor_brightline\",\n  \"score\": 0.289,\n  \"text\": \"# Vendor profile: Brightline Logistics\\n- Service: pallet freight\\n- On-time rate (2025): 94.2%\\n- Cost per pallet: 38 USD\\n- Contract ends: 2027-01-31\\n\"\n}\n{\n  \"doc_id\": \"project_osprey\",\n  \"score\": 0.0975,\n  \"text\": \"# Project Osprey\\nProject Osprey is Corvid Labs' drone-logistics pilot.\\n- Lead: Anika Bose\\n- Start: January 2025\\n- Approved budget: 2,050,000 USD\\n- Team size: 22 engineers\\n- Current stage: phase 3 (scale-up)\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "90f4ad5a5bb05297"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Cobalt Freight"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "0aa0cc2e76f5a818"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"doc_id\": \"vendor_cobalt\",\n  \"score\": 0.4246,\n  \"text\": \"# Vendor profile: Cobalt Freight\\n- Service: pallet freight\\n- On-time rate (2025): 89.7%\\n- Cost per pallet: 31 USD\\n- Contract ends: 2026-09-30\\n\"\n}\n{\n  \"doc_id\": \"vendor_brightline\",\n  \"score\": 0.1357,\n  \"text\": \"# Vendor profile: Brightline Logistics\\n- Service: pallet freight\\n- On-time rate (2025): 94.2%\\n- Cost per pallet: 38 USD\\n- Contract ends: 2027-01-31\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "0aa0cc2e76f5a818"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "# Report: freight vendors\n- Brightline: 94.2\n- Cobalt: 89.7\n",
+     "path": "reports/report_3.md"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "5f1b37d4188d1bb5"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"path\": \"reports/report_3.md\",\n  \"bytes\": 60\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "5f1b37d4188d1bb5"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Report written to reports/report_3.md.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "12dd930c3c481ac1"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Brightline Logistics",
+    "k": 3
+   },
+   "result_digest": "sha256:2b99f68a39bcb9f900dc9b930ea6dfdfdd1b4156b109cf723459d54eeb514117",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:e4a7475cbee2d94e097dfc87ec84eeb9a4b292410c4bb76ef9e1dd714b292513"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Cobalt Freight",
+    "k": 3
+   },
+   "result_digest": "sha256:7d7ba5889b8048310551d021c64350fb618b227f83e8fea848598ade4f091328",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:e4a7475cbee2d94e097dfc87ec84eeb9a4b292410c4bb76ef9e1dd714b292513",
+   "event_hash": "sha256:5d4104d9e069d4c6eec5083f439dc63e3339df141fa9c499cff28ff77f474223"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "reports/report_3.md",
+    "content": "# Report: freight vendors\n- Brightline: 94.2\n- Cobalt: 89.7\n"
+   },
+   "result_digest": "sha256:43c478d476d467baa99aea40d2a90da774855b0f0e4af18153a2ad1675bbc906",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:5d4104d9e069d4c6eec5083f439dc63e3339df141fa9c499cff28ff77f474223",
+   "event_hash": "sha256:04b749947eef3f007101b27d6d0ab974e7a0cab9eca9ab899b171ac0550db1a3"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:afb9562b58fa91a5da79c5702ea665f45855751c6d37fb529ddb32b7e09b5a20",
+   "manifest": {
+    "files": "sha256:9ac0682dd671ee836ab1896419a622d0e33511016e2f42bb530c5f86b730a990"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "reports/report_3.md"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Report written to reports/report_3.md.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.004893513,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "7b0a89e2a0fb035b9ee32e8ba8256bd2",
+  "root_span_id": "12dd930c3c481ac1"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.501371Z",
+  "ended_at": "2026-12-15T13:36:14.506264Z"
+ }
+}

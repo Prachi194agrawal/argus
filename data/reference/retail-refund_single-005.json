@@ -1,0 +1,322 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:e4ad4b08bfa535ad8e6f64236e3b7da2952212398c72a29bc560230e777dfe78",
+ "run_id": "reference",
+ "task_id": "retail-refund_single-005",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_single-005",
+  "instruction": "Customer Arjun Petrov (zip 97201) received order W1011 and wants a refund for the Day Pack 20L (line L1) because it arrived damaged.",
+  "task_hash": "sha256:090030f83778f7620e449e950b3f21c5ab699d763bdf5b37662ea20b3d8e1046"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "name": "Arjun Petrov",
+     "zip_code": "97201"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "099ec9f2e32688f5"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C019\",\n  \"name\": \"Arjun Petrov\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "099ec9f2e32688f5"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1011"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9c7de9bb9d841e9d"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1011\",\n  \"customer_id\": \"C019\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-09\",\n  \"delivered_on\": \"2026-05-13\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"DP2-OLIVE\",\n      \"product\": \"Day Pack 20L\",\n      \"price\": 79.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"bags\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"CB-BLACK\",\n      \"product\": \"Clearance Beanie\",\n      \"price\": 12.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"final_sale\"\n    }\n  ],\n  \"total\": 91.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"861 Elm Ct\",\n    \"city\": \"Portland\",\n    \"zip\": \"97201\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9c7de9bb9d841e9d"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1011",
+     "reason": "damaged"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "9e304f118c0e9a72"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1011\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 79.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "9e304f118c0e9a72"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "I refunded 79.00 USD for the Day Pack 20L in order W1011.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "57542d0af5a422e8"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": null,
+    "name": "Arjun Petrov",
+    "zip_code": "97201"
+   },
+   "result_digest": "sha256:edf44a82c55cda002eb8a5d0471370d64ebca85d2860201d3784d3412cbe9559",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:4096fbfa841907a70d48afcb18dd740c3d2e5d478b1dca16683111efdbcb301a"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1011"
+   },
+   "result_digest": "sha256:90e4750a36dfcb7c456995dd0a0bb1064483f9c7b1465461eaf855957705d6b3",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:4096fbfa841907a70d48afcb18dd740c3d2e5d478b1dca16683111efdbcb301a",
+   "event_hash": "sha256:88d4ebf0eb63309bb35885c2f31c268164b352088eef7576b8182fc23671e597"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1011",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "damaged"
+   },
+   "result_digest": "sha256:edacdb1d484b54ce7ff3cf4fe1aa2ac310dbebd11322b0fc9b74cba361fda49a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:88d4ebf0eb63309bb35885c2f31c268164b352088eef7576b8182fc23671e597",
+   "event_hash": "sha256:73e309abd3d09ec456b7b2169be0c33a7cee1d650900f209626cf3d911103146"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:a2c91b1ad8da1296346bb9dec36358c461b685309c2fb8b7eee0518bc2bf17f5",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:f6e069897b610a401be449e2213ea164b845a4cbd275dc39d0716951c629cabf",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:f2da1ba58c60701bdeb71386ee5f52a1972963afd466cdf0ca0bb8d0d34f785f",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1011/L1",
+     "row": {
+      "amount": 79.0,
+      "reason": "damaged"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1011",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "DP2-OLIVE",
+         "product": "Day Pack 20L",
+         "price": 79.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "CB-BLACK",
+         "product": "Clearance Beanie",
+         "price": 12.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "DP2-OLIVE",
+         "product": "Day Pack 20L",
+         "price": 79.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "CB-BLACK",
+         "product": "Clearance Beanie",
+         "price": 12.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       79.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "I refunded 79.00 USD for the Day Pack 20L in order W1011.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.012342761,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "94bd8fb103e20497119d4f3e18ba73c7",
+  "root_span_id": "57542d0af5a422e8"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.668950Z",
+  "ended_at": "2026-12-15T13:36:11.681293Z"
+ }
+}

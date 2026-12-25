@@ -1,0 +1,22 @@
+# Model IDs follow configs/providers.yaml and are NOT yet verified with keys (run `argus gateway discover`).
+# Change them here if discovery shows different free models; the run ID (config hash) changes with them.
+name: baseline
+description: Full baseline grid - 3 architectures x 2 backbones x 120 tasks, 1 seed on all + 2 extra seeds on a 40-task stratified subset.
+preregistration:
+  primary_metric: task_success_rate
+  comparison: react vs plan_execute vs supervisor, within each backbone (paired by task)
+  test: paired_cluster_bootstrap
+  alpha: 0.05
+  min_detectable_effect: 0.1
+agents:
+  - {architecture: react, backbone: {provider: gemini, model: gemini-2.5-flash-lite, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: gemini, model: gemini-2.5-flash-lite, role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: gemini, model: gemini-2.5-flash-lite, role: agent_backbone}}
+  - {architecture: react, backbone: {provider: groq, model: openai/gpt-oss-120b, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: groq, model: openai/gpt-oss-120b, role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: groq, model: openai/gpt-oss-120b, role: agent_backbone}}
+user_sim: {provider: groq, model: openai/gpt-oss-20b, role: user_sim}
+envs: [retail, workspace]
+seeds: [0]
+extra_seeds: {n_tasks: 40, seeds: [1, 2], stratify_by: template}
+max_steps: 30

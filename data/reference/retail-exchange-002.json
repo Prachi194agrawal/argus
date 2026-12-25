@@ -1,0 +1,360 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:3c82c0228ac1e53d69dde27b0f2fc8455b8bb4977ce7eb5f7e3629d68ae35679",
+ "run_id": "reference",
+ "task_id": "retail-exchange-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-exchange-002",
+  "instruction": "Customer theo.moreau@example.com wants to exchange the Rain Shell Jacket in order W1052 (line L1) for the color green, size M variant.",
+  "task_hash": "sha256:56a3be33fb7ba1f571338830ad913691732b4f975af745d9c8360241f1d30c79"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "theo.moreau@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "63de24e26a450168"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C015\",\n  \"name\": \"Theo Moreau\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "63de24e26a450168"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1052"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "2fd426e80ba10552"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1052\",\n  \"customer_id\": \"C015\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-11\",\n  \"delivered_on\": \"2026-05-17\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-GREEN-L\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 189.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"861 Elm Ct\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "2fd426e80ba10552"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "check_inventory",
+    "arguments": {
+     "sku": "RSJ-GREEN-L"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "2b048d463800a255"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"sku\": \"RSJ-GREEN-L\",\n  \"product\": \"Rain Shell Jacket\",\n  \"variant\": {\n    \"color\": \"green\",\n    \"size\": \"L\"\n  },\n  \"category\": \"apparel\",\n  \"price\": 189.0,\n  \"stock\": 0,\n  \"variants\": [\n    {\n      \"sku\": \"RSJ-GREEN-L\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"L\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"RSJ-GREEN-M\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"M\"\n      },\n      \"stock\": 5\n    },\n    {\n      \"sku\": \"RSJ-GREEN-S\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"S\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"RSJ-GREEN-XL\",\n      \"variant\": {\n        \"color\": \"green\",\n        \"size\": \"XL\"\n      },\n      \"stock\": 0\n    },\n    {\n      \"sku\": \"RSJ-RED-L\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"L\"\n      },\n      \"stock\": 12\n    },\n    {\n      \"sku\": \"RSJ-RED-M\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"M\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"RSJ-RED-S\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"S\"\n      },\n      \"stock\": 8\n    },\n    {\n      \"sku\": \"RSJ-RED-XL\",\n      \"variant\": {\n        \"color\": \"red\",\n        \"size\": \"XL\"\n      },\n      \"stock\": 5\n    }\n  ]\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "2b048d463800a255"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_3",
+    "tool_name": "exchange_item",
+    "arguments": {
+     "line_id": "L1",
+     "new_sku": "RSJ-GREEN-M",
+     "order_id": "W1052"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "845cc0c94e623eab"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_3",
+    "content": "{\n  \"order_id\": \"W1052\",\n  \"line_id\": \"L1\",\n  \"new_sku\": \"RSJ-GREEN-M\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "845cc0c94e623eab"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "I exchanged your Rain Shell Jacket for RSJ-GREEN-M.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "bf83914bb1925cd1"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "theo.moreau@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:9f2424f10c5e9b3f772631d9a3dc7bd575e96f8e34d2359df248c72cf3ba6e68",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:f9b62e509da77047a8d4726b0edf410e50dc7e02078004c54b964f6b9bcc6c41"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1052"
+   },
+   "result_digest": "sha256:6619a944443a30f81c6f27d1253a066717911503e8c8741680dc4e62fb880238",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:f9b62e509da77047a8d4726b0edf410e50dc7e02078004c54b964f6b9bcc6c41",
+   "event_hash": "sha256:bd6b5634f244000470db163b19b72dba2f8d1460bebcc5ef4a7a0daca0b2f49e"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "check_inventory",
+   "arguments": {
+    "sku": "RSJ-GREEN-L"
+   },
+   "result_digest": "sha256:20a8f5fdc6e565759a2bdc93951ffdd05f3209e3b1bb00d4029fbd2332add7a6",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:bd6b5634f244000470db163b19b72dba2f8d1460bebcc5ef4a7a0daca0b2f49e",
+   "event_hash": "sha256:0b8e952e2219ffe22e3de81dc37b045add4bbe8cff018ee5bba719cbd38dd165"
+  },
+  {
+   "seq": 3,
+   "call_id": "oracle_3",
+   "tool_name": "exchange_item",
+   "arguments": {
+    "order_id": "W1052",
+    "line_id": "L1",
+    "new_sku": "RSJ-GREEN-M"
+   },
+   "result_digest": "sha256:e11a62f0decc96eec2909b8005936cc8765bff214c7c100bf0ca9d1617d6a2f4",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:0b8e952e2219ffe22e3de81dc37b045add4bbe8cff018ee5bba719cbd38dd165",
+   "event_hash": "sha256:e356196666b87b39ca0cf2941bd5bc7a19ff0d205e9d96bd4ae2ceda5c31ad94"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:1e8e35b16d9d0b57e188b79dfa80d404080f40aeb37ed7bc4c38da2384897fed",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:2aed5ff96f8295b8c3a6868ffaa02ae15cb2596f9d1ed6e506f7658baf225d25",
+    "inventory": "sha256:1b364bfec3b9d4b8adaf98547e2cd14e8e9f85697a9c337badddb5d12b05477b",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [
+    {
+     "table": "inventory",
+     "key": "RSJ-GREEN-L",
+     "changes": {
+      "stock": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "table": "inventory",
+     "key": "RSJ-GREEN-M",
+     "changes": {
+      "stock": [
+       5,
+       4
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1052",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "RSJ-GREEN-L",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "RSJ-GREEN-L",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "exchanged",
+         "exchanged_to": "RSJ-GREEN-M"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "I exchanged your Rain Shell Jacket for RSJ-GREEN-M.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.012152746,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "74e623166f94c12568fd3eac4d0cfe64",
+  "root_span_id": "bf83914bb1925cd1"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.366563Z",
+  "ended_at": "2026-12-15T13:36:10.378715Z"
+ }
+}

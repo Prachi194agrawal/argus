@@ -1,0 +1,329 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:4d60f4f550daeee9ea35f3bf85052b40485064910201554c2db7c3f5309e8285",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "retail-cancel-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "react",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+  },
+  "env": {
+    "env_name": "retail",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "retail-cancel-001",
+    "instruction": "Customer Nora Petrov (zip 53703) ordered W1024 by mistake and wants it cancelled.",
+    "task_hash": "sha256:724c14b8b7f118d60d3310f7f5a4ae8c32213921da5ea09bd5654d4fd586ed8a"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call find_customer.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:9084fa43aeb83e76af92a3f056de69b74a12b3ea8f21411b4e01609d6137dad8",
+      "span_id": "968cff811be30d6a"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_0",
+        "tool_name": "find_customer",
+        "arguments": {
+          "name": "Nora Petrov",
+          "zip_code": "53703"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:9084fa43aeb83e76af92a3f056de69b74a12b3ea8f21411b4e01609d6137dad8",
+      "span_id": "968cff811be30d6a"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_0",
+        "content": "{\n  \"customer_id\": \"C035\",\n  \"name\": \"Nora Petrov\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "b86fa97ef307a684"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call get_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:ac33df26170282b2de4a3bcf335ec8ad04ced158294f02c7c0eccc7e5a47e417",
+      "span_id": "0db61113d4b60baf"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_1",
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "W1024"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:ac33df26170282b2de4a3bcf335ec8ad04ced158294f02c7c0eccc7e5a47e417",
+      "span_id": "0db61113d4b60baf"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_1",
+        "content": "{\n  \"order_id\": \"W1024\",\n  \"customer_id\": \"C035\",\n  \"status\": \"processing\",\n  \"placed_on\": \"2026-04-06\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-GREEN-XL\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 838.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"470 Fir Way\",\n    \"city\": \"Madison\",\n    \"zip\": \"53703\"\n  },\n  \"cancel_reason\": null\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "65f98e4cf2247576"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call cancel_order.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:b04d58ee449567b2b40da80174dbc172d8cbda14b6c659e8e3f9a1fdfd4e4449",
+      "span_id": "c54ede2810a8baf1"
+    },
+    {
+      "step_id": "s7",
+      "index": 7,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_2",
+        "tool_name": "cancel_order",
+        "arguments": {
+          "order_id": "W1024",
+          "reason": "ordered_by_mistake"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:b04d58ee449567b2b40da80174dbc172d8cbda14b6c659e8e3f9a1fdfd4e4449",
+      "span_id": "c54ede2810a8baf1"
+    },
+    {
+      "step_id": "s8",
+      "index": 8,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_2",
+        "content": "{\n  \"order_id\": \"W1024\",\n  \"status\": \"cancelled\"\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "dbaa36c485d41d49"
+    },
+    {
+      "step_id": "s9",
+      "index": 9,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Order W1024 is cancelled.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:94bc2bb365d35facc68805f32e4bf7eda76406bc8a2c9d5e36ef19de69cdd2ec",
+      "span_id": "b5b6e3beee58e831"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_react_0",
+      "tool_name": "find_customer",
+      "arguments": {
+        "email": null,
+        "name": "Nora Petrov",
+        "zip_code": "53703"
+      },
+      "result_digest": "sha256:d0737f23405208786a3b082da584dc96852873eb089753053dadc2b408f6c734",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:d1ec9d1cff385336c775c928735b0aeabab22fd130836f6436934a7f9442b9de"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_react_1",
+      "tool_name": "get_order",
+      "arguments": {
+        "order_id": "W1024"
+      },
+      "result_digest": "sha256:120bec02502ec10f7e234ee2062944f3b955d272555028d1de49b776a1046540",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:d1ec9d1cff385336c775c928735b0aeabab22fd130836f6436934a7f9442b9de",
+      "event_hash": "sha256:d882ad0797f6fb58099cdf4d395eaf96c78eeb008c10a77de02194d915096137"
+    },
+    {
+      "seq": 2,
+      "call_id": "call_react_2",
+      "tool_name": "cancel_order",
+      "arguments": {
+        "order_id": "W1024",
+        "reason": "ordered_by_mistake"
+      },
+      "result_digest": "sha256:4aa9154480bd33b88bfad7fc47f496a8a9b1e23df4199f7562836634f6342f59",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:d882ad0797f6fb58099cdf4d395eaf96c78eeb008c10a77de02194d915096137",
+      "event_hash": "sha256:91d2d07db42ba793aebd47f70e0a3dbda50de2524463f3d31c29494d81ab8c29"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+        "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:388596c1fc3b783cadb77b5b43d33a7ca4244dbe7e6c69a3b19f8acd1b5201e4",
+      "manifest": {
+        "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+        "orders": "sha256:54063230c4c1bbdd1fe07ba831240bd6d6577258bd72e2b8e21387f65cbd81b3",
+        "inventory": "sha256:7f0307f2ad755da10e6a88ec2140fe6b65245240741fb724a0894e6a4a67a9be",
+        "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [
+        {
+          "table": "inventory",
+          "key": "ET3-YELLOW",
+          "changes": {
+            "stock": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "table": "inventory",
+          "key": "RSJ-GREEN-XL",
+          "changes": {
+            "stock": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "table": "orders",
+          "key": "W1024",
+          "changes": {
+            "cancel_reason": [
+              null,
+              "ordered_by_mistake"
+            ],
+            "status": [
+              "processing",
+              "cancelled"
+            ]
+          }
+        }
+      ],
+      "deleted": [],
+      "files_added": [],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Order W1024 is cancelled.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 40,
+    "output_tokens": 20,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.055441379,
+    "n_llm_calls": 4,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "ba70c2bc713e7ae2421b660cf7348bd3",
+    "root_span_id": "a00ce53d69d527bc"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:55.284853Z",
+    "ended_at": "2026-12-15T13:51:55.340294Z"
+  }
+}

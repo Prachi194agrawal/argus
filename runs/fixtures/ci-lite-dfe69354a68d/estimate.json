@@ -1,0 +1,17 @@
+{
+  "n_jobs": 60,
+  "fits_today": true,
+  "targets": [
+    {
+      "target": "fake/scripted",
+      "calls": 692.0,
+      "tokens": 2058000,
+      "rpd": null,
+      "tpd": null,
+      "remaining_requests_today": null,
+      "remaining_tokens_today": null,
+      "days_needed": 0.0,
+      "fits_today": true
+    }
+  ]
+}

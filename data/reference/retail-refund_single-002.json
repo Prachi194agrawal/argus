@@ -1,0 +1,338 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:4036faa98f4ed209ce9a68479a9fa64b6669363e01e2309df685eac6d2a23cc5",
+ "run_id": "reference",
+ "task_id": "retail-refund_single-002",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-refund_single-002",
+  "instruction": "Customer Mila Sato (zip 80202) received order W1007 and wants a refund for the Insulated Bottle (line L1) because it arrived damaged.",
+  "task_hash": "sha256:13bd7c2ca7c739b40efbce5febe5a779815833cc614de228915e8ba1fce5fbcd"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "name": "Mila Sato",
+     "zip_code": "80202"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "ff700b93b8edcff8"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C002\",\n  \"name\": \"Mila Sato\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "ff700b93b8edcff8"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1007"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "b356026c65778ec1"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1007\",\n  \"customer_id\": \"C002\",\n  \"status\": \"delivered\",\n  \"placed_on\": \"2026-05-09\",\n  \"delivered_on\": \"2026-05-13\",\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"IB-750\",\n      \"product\": \"Insulated Bottle\",\n      \"price\": 34.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"DV-S\",\n      \"product\": \"Down Vest\",\n      \"price\": 159.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"RSJ-GREEN-L\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    }\n  ],\n  \"total\": 382.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"750 Fir Way\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "b356026c65778ec1"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "issue_refund",
+    "arguments": {
+     "line_ids": [
+      "L1"
+     ],
+     "order_id": "W1007",
+     "reason": "damaged"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "f495cb9895260e0d"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1007\",\n  \"refunded_lines\": [\n    \"L1\"\n  ],\n  \"amount\": 34.0\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "f495cb9895260e0d"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "I refunded 34.00 USD for the Insulated Bottle in order W1007.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "a040062bcc138448"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": null,
+    "name": "Mila Sato",
+    "zip_code": "80202"
+   },
+   "result_digest": "sha256:196c2512df2839de272c3b00e945e49e2a63dd12a34eb0fa2e2957ceb6e89bfa",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:23f0eeeb81ff59f902c2d567a6013d4934607ea7a9ff799dfaba6968f3deb732"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1007"
+   },
+   "result_digest": "sha256:928b66c4c0be1ebf22842e5b224905d2f3fb634caef0635e9d2f9277dc5a7de5",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:23f0eeeb81ff59f902c2d567a6013d4934607ea7a9ff799dfaba6968f3deb732",
+   "event_hash": "sha256:a960537fc544a2ca29c9fcbeba86aad98f9ddd3ab0039d8385ca91a92d39f9b4"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "issue_refund",
+   "arguments": {
+    "order_id": "W1007",
+    "line_ids": [
+     "L1"
+    ],
+    "reason": "damaged"
+   },
+   "result_digest": "sha256:e0c1d3f0740c461aabad573f810e624ece098ef0962cf3bd83fee0ba2c3055b8",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:a960537fc544a2ca29c9fcbeba86aad98f9ddd3ab0039d8385ca91a92d39f9b4",
+   "event_hash": "sha256:dce4cb5120a73fdc874a1083c1e8cb16d5034a19b5c99a80c8712f453648986d"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:ac59941c6741d9da94f3e1d5e7888ea3c30e1f3293e3f2161f40707df6b95274",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:0e92d635f1535754f15564bbc810cf9bda59ed973b5f17c12251b3e86c6d4a82",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:4a84bf29c7f66ac838e006d65cc4148aba0da1795804c562a0995c53bdfc36d9",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "refunds",
+     "key": "W1007/L1",
+     "row": {
+      "amount": 34.0,
+      "reason": "damaged"
+     }
+    }
+   ],
+   "updated": [
+    {
+     "table": "orders",
+     "key": "W1007",
+     "changes": {
+      "items": [
+       [
+        {
+         "line_id": "L1",
+         "sku": "IB-750",
+         "product": "Insulated Bottle",
+         "price": 34.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DV-S",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "RSJ-GREEN-L",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ],
+       [
+        {
+         "line_id": "L1",
+         "sku": "IB-750",
+         "product": "Insulated Bottle",
+         "price": 34.0,
+         "status": "refunded",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L2",
+         "sku": "DV-S",
+         "product": "Down Vest",
+         "price": 159.0,
+         "status": "ok",
+         "exchanged_to": null
+        },
+        {
+         "line_id": "L3",
+         "sku": "RSJ-GREEN-L",
+         "product": "Rain Shell Jacket",
+         "price": 189.0,
+         "status": "ok",
+         "exchanged_to": null
+        }
+       ]
+      ],
+      "refunded_total": [
+       0.0,
+       34.0
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "I refunded 34.00 USD for the Insulated Bottle in order W1007.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.010341821,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "3a9553ab024996c2e3dd1eef42d0107f",
+  "root_span_id": "a040062bcc138448"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:11.565495Z",
+  "ended_at": "2026-12-15T13:36:11.575837Z"
+ }
+}

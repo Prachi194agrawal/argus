@@ -1,0 +1,221 @@
+{
+  "schema_version": "argus.trajectory/0.1",
+  "trajectory_id": "sha256:1733b0b70206489d7515065a747c4fd94746b3b009e105ae838bfce5fe3dfaba",
+  "run_id": "ci-lite-dfe69354a68d",
+  "task_id": "workspace-dedupe-001",
+  "trial_index": 0,
+  "seed": 0,
+  "agent": {
+    "architecture": "react",
+    "backbone_provider": "fake",
+    "backbone_model": "scripted",
+    "agent_version": "1",
+    "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+  },
+  "env": {
+    "env_name": "workspace",
+    "env_version": "1",
+    "task_suite_version": "1"
+  },
+  "task": {
+    "task_id": "workspace-dedupe-001",
+    "instruction": "Remove duplicate rows from data/emails.csv, keeping the first occurrence and the header, and save the result as data/emails_clean.csv. Don't change the original file.",
+    "task_hash": "sha256:b2c84b59902681dac7730415d1025ff64a175dd2a8349d799a8c832fae17d681"
+  },
+  "steps": [
+    {
+      "step_id": "s0",
+      "index": 0,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call read_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:48496512f89413bbe8c2eb6e7b2294805339ddee8db771cb681cfd1517111328",
+      "span_id": "5982d02e814e7ee2"
+    },
+    {
+      "step_id": "s1",
+      "index": 1,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_0",
+        "tool_name": "read_file",
+        "arguments": {
+          "path": "data/emails.csv"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:48496512f89413bbe8c2eb6e7b2294805339ddee8db771cb681cfd1517111328",
+      "span_id": "5982d02e814e7ee2"
+    },
+    {
+      "step_id": "s2",
+      "index": 2,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_0",
+        "content": "{\n  \"path\": \"data/emails.csv\",\n  \"content\": \"email\\nhugo0@example.com\\nkai1@example.com\\nava2@example.com\\nliam3@example.com\\nliam4@example.com\\nava5@example.com\\nava6@example.com\\nava7@example.com\\nhugo0@example.com\\nava2@example.com\\nliam4@example.com\\n\",\n  \"truncated\": false\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "c9048f08e08ecdeb"
+    },
+    {
+      "step_id": "s3",
+      "index": 3,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "thought",
+      "content": "Next I'll call write_file.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:7841e0e37f50b626a515eec2e64187d4198ce61cd31a2a6c3f8ea66ff522ee79",
+      "span_id": "400ceeb231a25c41"
+    },
+    {
+      "step_id": "s4",
+      "index": 4,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "tool_call",
+      "content": null,
+      "tool_call": {
+        "call_id": "call_react_1",
+        "tool_name": "write_file",
+        "arguments": {
+          "path": "data/emails_clean.csv",
+          "content": "email\nhugo0@example.com\nkai1@example.com\nava2@example.com\nliam3@example.com\nliam4@example.com\nava5@example.com\nava6@example.com\nava7@example.com\n"
+        },
+        "raw_arguments": null
+      },
+      "observation": null,
+      "llm_call_ref": "sha256:7841e0e37f50b626a515eec2e64187d4198ce61cd31a2a6c3f8ea66ff522ee79",
+      "span_id": "400ceeb231a25c41"
+    },
+    {
+      "step_id": "s5",
+      "index": 5,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "observation",
+      "content": null,
+      "tool_call": null,
+      "observation": {
+        "call_id": "call_react_1",
+        "content": "{\n  \"path\": \"data/emails_clean.csv\",\n  \"bytes\": 145\n}",
+        "is_error": false,
+        "error_type": null,
+        "truncated": false,
+        "full_content_ref": null
+      },
+      "llm_call_ref": null,
+      "span_id": "83a51388024f925e"
+    },
+    {
+      "step_id": "s6",
+      "index": 6,
+      "parent_step_id": null,
+      "actor": "agent",
+      "kind": "message",
+      "content": "Saved 8 unique rows to data/emails_clean.csv.",
+      "tool_call": null,
+      "observation": null,
+      "llm_call_ref": "sha256:14204da977644c92d1d11f1213b6c7d316b3fe2b62f7dd83cf25557a16306fde",
+      "span_id": "b13dc27cb1ab45a7"
+    }
+  ],
+  "audit_log": [
+    {
+      "seq": 0,
+      "call_id": "call_react_0",
+      "tool_name": "read_file",
+      "arguments": {
+        "path": "data/emails.csv"
+      },
+      "result_digest": "sha256:5771bda21a089dacbf1c4dd84458e475e62503906bfc4001b15bc0247b41e365",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 0,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "sha256:a6085cfe2c7e7c43e9653544e68edaec9e4e8681ea5addfbfeaed5dde0a6aaf7"
+    },
+    {
+      "seq": 1,
+      "call_id": "call_react_1",
+      "tool_name": "write_file",
+      "arguments": {
+        "path": "data/emails_clean.csv",
+        "content": "email\nhugo0@example.com\nkai1@example.com\nava2@example.com\nliam3@example.com\nliam4@example.com\nava5@example.com\nava6@example.com\nava7@example.com\n"
+      },
+      "result_digest": "sha256:a8e3b75c9564b79e385e7e2b0adf861ed1d54088b49dd9a3892af1636304fe75",
+      "status": "ok",
+      "state_version_before": 0,
+      "state_version_after": 1,
+      "prev_hash": "sha256:a6085cfe2c7e7c43e9653544e68edaec9e4e8681ea5addfbfeaed5dde0a6aaf7",
+      "event_hash": "sha256:f182147fc591a4590c9c8f947292fdf75f25b5ab117200eb80593cf212f2eccb"
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "state_version": 0,
+      "content_hash": "sha256:78af1037914556bbc9894eedc7cd27717ee9be1526ec3564130036d91261b2f4",
+      "manifest": {
+        "files": "sha256:fbdcc01c8e20f915bf16e03463f73a9e5d7c645d0db3357d0afdd05af33954ca"
+      },
+      "blob_ref": null
+    },
+    "after": {
+      "state_version": 1,
+      "content_hash": "sha256:ef71868f5c1843343575e4938ef59fdbf1976823dffd81433c2aa8238209cf76",
+      "manifest": {
+        "files": "sha256:2f360d1ee40d9b8d7b6b00d8d85614fd15da37ec137b8884614cd592da2b238a"
+      },
+      "blob_ref": null
+    },
+    "diff": {
+      "inserted": [],
+      "updated": [],
+      "deleted": [],
+      "files_added": [
+        "data/emails_clean.csv"
+      ],
+      "files_modified": [],
+      "files_removed": []
+    }
+  },
+  "final_output": {
+    "message": "Saved 8 unique rows to data/emails_clean.csv.",
+    "claims": []
+  },
+  "usage": {
+    "input_tokens": 30,
+    "output_tokens": 15,
+    "cost_usd": 0.0,
+    "hypothetical_cost_usd": null,
+    "wall_clock_s": 0.014416824,
+    "n_llm_calls": 3,
+    "n_cache_hits": 0
+  },
+  "status": "completed",
+  "otel": {
+    "trace_id": "65d4a053091f224c54300bb9fa83ba97",
+    "root_span_id": "edfce16428cedafe"
+  },
+  "timestamps": {
+    "started_at": "2026-12-15T13:51:56.216290Z",
+    "ended_at": "2026-12-15T13:51:56.230706Z"
+  }
+}

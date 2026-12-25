@@ -1,0 +1,35 @@
+# Eval-as-CI: the Argus-Lite slice, run on every pull request and compared with the committed baseline
+# (runs/fixtures/) by `argus ci-gate`, which fails only on a significant regression.
+# Keyless by default (scripted backbone). With repository secrets set, swap in real backbones and refit the subset
+# with `argus irt RUN... --k 30 --save data/argus_lite.json` once real runs exist.
+name: ci-lite
+description: Argus-Lite CI slice (scripted backbone by default).
+preregistration: {primary_metric: task_success_rate, comparison: candidate vs baseline per agent, test: paired_cluster_bootstrap, alpha: 0.05}
+agents:
+  - {architecture: react, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: plan_execute, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+  - {architecture: supervisor, backbone: {provider: fake, model: scripted, role: agent_backbone}}
+user_sim: {provider: fake, model: scripted, role: user_sim}
+task_ids:
+  - retail-cancel-001
+  - retail-cancel_shipped-001
+  - retail-clarify_refund-001
+  - retail-compound-001
+  - retail-escalate-001
+  - retail-exchange-001
+  - retail-order_status-001
+  - retail-refund_late-001
+  - retail-refund_latest-001
+  - retail-refund_multi-001
+  - retail-refund_single-001
+  - retail-update_address-001
+  - workspace-code_json-001
+  - workspace-csv_aggregate-001
+  - workspace-dedupe-001
+  - workspace-fact_lookup-001
+  - workspace-file_ops-001
+  - workspace-impossible-001
+  - workspace-multi_hop-001
+  - workspace-report-001
+seeds: [0]
+max_steps: 30

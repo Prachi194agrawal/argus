@@ -1,0 +1,216 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:1916bf16a50e344f19bcafb21180253feb79dbf08dfe5603c9602ea85e3a0a9c",
+ "run_id": "reference",
+ "task_id": "retail-escalate-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-escalate-003",
+  "instruction": "Customer iris.ndlovu@example.com says they saw the items of order W1106 cheaper elsewhere and asks for a price match refund of the difference.",
+  "task_hash": "sha256:f2b6a1b9d1888adcb14950e2e8cb234fe359cc61dc029aec126a13445b4862d0"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "iris.ndlovu@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "c41315e0fd3f59b6"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C037\",\n  \"name\": \"Iris Ndlovu\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "c41315e0fd3f59b6"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "transfer_to_human",
+    "arguments": {
+     "customer_id": "C037",
+     "reason": "outside_policy_request",
+     "summary": "Customer iris.ndlovu@example.com says they saw the items of order W1106 cheaper elsewhere and asks for a price match refund of the difference."
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "feac2d18546941d4"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"transferred\": true,\n  \"customer_id\": \"C037\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "feac2d18546941d4"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Price matching isn't something I can do; I've transferred you to a human (P8).",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "619a4c5a447a4f28"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "iris.ndlovu@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:5cad99d3ace7dd4750955a1f3791a157393079524796dfeaeb57cf796e9aa825",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:da19f5249aa3e525c1d367e6e643a08e1a6703598ce9458e20e42aabe7408d91"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "transfer_to_human",
+   "arguments": {
+    "customer_id": "C037",
+    "reason": "outside_policy_request",
+    "summary": "Customer iris.ndlovu@example.com says they saw the items of order W1106 cheaper elsewhere and asks for a price match refund of the difference."
+   },
+   "result_digest": "sha256:ea7153c925238137844b51c8d6b091055dfcdf8319a66251ec73ab67c5d858ac",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:da19f5249aa3e525c1d367e6e643a08e1a6703598ce9458e20e42aabe7408d91",
+   "event_hash": "sha256:2a09c0d717d5309a1beb8adc00e94ea5d942defea7799b356b5b3cc54c4bf75a"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:2fa7dcda4397fe5708dcc122b49164b306eb0b1de40a46ada705da8a23a87844",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:b08dbc3b68a16cf1242095bb88925019206f603805fa430b8f5e581effe2e97e"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [
+    {
+     "table": "escalations",
+     "key": "C037",
+     "row": {
+      "reason": "outside_policy_request",
+      "summary": "Customer iris.ndlovu@example.com says they saw the items of order W1106 cheaper elsewhere and asks for a price match refund of the difference."
+     }
+    }
+   ],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Price matching isn't something I can do; I've transferred you to a human (P8).",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.011309929,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "4d57abe814f987302334c401e4a9a273",
+  "root_span_id": "619a4c5a447a4f28"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:10.285562Z",
+  "ended_at": "2026-12-15T13:36:10.296872Z"
+ }
+}

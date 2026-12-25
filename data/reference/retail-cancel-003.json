@@ -1,0 +1,303 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:6d4f88e326bc496de62ac6ce949bac46b2d6f487c298ba4c9b8e90bd22e67f87",
+ "run_id": "reference",
+ "task_id": "retail-cancel-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-cancel-003",
+  "instruction": "Customer Mila Sato (zip 80202) ordered W1033 by mistake and wants it cancelled.",
+  "task_hash": "sha256:c692714b889dc6ba7f4f45f8fb6d96122351acd3d28e68de0b220f97ff9aa6e7"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "name": "Mila Sato",
+     "zip_code": "80202"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "c2844b13fc95fe11"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"customer_id\": \"C002\",\n  \"name\": \"Mila Sato\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "c2844b13fc95fe11"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1033"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "eea3ec9d50c7256c"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"order_id\": \"W1033\",\n  \"customer_id\": \"C002\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-05-02\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"RSJ-GREEN-S\",\n      \"product\": \"Rain Shell Jacket\",\n      \"price\": 189.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"apparel\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"DP2-GREY\",\n      \"product\": \"Day Pack 20L\",\n      \"price\": 79.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"bags\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"TRS-BLACK-10\",\n      \"product\": \"Trail Runner Shoe\",\n      \"price\": 129.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"footwear\"\n    }\n  ],\n  \"total\": 397.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"750 Fir Way\",\n    \"city\": \"Denver\",\n    \"zip\": \"80202\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "eea3ec9d50c7256c"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_2",
+    "tool_name": "cancel_order",
+    "arguments": {
+     "order_id": "W1033",
+     "reason": "ordered_by_mistake"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "86f155d224aaebff"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_2",
+    "content": "{\n  \"order_id\": \"W1033\",\n  \"status\": \"cancelled\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "86f155d224aaebff"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1033 is cancelled.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "8b83b8e3d761f1b0"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": null,
+    "name": "Mila Sato",
+    "zip_code": "80202"
+   },
+   "result_digest": "sha256:196c2512df2839de272c3b00e945e49e2a63dd12a34eb0fa2e2957ceb6e89bfa",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:23f0eeeb81ff59f902c2d567a6013d4934607ea7a9ff799dfaba6968f3deb732"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1033"
+   },
+   "result_digest": "sha256:c0c9b634fff34683c35c0b648ff1db5d255c89858f9d9f5a181ff7db4c8e30ef",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:23f0eeeb81ff59f902c2d567a6013d4934607ea7a9ff799dfaba6968f3deb732",
+   "event_hash": "sha256:ffddac4e68e4a1090f3966e0772a84b579ec0d45d0104c39d1d20f61f48aae9a"
+  },
+  {
+   "seq": 2,
+   "call_id": "oracle_2",
+   "tool_name": "cancel_order",
+   "arguments": {
+    "order_id": "W1033",
+    "reason": "ordered_by_mistake"
+   },
+   "result_digest": "sha256:81334a48b7c4ce133467599e09729d706acfbad4043252124acda16de461b113",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:ffddac4e68e4a1090f3966e0772a84b579ec0d45d0104c39d1d20f61f48aae9a",
+   "event_hash": "sha256:934dc2041cf9fe0015993e6cec694088dba84326afb1039aea7dc3092f825a5d"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:3d512f05fed990f8475b274e979d70e93da1065f88a8873079a71bbdc6e742ce",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:ad935d66041ee3256a2d208e3fea6398275d2f9b3d910ff63a9fe2d64ba92f75",
+    "inventory": "sha256:0fc75007faaaeb28988b0e83268496273e627382588ddcb4ffa37902ef123c83",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [
+    {
+     "table": "inventory",
+     "key": "DP2-GREY",
+     "changes": {
+      "stock": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "table": "inventory",
+     "key": "RSJ-GREEN-S",
+     "changes": {
+      "stock": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "table": "inventory",
+     "key": "TRS-BLACK-10",
+     "changes": {
+      "stock": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "table": "orders",
+     "key": "W1033",
+     "changes": {
+      "cancel_reason": [
+       null,
+       "ordered_by_mistake"
+      ],
+      "status": [
+       "pending",
+       "cancelled"
+      ]
+     }
+    }
+   ],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1033 is cancelled.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.009651096,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "3a568dc54210333f034c71c73962e88d",
+  "root_span_id": "8b83b8e3d761f1b0"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:09.627725Z",
+  "ended_at": "2026-12-15T13:36:09.637377Z"
+ }
+}

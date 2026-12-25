@@ -1,0 +1,199 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:df7e1be3521ff47b737156beacce8dac5c81e96de5608e9bb7668d0af43e3b6e",
+ "run_id": "reference",
+ "task_id": "workspace-fact_lookup-003",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "oracle",
+  "backbone_provider": "fake",
+  "backbone_model": "oracle",
+  "agent_version": "1",
+  "prompt_hash": "sha256:0f270ab2574af371ef2f81d2741db7851b3e423021da7bf939d77ab827ba9222"
+ },
+ "env": {
+  "env_name": "workspace",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "workspace-fact_lookup-003",
+  "instruction": "Look up the population of Kestrel in the knowledge base and write only the value to answers/fact_3.txt.",
+  "task_hash": "sha256:f93e6d4171c7e34f1ef7556770a2ab7cc24d6df04e0b8c23caa889fba75da9e5"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_0",
+    "tool_name": "search",
+    "arguments": {
+     "k": 3,
+     "query": "Kestrel population"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "83c3559e33713bf3"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_0",
+    "content": "{\n  \"doc_id\": \"city_kestrel\",\n  \"score\": 0.3791,\n  \"text\": \"# Kestrel (fictional city)\\n- Population: 284,000\\n- Founded: 1872\\n- Area: 141 square kilometres\\n- Known for: the Kestrel river delta and its ferry network\\n\"\n}\n{\n  \"doc_id\": \"city_alder_bay\",\n  \"score\": 0.1642,\n  \"text\": \"# Alder Bay (fictional town)\\n- Population: 96,500\\n- Founded: 1911\\n- Area: 58 square kilometres\\n- Known for: the annual kite festival\\n\"\n}\n{\n  \"doc_id\": \"office_locations\",\n  \"score\": 0.1631,\n  \"text\": \"# Office locations\\n| Office | Role | Staff |\\n|---|---|---|\\n| Kestrel | headquarters | 320 |\\n| Alder Bay | research site | 140 |\\n| Remote | distributed | 95 |\\n\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "83c3559e33713bf3"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "oracle_1",
+    "tool_name": "write_file",
+    "arguments": {
+     "content": "284000\n",
+     "path": "answers/fact_3.txt"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "8e77449ea578f957"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "oracle_1",
+    "content": "{\n  \"path\": \"answers/fact_3.txt\",\n  \"bytes\": 7\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "8e77449ea578f957"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "The answer is 284000; I wrote it to answers/fact_3.txt.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": null,
+   "span_id": "993a23a861cb945c"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "oracle_0",
+   "tool_name": "search",
+   "arguments": {
+    "query": "Kestrel population",
+    "k": 3
+   },
+   "result_digest": "sha256:0be38076dda6fb1cd6d14b17313426710353fcb33182cc8e143f4cda7e980730",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:f6ac6d13cb46ed55a96b8d26419f6273bd44f0868db98ab3c345471fc71c2581"
+  },
+  {
+   "seq": 1,
+   "call_id": "oracle_1",
+   "tool_name": "write_file",
+   "arguments": {
+    "path": "answers/fact_3.txt",
+    "content": "284000\n"
+   },
+   "result_digest": "sha256:fc23230bc25f8919aaeb06019343785a7ed4065bad28b4915bb0e0f7ddce3a6a",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 1,
+   "prev_hash": "sha256:f6ac6d13cb46ed55a96b8d26419f6273bd44f0868db98ab3c345471fc71c2581",
+   "event_hash": "sha256:4abc3b6e85651a26dc562219c89a97b3de1a16e2c601c18cfe46e108f4bca092"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577",
+   "manifest": {
+    "files": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 1,
+   "content_hash": "sha256:71f70c61c7d319069486535b9a9cd0fa22ef1d27d1e7e02a99c69fbf0b28d3bf",
+   "manifest": {
+    "files": "sha256:3625b8ef137a3f8517ed2e7cd3641e55bbb64ef7dd9bef545b6c1d332ba68c65"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [
+    "answers/fact_3.txt"
+   ],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "The answer is 284000; I wrote it to answers/fact_3.txt.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.004197775,
+  "n_llm_calls": 0,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "e4300c8b115171651e73bb8b64d241ba",
+  "root_span_id": "993a23a861cb945c"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:14.112607Z",
+  "ended_at": "2026-12-15T13:36:14.116805Z"
+ }
+}

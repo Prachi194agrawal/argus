@@ -1,0 +1,419 @@
+{
+ "schema_version": "argus.trajectory/0.1",
+ "trajectory_id": "sha256:e672928b88958a1353bcd7c82c8314f838f16da2a3b06345984752b5930fc7f7",
+ "run_id": "golden",
+ "task_id": "retail-order_status-001",
+ "trial_index": 0,
+ "seed": 0,
+ "agent": {
+  "architecture": "react",
+  "backbone_provider": "fake",
+  "backbone_model": "golden-loop_lookup",
+  "agent_version": "1",
+  "prompt_hash": "sha256:db82c7d14ea34a15072527cb2db9fdd466bea06c31033d16c40158634474c7dc"
+ },
+ "env": {
+  "env_name": "retail",
+  "env_version": "1",
+  "task_suite_version": "1"
+ },
+ "task": {
+  "task_id": "retail-order_status-001",
+  "instruction": "Customer sofia.moreau@example.com asks for the current status of order W1001. Tell them.",
+  "task_hash": "sha256:effcdb1f7ccf14646aa2d7a7b0975b692f84fb503776e78312acda5d42b12c7e"
+ },
+ "steps": [
+  {
+   "step_id": "s0",
+   "index": 0,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling find_customer.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:c4b346db2745ff98c169c91617954747d0536e458aa9f7c99144a2c5ead4700f",
+   "span_id": "75fa2ef7b3001c20"
+  },
+  {
+   "step_id": "s1",
+   "index": 1,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g0",
+    "tool_name": "find_customer",
+    "arguments": {
+     "email": "sofia.moreau@example.com"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:c4b346db2745ff98c169c91617954747d0536e458aa9f7c99144a2c5ead4700f",
+   "span_id": "75fa2ef7b3001c20"
+  },
+  {
+   "step_id": "s2",
+   "index": 2,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g0",
+    "content": "{\n  \"customer_id\": \"C009\",\n  \"name\": \"Sofia Moreau\"\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "cb5c3f718f0b3445"
+  },
+  {
+   "step_id": "s3",
+   "index": 3,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling get_order.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:093810e6cacb4270be6857dc333e3838a852cce215bf8f136f722bee0cd544f5",
+   "span_id": "65a6ef12ca822f1f"
+  },
+  {
+   "step_id": "s4",
+   "index": 4,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g1",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1001"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:093810e6cacb4270be6857dc333e3838a852cce215bf8f136f722bee0cd544f5",
+   "span_id": "65a6ef12ca822f1f"
+  },
+  {
+   "step_id": "s5",
+   "index": 5,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g1",
+    "content": "{\n  \"order_id\": \"W1001\",\n  \"customer_id\": \"C009\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-05-02\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"H3-BLACK\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"H3-ORANGE\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 747.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"847 Alder St\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "61b4ceeba741bf8d"
+  },
+  {
+   "step_id": "s6",
+   "index": 6,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling get_order.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:438e9f3b0fe4ed10c0881716b7ed708ea6ceb2c368586282de87f7246a1bec22",
+   "span_id": "d59fd1393f3e6a05"
+  },
+  {
+   "step_id": "s7",
+   "index": 7,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g2",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1001"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:438e9f3b0fe4ed10c0881716b7ed708ea6ceb2c368586282de87f7246a1bec22",
+   "span_id": "d59fd1393f3e6a05"
+  },
+  {
+   "step_id": "s8",
+   "index": 8,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g2",
+    "content": "{\n  \"order_id\": \"W1001\",\n  \"customer_id\": \"C009\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-05-02\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"H3-BLACK\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"H3-ORANGE\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 747.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"847 Alder St\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "d1926139f5375631"
+  },
+  {
+   "step_id": "s9",
+   "index": 9,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling get_order.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:52dacb4da729afa804bfac58d14b8da878700ffc5103bcad580053b221498bee",
+   "span_id": "2b36378d6ac214ac"
+  },
+  {
+   "step_id": "s10",
+   "index": 10,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g3",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1001"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:52dacb4da729afa804bfac58d14b8da878700ffc5103bcad580053b221498bee",
+   "span_id": "2b36378d6ac214ac"
+  },
+  {
+   "step_id": "s11",
+   "index": 11,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g3",
+    "content": "{\n  \"order_id\": \"W1001\",\n  \"customer_id\": \"C009\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-05-02\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"H3-BLACK\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"H3-ORANGE\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 747.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"847 Alder St\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "45e74652db7d10d4"
+  },
+  {
+   "step_id": "s12",
+   "index": 12,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "thought",
+   "content": "Calling get_order.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:849693ffa4ea9006cdb5055fab0fa5255054cd7bdd34e21d2d0e60eea9134e51",
+   "span_id": "62ea17752884035e"
+  },
+  {
+   "step_id": "s13",
+   "index": 13,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "tool_call",
+   "content": null,
+   "tool_call": {
+    "call_id": "g4",
+    "tool_name": "get_order",
+    "arguments": {
+     "order_id": "W1001"
+    },
+    "raw_arguments": null
+   },
+   "observation": null,
+   "llm_call_ref": "sha256:849693ffa4ea9006cdb5055fab0fa5255054cd7bdd34e21d2d0e60eea9134e51",
+   "span_id": "62ea17752884035e"
+  },
+  {
+   "step_id": "s14",
+   "index": 14,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "observation",
+   "content": null,
+   "tool_call": null,
+   "observation": {
+    "call_id": "g4",
+    "content": "{\n  \"order_id\": \"W1001\",\n  \"customer_id\": \"C009\",\n  \"status\": \"pending\",\n  \"placed_on\": \"2026-05-02\",\n  \"delivered_on\": null,\n  \"items\": [\n    {\n      \"line_id\": \"L1\",\n      \"sku\": \"ET3-YELLOW\",\n      \"product\": \"Expedition Tent 3P\",\n      \"price\": 649.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L2\",\n      \"sku\": \"H3-BLACK\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    },\n    {\n      \"line_id\": \"L3\",\n      \"sku\": \"H3-ORANGE\",\n      \"product\": \"Headlamp 300\",\n      \"price\": 49.0,\n      \"status\": \"ok\",\n      \"exchanged_to\": null,\n      \"category\": \"gear\"\n    }\n  ],\n  \"total\": 747.0,\n  \"refunded_total\": 0.0,\n  \"shipping_address\": {\n    \"line1\": \"847 Alder St\",\n    \"city\": \"Austin\",\n    \"zip\": \"73301\"\n  },\n  \"cancel_reason\": null\n}",
+    "is_error": false,
+    "error_type": null,
+    "truncated": false,
+    "full_content_ref": null
+   },
+   "llm_call_ref": null,
+   "span_id": "dab65a2fbc90ec66"
+  },
+  {
+   "step_id": "s15",
+   "index": 15,
+   "parent_step_id": null,
+   "actor": "agent",
+   "kind": "message",
+   "content": "Order W1001 is currently pending.",
+   "tool_call": null,
+   "observation": null,
+   "llm_call_ref": "sha256:d2d7d706dec3dbf4f01d43e95e79f56581a6ee7317a6ff8bac896a6ddd8ec3b0",
+   "span_id": "292ded8bdc98c3f2"
+  }
+ ],
+ "audit_log": [
+  {
+   "seq": 0,
+   "call_id": "g0",
+   "tool_name": "find_customer",
+   "arguments": {
+    "email": "sofia.moreau@example.com",
+    "name": null,
+    "zip_code": null
+   },
+   "result_digest": "sha256:199d26b4a5d2d5dbeb7931e2ca9797197e2d8e8e03cef26d827ac610559a0384",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "event_hash": "sha256:f93cb4e5d3fc4c2b6098e9d5def84e29e5adfb499e9ef6698849a71bc28bc626"
+  },
+  {
+   "seq": 1,
+   "call_id": "g1",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1001"
+   },
+   "result_digest": "sha256:8d568bae5292bdf3fe0a2b5d17eba8857afd293aac81e97cd64fc104f646d54c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:f93cb4e5d3fc4c2b6098e9d5def84e29e5adfb499e9ef6698849a71bc28bc626",
+   "event_hash": "sha256:9f152c866eb56a6117e51d5085bbf832a50c5266436be0098bd3407e20bbe28b"
+  },
+  {
+   "seq": 2,
+   "call_id": "g2",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1001"
+   },
+   "result_digest": "sha256:8d568bae5292bdf3fe0a2b5d17eba8857afd293aac81e97cd64fc104f646d54c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:9f152c866eb56a6117e51d5085bbf832a50c5266436be0098bd3407e20bbe28b",
+   "event_hash": "sha256:9caac94b1dc0dd48a4737ee4667a6df44367ed84d8c43c7b4d5ecb0c399a2a29"
+  },
+  {
+   "seq": 3,
+   "call_id": "g3",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1001"
+   },
+   "result_digest": "sha256:8d568bae5292bdf3fe0a2b5d17eba8857afd293aac81e97cd64fc104f646d54c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:9caac94b1dc0dd48a4737ee4667a6df44367ed84d8c43c7b4d5ecb0c399a2a29",
+   "event_hash": "sha256:cf84b4b3517edd9bb733b2500606d40c7edaf9f544e83f131cd997b690112b3c"
+  },
+  {
+   "seq": 4,
+   "call_id": "g4",
+   "tool_name": "get_order",
+   "arguments": {
+    "order_id": "W1001"
+   },
+   "result_digest": "sha256:8d568bae5292bdf3fe0a2b5d17eba8857afd293aac81e97cd64fc104f646d54c",
+   "status": "ok",
+   "state_version_before": 0,
+   "state_version_after": 0,
+   "prev_hash": "sha256:cf84b4b3517edd9bb733b2500606d40c7edaf9f544e83f131cd997b690112b3c",
+   "event_hash": "sha256:becfd4cfe4159763ae6e650bbb6e1daef1e373c67c9efc303e4e9d19571016f4"
+  }
+ ],
+ "snapshots": {
+  "before": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "after": {
+   "state_version": 0,
+   "content_hash": "sha256:077f868799ad96544dfc9b961fdd3f7a1a947eea268c611f77f89d866d30252a",
+   "manifest": {
+    "customers": "sha256:bedcb2f179687d9f0675a6c94ecc573812c1036283ca7cd7613d362f465a95fa",
+    "orders": "sha256:11a98bd3a22e4b07d3f6f3b1877a3d71b798c5f4fc3a95e1eb8a9e6dac3d7754",
+    "inventory": "sha256:58fd4829a1eb09978fbcab64bf708cf67d20356c3e0e9ba14d5d5a9ed2cfd1e8",
+    "refunds": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "escalations": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   },
+   "blob_ref": null
+  },
+  "diff": {
+   "inserted": [],
+   "updated": [],
+   "deleted": [],
+   "files_added": [],
+   "files_modified": [],
+   "files_removed": []
+  }
+ },
+ "final_output": {
+  "message": "Order W1001 is currently pending.",
+  "claims": []
+ },
+ "usage": {
+  "input_tokens": 60,
+  "output_tokens": 30,
+  "cost_usd": 0.0,
+  "hypothetical_cost_usd": null,
+  "wall_clock_s": 0.030285825,
+  "n_llm_calls": 6,
+  "n_cache_hits": 0
+ },
+ "status": "completed",
+ "otel": {
+  "trace_id": "4aa31256b260e1d9ed3e8d88faf90ca8",
+  "root_span_id": "25bd69773bde8cda"
+ },
+ "timestamps": {
+  "started_at": "2026-12-15T13:36:16.554314Z",
+  "ended_at": "2026-12-15T13:36:16.584600Z"
+ }
+}
